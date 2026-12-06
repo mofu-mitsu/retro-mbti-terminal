@@ -1025,7 +1025,174 @@ subLabel: '感情の渦に飲まれず、仕組みや解決手順へ意識を切
 functionImpacts: { Ti: { usage: 3}, Te: { usage: 3}},
 darlingComment: 'お涙頂戴より構造と解決策！冷静すぎて逆に頼りになるわね♡',
 observationLog: 'RELATION_LENS: Structural & Pragmatic Decoupling'
+},
+{
+id: 'E',
+label: 'そもそも共感はあまりしない。慰めるより先に、事実や原因をはっきり言いたくなる',
+subLabel: '感情に寄り添うより、正確なことをズバッと言う方が誠実だと思う',
+functionImpacts: { Ti: { usage: 3, decisionPower: 2 }, Te: { usage: 1 } },
+darlingComment: '共感しないのも一つの在り方よね。深掘りさせて♡',
+observationLog: 'RELATION_LENS: Low Empathy / Fact-First Stance'
+}
+],
+followUps: {
+A: {
+id: 'Q17F1',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（規範の出どころ）',
+title: 'その「人として当然」っていう感覚、もう少しだけ聞かせて♡ どっちに近い？',
+description: 'ダーリンちゃんの深掘り：規範を守る理由そのものを観測します。',
+options: [
+{
+id: 'A',
+label: 'やらないと自分が「人としてどうなの」と感じる。外の目より、内側の基準の問題',
+functionImpacts: { Fe: { value: 3, decisionPower: 2 } },
+darlingComment: '内側に基準があるのね。それは強いわ♡',
+observationLog: 'DEEP_DIVE: Norm as Internal Standard'
+},
+{
+id: 'B',
+label: '正直、やらないと後で面倒なことになる。対人面のルールとして、社会で生きるために回してる部分が大きい',
+functionImpacts: { Te: { usage: 3, value: 2 } },
+darlingComment: '規範を「生存戦略」として運用してるのね。賢いわ♡',
+observationLog: 'DEEP_DIVE: Norm as Te Survival Strategy'
+},
+{
+id: 'C',
+label: '理屈じゃなく、相手の気持ちが本当に気になってしまう。放っておけない',
+functionImpacts: { Fe: { usage: 3 } },
+darlingComment: '気になっちゃうのは仕方ないわよね♡',
+observationLog: 'DEEP_DIVE: Norm as Genuine Concern'
 }
 ]
+},
+B: {
+id: 'Q17F2',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（共感の出どころ）',
+title: 'その「わかる〜！」、どこから来てるの？深掘りさせて♡',
+description: 'ダーリンちゃんの深掘り：共感の発生源を観測します。',
+options: [
+{
+id: 'A',
+label: '自分も似た経験や似た気持ちがあるから、自分の心と重なって「わかる」になる',
+functionImpacts: { Fi: { usage: 3 } },
+darlingComment: '自分の心と重なるからこその共感なのね♡',
+observationLog: 'DEEP_DIVE: Empathy via Personal Resonance (Fi)'
+},
+{
+id: 'B',
+label: '似た経験はなくても、相手の立場に立つと気持ちが流れ込んでくる感じがする',
+functionImpacts: { Fe: { usage: 3 } },
+darlingComment: '経験がなくても流れ込んでくるのね♡',
+observationLog: 'DEEP_DIVE: Empathy via Emotional Contagion (Fe)'
+},
+{
+id: 'C',
+label: '気持ちが重なるというより、話の構造や理由が見えるから「それは辛いはずだ」と判断できる',
+functionImpacts: { Ti: { usage: 3 } },
+darlingComment: '共感じゃなく理解で辿り着くのね♡',
+observationLog: 'DEEP_DIVE: Empathy via Structural Understanding (Ti)'
+}
+]
+},
+C: {
+id: 'Q17F3',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（場を回す理由）',
+title: '場を和ませようとするの、なんでだと思う？深掘りさせて♡',
+description: 'ダーリンちゃんの深掘り：場の調整が「好きで」か「実務か」を観測します。',
+options: [
+{
+id: 'A',
+label: '気まずい空気が単純に苦手。みんなのためというより、自分の居心地のためでもある',
+functionImpacts: { Se: { usage: 2 }, Fi: { usage: 2 } },
+darlingComment: '自分の居心地のためって、正直で好きよ♡',
+observationLog: 'DEEP_DIVE: Mood Regulation for Own Comfort'
+},
+{
+id: 'B',
+label: 'みんなが気持ちよく過ごせる場が好きだから。自然とそう動いてしまう',
+functionImpacts: { Fe: { value: 3, usage: 2 } },
+darlingComment: '場の心地よさが好きなのね♡',
+observationLog: 'DEEP_DIVE: Mood Regulation from Affection for Harmony'
+},
+{
+id: 'C',
+label: '場が荒れると後が面倒だから。円滑に回すための実務的な対応としてやっている',
+functionImpacts: { Te: { usage: 3 } },
+darlingComment: '和ませるのも実務のうち、ってわけね♡',
+observationLog: 'DEEP_DIVE: Mood Regulation as Te Strategy'
+}
+]
+},
+D: {
+id: 'Q17F4',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（共感より先に来るもの）',
+title: '共感より先に構造や解決を見るの、なんでだと思う？深掘りさせて♡',
+description: 'ダーリンちゃんの深掘り：「共感しない」理由の質を観測します。',
+options: [
+{
+id: 'A',
+label: '共感しても何も解決しないから。先に原因を特定して手を打つのが順番だと思う',
+functionImpacts: { Te: { usage: 3 } },
+darlingComment: '順番の問題なのね。解決が先、と♡',
+observationLog: 'DEEP_DIVE: Solution-First Pragmatism (Te)'
+},
+{
+id: 'B',
+label: '感情に流されず事実をズバッと言わないと、結局相手のためにならないと思うから',
+functionImpacts: { Ti: { usage: 3, decisionPower: 2 } },
+darlingComment: 'ズバッと言うのがあなたの優しさなのね♡',
+observationLog: 'DEEP_DIVE: Blunt Facts as Honesty (Ti)'
+},
+{
+id: 'C',
+label: '自分の心が動いていないのに共感したフリをするのは、嘘っぽくてできない',
+functionImpacts: { Fi: { usage: 3, decisionPower: 2 } },
+darlingComment: '心が動いてないのに、はできないのね♡',
+observationLog: 'DEEP_DIVE: No Fake Empathy (Fi)'
+}
+]
+},
+E: {
+id: 'Q17F5',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（共感しない理由）',
+title: '共感しないって、どういう感覚に近い？深掘りさせて♡',
+description: 'ダーリンちゃんの深掘り：「共感しない」は冷たさとは限らない。その正体を観測します。',
+options: [
+{
+id: 'A',
+label: '共感より事実を正確に言いたい。慰めの言葉より、正しい情報の方が誠実だと思う',
+functionImpacts: { Ti: { usage: 3, decisionPower: 3 } },
+darlingComment: '正確さこそ誠実さ、なのね♡',
+observationLog: 'DEEP_DIVE: Accuracy over Comfort (Ti)'
+},
+{
+id: 'B',
+label: '他人の感情に引っ張られるのがしんどい。距離を置かないと自分が疲れてしまう',
+functionImpacts: { Fi: { usage: 2 } },
+darlingComment: '引っ張られるのがしんどいのは、感じやすい証拠でもあるわ♡',
+observationLog: 'DEEP_DIVE: Emotional Distance for Self-Protection'
+},
+{
+id: 'C',
+label: '共感の仕方が分からないだけで、冷たい人間だとは思っていない。できればとは思う',
+functionImpacts: { Fe: { aspiration: 3 } },
+darlingComment: '分からないだけ、なのね。そこ、大事な違いよ♡',
+observationLog: 'DEEP_DIVE: Empathy Aspiration without Skill (Fe inferior-like)'
+},
+{
+id: 'D',
+label: 'そもそも他人の感情に興味が向かない。それが悪いことだとも思っていない',
+functionImpacts: {},
+darlingComment: '興味が向かないものは向かないわよね♡',
+observationLog: 'DEEP_DIVE: Low Interest in Others Emotions (Fe blindspot-like)'
+}
+]
+}
+}
 }
 ];

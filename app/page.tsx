@@ -9,7 +9,7 @@ import {
   parseSelfReportedType 
 } from '../lib/mbtiLogic';
 import { predictWithMachineLearning } from '../lib/mlModel';
-import { MbtiResult, MachineLearningPrediction } from '../lib/types';
+import { MbtiResult, MachineLearningPrediction, Question } from '../lib/types';
 import { setSoundMuted, playRetroBeep } from '../lib/soundEffects';
 
 import { RetroHeader } from '../components/RetroHeader';
@@ -22,6 +22,20 @@ import { ResultReport } from '../components/ResultReport';
 import { Play, Layers } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMicrochip, faBrain, faAtom } from '@fortawesome/free-solid-svg-icons';
+
+
+// 回答に応じて分岐（深掘り）設問を差し込んだ実際の出題フロー
+function buildFlow(answers: Record<string, string>): Question[] {
+  const out: Question[] = [];
+  QUESTIONS.forEach((q) => {
+    out.push(q);
+    const a = answers[q.id];
+    if (a && q.followUps && q.followUps[a]) {
+      out.push(q.followUps[a]!);
+    }
+  });
+  return out;
+}
 
 export default function Home() {
   const [phase, setPhase] = useState<'welcome' | 'quiz' | 'result'>('welcome');
@@ -61,14 +75,17 @@ export default function Home() {
     setPhase('quiz');
   };
 
+  const flow = buildFlow(answers);
+
   const handleSelectOption = (
     optionId: string,
     obsLog?: string,
     comment?: string
   ) => {
-    const currentQ = QUESTIONS[currentIndex];
+    const currentQ = flow[currentIndex];
     const newAnswers = { ...answers, [currentQ.id]: optionId };
     setAnswers(newAnswers);
+    const newFlow = buildFlow(newAnswers);
 
     if (obsLog) {
       setObservationLogs((prev) => [...prev.slice(-6), obsLog]);
@@ -78,7 +95,7 @@ export default function Home() {
     }
 
     // 次の質問へ進むか、診断完了判定
-    if (currentIndex + 1 < QUESTIONS.length) {
+    if (currentIndex + 1 < newFlow.length) {
       setCurrentIndex((prev) => prev + 1);
     } else {
       // 全問回答完了！判定計算を実行
@@ -199,7 +216,7 @@ export default function Home() {
                     <span>診断を開始する [START TEST]</span>
                   </motion.button>
                   <p className="text-[11px] text-[#9d174d] font-mono mt-2">
-                    全{QUESTIONS.length}問 / 所要時間 約2〜3分 / 登録不要
+                    全{QUESTIONS.length}問＋ダーリンちゃんの深掘り質問 / 登録不要
                   </p>
                 </div>
               </div>
@@ -252,10 +269,10 @@ export default function Home() {
 
             {/* クイズコンソール */}
             <QuizTerminal
-              currentQuestion={QUESTIONS[currentIndex]}
+              currentQuestion={flow[currentIndex]}
               currentIndex={currentIndex}
-              totalQuestions={QUESTIONS.length}
-              selectedOptionId={answers[QUESTIONS[currentIndex].id]}
+              totalQuestions={flow.length}
+              selectedOptionId={answers[flow[currentIndex].id]}
               onSelectOption={handleSelectOption}
               onPrev={handlePrevOption}
               observationLogs={observationLogs}

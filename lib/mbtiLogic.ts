@@ -1,4 +1,4 @@
-import { CognitiveFunction, FunctionProfile, MbtiResult } from './types';
+import { CognitiveFunction, FunctionProfile, MbtiResult, Question } from './types';
 import { QUESTIONS } from './questions';
 
 export const TYPE_STACKS: Record<string, {
@@ -116,6 +116,37 @@ const ALL_FUNCTIONS: CognitiveFunction[] = ['Ni', 'Ne', 'Si', 'Se', 'Ti', 'Te', 
 /**
  * 回答配列と隠し加点（芋虫撃破ボーナス等）から8機能のプロフィールを集計
  */
+/**
+ * 分岐（深掘り）を含む全設問のフラットリスト（正規化の最大値計算用）
+ */
+function allQuestionsFlat(): Question[] {
+  const out: Question[] = [];
+  QUESTIONS.forEach((q) => {
+    out.push(q);
+    if (q.followUps) {
+      Object.values(q.followUps).forEach((f) => {
+        if (f) out.push(f);
+      });
+    }
+  });
+  return out;
+}
+
+/**
+ * 回答に応じて実際に提示された設問リスト（選ばれた分岐のみ含む）
+ */
+function effectiveQuestions(answers: Record<string, string>): Question[] {
+  const out: Question[] = [];
+  QUESTIONS.forEach((q) => {
+    out.push(q);
+    const ans = answers[q.id];
+    if (ans && q.followUps && q.followUps[ans]) {
+      out.push(q.followUps[ans]!);
+    }
+  });
+  return out;
+}
+
 export function calculateFunctionProfiles(
   answers: Record<string, string>,
   bonus: { Te?: number; Se?: number } = {}
@@ -131,7 +162,7 @@ export function calculateFunctionProfiles(
     Fe: { functionName: 'Fe', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 }
   };
 
-  QUESTIONS.forEach((q) => {
+  effectiveQuestions(answers).forEach((q) => {
     const selectedOptionId = answers[q.id];
     if (!selectedOptionId || selectedOptionId === 'NONE') return; // ピンとこない場合はスキップ（中立）
 
@@ -173,7 +204,7 @@ export function calculateFunctionProfiles(
     maxima[fn] = {};
     DIMS.forEach((dim) => {
       let max = BASE[dim];
-      QUESTIONS.forEach((q) => {
+      allQuestionsFlat().forEach((q) => {
         let qMax = 0;
         q.options.forEach((o) => {
           const v = o.functionImpacts?.[fn]?.[dim];
@@ -208,7 +239,7 @@ export function evaluateMbtiResult(
 ): MbtiResult {
   // ジャンパー探索設問の寄与ウェイトを集計
   let jumperScore = 0;
-  QUESTIONS.forEach((q) => {
+  effectiveQuestions(answers).forEach((q) => {
     const selectedOptId = answers[q.id];
     if (!selectedOptId || selectedOptId === 'NONE') return;
     const opt = q.options.find((o) => o.id === selectedOptId);

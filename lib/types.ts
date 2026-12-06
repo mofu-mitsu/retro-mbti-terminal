@@ -51,6 +51,9 @@ export interface Question {
   title: string;
   description?: string;
   options: QuestionOption[];
+  // 分岐設問: 特定の選択肢を選んだ場合にだけ直後へ挿入される深掘り設問。
+  // キーはトリガーとなる選択肢ID。値は深掘り設問そのもの。
+  followUps?: Partial<Record<string, Question>>;
 }
 
 export interface MbtiResult {
