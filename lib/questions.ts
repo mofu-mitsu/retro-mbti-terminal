@@ -1173,7 +1173,7 @@ observationLog: 'DEEP_DIVE: Accuracy over Comfort (Ti)'
 {
 id: 'B',
 label: '他人の感情に引っ張られるのがしんどい。距離を置かないと自分が疲れてしまう',
-functionImpacts: { Fi: { usage: 2 } },
+functionImpacts: { Fe: { aspiration: 1 }, Fi: { usage: 1 } },
 darlingComment: '引っ張られるのがしんどいのは、感じやすい証拠でもあるわ♡',
 observationLog: 'DEEP_DIVE: Emotional Distance for Self-Protection'
 },
@@ -1187,7 +1187,7 @@ observationLog: 'DEEP_DIVE: Empathy Aspiration without Skill (Fe inferior-like)'
 {
 id: 'D',
 label: 'そもそも他人の感情に興味が向かない。それが悪いことだとも思っていない',
-functionImpacts: {},
+functionImpacts: { Fe: { value: -2, decisionPower: -1 } },
 darlingComment: '興味が向かないものは向かないわよね♡',
 observationLog: 'DEEP_DIVE: Low Interest in Others Emotions (Fe blindspot-like)'
 }
