@@ -43,6 +43,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
   const [copied, setCopied] = useState(false);
   const [sharedToast, setSharedToast] = useState(false);
   const [isExportingImage, setIsExportingImage] = useState(false);
+  const [exportedImage, setExportedImage] = useState<string | null>(null);
   const [userRating, setUserRating] = useState<string>('合致している');
   const [ratingSubmitted, setRatingSubmitted] = useState(false);
 
@@ -177,10 +178,19 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         pixelRatio: 2
       });
 
-      const link = document.createElement('a');
-      link.download = `MBTI-Terminal-Result-${result.type}-${Date.now()}.png`;
-      link.href = dataUrl;
-      link.click();
+      const isCoarsePointer =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(pointer: coarse)').matches;
+      if (isCoarsePointer) {
+        // モバイル（iPhone等）は a[download] が効かないため、生成画像を表示して長押し保存してもらう
+        setExportedImage(dataUrl);
+      } else {
+        const link = document.createElement('a');
+        link.download = `MBTI-Terminal-Result-${result.type}-${Date.now()}.png`;
+        link.href = dataUrl;
+        link.click();
+      }
     } catch (err) {
       console.error('Failed to generate image', err);
     } finally {
@@ -549,6 +559,36 @@ export const ResultReport: React.FC<ResultReportProps> = ({
           </p>
         )}
       </div>
+
+      {/* 長押し保存用モーダル（モバイル向け） */}
+      {exportedImage && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+          onClick={() => setExportedImage(null)}
+        >
+          <div
+            className="bg-white rounded-2xl p-3 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-center text-xs font-bold text-[#831843] mb-2">
+              画像を長押しして「写真に追加」で保存してね♡
+            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={exportedImage}
+              alt="診断結果カード"
+              className="w-full h-auto rounded-lg border border-[#fbcfe8]"
+              style={{ WebkitTouchCallout: 'default' }}
+            />
+            <button
+              onClick={() => setExportedImage(null)}
+              className="mt-3 w-full py-2 rounded-xl bg-[#db2777] hover:bg-[#be185d] text-white text-sm font-bold cursor-pointer"
+            >
+              閉じる
+            </button>
+          </div>
+        </div>
+      )}
 
     </div>
   );
