@@ -1,0 +1,150 @@
+/**
+ * ====================================================================
+ * 【Retro Cognition Terminal】Googleスプレッドシート連携用 Google Apps Script (GAS)
+ * ====================================================================
+ * 
+ * ■ このスクリプトの役割:
+ *   診断完了時にWebアプリから送信される回答データ（回答ID, タイムスタンプ,
+ *   自認タイプ入力, 抽出MBTI, ルール判定タイプ, ジャンパー判定, AI機械学習判定,
+ *   各機能スコア[Ni,Ne,Si,Se,Ti,Te,Fi,Fe各指標], Q1〜Q...の全設問回答, 芋虫撃破フラグ等）を
+ *   Googleスプレッドシートに1行ずつ自動蓄積します。
+ *   初回実行時にシートの1行目ヘッダーを自動生成します。
+ *
+ * ■ 設定・導入手順:
+ *   1. Google ドライブで「新規」→「Google スプレッドシート」を作成します。
+ *   2. メニューの「拡張機能」→「Apps Script」をクリックします。
+ *   3. もともと書いてある「function myFunction() {}」をすべて消去し、
+ *      このテキストファイルのコード（下記の内容）をそのまま貼り付けます。
+ *   4. ファイル上部の「保存」（フロッピーアイコン）をクリックします。
+ *   5. 右上の青い「デプロイ」ボタン →「新しいデプロイ」をクリックします。
+ *   6. 歯車アイコン（種類の選択）をクリックし、「ウェブアプリ」を選択します。
+ *   7. 設定項目:
+ *      - 説明: 「MBTI診断データ蓄積API」など任意の名前
+ *      - 次のユーザーとして実行: 「自分」（あなたのGoogleアカウント）
+ *      - アクセスできるユーザー: 「全員」（※必ず「全員」にしてください。ログイン不要で送信するためです）
+ *   8. 「デプロイ」をクリックし、初回のみ「アクセスの承認」を行ってください。
+ *      （「詳細」→「安全ではないページに移動」をクリックして許可します）
+ *   9. デプロイ完了後に表示される「ウェブアプリの URL」（https://script.google.com/macros/s/.../exec）をコピーします。
+ *   10. 診断アプリの「GAS連携設定」または送信先に入力してご活用ください！
+ */
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  // 同時アクセス時の競合を防ぐためロックを取得（最大30秒待機）
+  try {
+    lock.waitLock(30000);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Server is busy. Lock timeout."
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var rawData = e.postData.contents;
+    var data = JSON.parse(rawData);
+
+    // ヘッダー行が存在しない（行数が0または1行目が空）場合はヘッダーを初期化
+    if (sheet.getLastRow() === 0) {
+      var initialHeaders = [
+        "回答ID",
+        "受信日時",
+        "自認タイプ(入力原文)",
+        "自認タイプ(抽出MBTI)",
+        "ルール判定MBTI",
+        "ジャンパー判定",
+        "判定詳細スタック",
+        "AI機械学習判定",
+        "AI類似度(%)",
+        "Ni総合", "Ne総合", "Si総合", "Se総合",
+        "Ti総合", "Te総合", "Fi総合", "Fe総合",
+        "補助欠損痛(主対象)", "補助欠損痛得点",
+        "劣勢候補", "盲点候補",
+        "LSI芋虫撃破フラグ",
+        "回答時間(秒)",
+        "ユーザー自己評価(合致度)",
+        "全設問回答(JSON)"
+      ];
+      sheet.appendRow(initialHeaders);
+      sheet.getRange(1, 1, 1, initialHeaders.length)
+        .setBackground("#fce7f0")
+        .setFontColor("#831843")
+        .setFontWeight("bold");
+    }
+
+    // データの成形
+    var responseId = data.responseId || "RES-" + Utilities.getUuid().substring(0, 8);
+    var timestamp = data.timestamp || Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyy/MM/dd HH:mm:ss");
+    var selfReportedRaw = data.selfReportedRaw || "";
+    var selfReportedExtracted = data.selfReportedExtracted || "未抽出";
+    var ruleResultType = data.ruleResultType || "";
+    var isJumper = data.isJumper ? "ジャンパー型" : "通常型";
+    var stackFormula = data.stackFormula || "";
+    var mlPredictionType = data.mlPredictionType || "";
+    var mlConfidence = data.mlConfidence !== undefined ? data.mlConfidence + "%" : "";
+
+    var scores = data.scores || {};
+    var ni = scores.Ni !== undefined ? scores.Ni : 0;
+    var ne = scores.Ne !== undefined ? scores.Ne : 0;
+    var si = scores.Si !== undefined ? scores.Si : 0;
+    var se = scores.Se !== undefined ? scores.Se : 0;
+    var ti = scores.Ti !== undefined ? scores.Ti : 0;
+    var te = scores.Te !== undefined ? scores.Te : 0;
+    var fi = scores.Fi !== undefined ? scores.Fi : 0;
+    var fe = scores.Fe !== undefined ? scores.Fe : 0;
+
+    var auxPainTarget = data.auxPainTarget || "";
+    var auxPainScore = data.auxPainScore !== undefined ? data.auxPainScore : 0;
+    var inferiorCandidate = data.inferiorCandidate || "";
+    var blindspotCandidate = data.blindspotCandidate || "";
+    var wormDefeated = data.wormDefeated ? "撃破(SLE認定+3/+3)" : "生存";
+    var durationSeconds = data.durationSeconds !== undefined ? data.durationSeconds : "";
+    var userFeedback = data.userFeedback || "未回答";
+    var answersJson = JSON.stringify(data.answers || {});
+
+    var row = [
+      responseId,
+      timestamp,
+      selfReportedRaw,
+      selfReportedExtracted,
+      ruleResultType,
+      isJumper,
+      stackFormula,
+      mlPredictionType,
+      mlConfidence,
+      ni, ne, si, se,
+      ti, te, fi, fe,
+      auxPainTarget, auxPainScore,
+      inferiorCandidate, blindspotCandidate,
+      wormDefeated,
+      durationSeconds,
+      userFeedback,
+      answersJson
+    ];
+
+    sheet.appendRow(row);
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "success",
+      message: "Data logged successfully to Google Spreadsheet.",
+      id: responseId
+    })).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput(JSON.stringify({
+    status: "ok",
+    message: "Retro Cognition Terminal - GAS Endpoint is alive."
+  })).setMimeType(ContentService.MimeType.JSON);
+}

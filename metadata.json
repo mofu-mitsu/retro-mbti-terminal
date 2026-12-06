@@ -1,0 +1,6 @@
+{
+  "name": "レトロMBTIターミナル",
+  "description": "8つの心理機能（主機能・補助の欠損痛・第三・劣勢・盲点）とジャンパー構造、AI機械学習類似度を多角的に解析するレトロピンク認知診断機。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

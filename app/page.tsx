@@ -1,0 +1,306 @@
+'use client';
+
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { QUESTIONS } from '../lib/questions';
+import { 
+  calculateFunctionProfiles, 
+  evaluateMbtiResult, 
+  parseSelfReportedType 
+} from '../lib/mbtiLogic';
+import { predictWithMachineLearning } from '../lib/mlModel';
+import { MbtiResult, MachineLearningPrediction } from '../lib/types';
+import { setSoundMuted, playRetroBeep } from '../lib/soundEffects';
+
+import { RetroHeader } from '../components/RetroHeader';
+import { DarlingChan } from '../components/DarlingChan';
+import { LsiWorm } from '../components/LsiWorm';
+import { SelfReportInput } from '../components/SelfReportInput';
+import { QuizTerminal } from '../components/QuizTerminal';
+import { ResultReport } from '../components/ResultReport';
+
+import { Play, Layers } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMicrochip, faBrain, faAtom } from '@fortawesome/free-solid-svg-icons';
+
+export default function Home() {
+  const [phase, setPhase] = useState<'welcome' | 'quiz' | 'result'>('welcome');
+  const [selfReportedRaw, setSelfReportedRaw] = useState('');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [observationLogs, setObservationLogs] = useState<string[]>([]);
+  const [darlingComment, setDarlingComment] = useState<string | undefined>(undefined);
+  const [wormDefeated, setWormDefeated] = useState(false);
+  const [startTime, setStartTime] = useState<number>(0);
+  const [durationSeconds, setDurationSeconds] = useState(0);
+
+  // 表示効果
+  const [scanlinesEnabled, setScanlinesEnabled] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
+
+  // 診断結果
+  const [result, setResult] = useState<MbtiResult | null>(null);
+  const [mlPrediction, setMlPrediction] = useState<MachineLearningPrediction | null>(null);
+
+  const handleToggleMute = () => {
+    const next = !isMuted;
+    setIsMuted(next);
+    setSoundMuted(next);
+  };
+
+  const handleStart = () => {
+    playRetroBeep(660, 'triangle', 0.1);
+    setStartTime(Date.now());
+    setCurrentIndex(0);
+    setAnswers({});
+    setObservationLogs([
+      'INIT: COGNITIVE SYSTEM INITIALIZED',
+      'CALIBRATION: 8-STACK SENSORS ONLINE'
+    ]);
+    setDarlingComment('さぁ、ダーリン♡ 最初の質問よ。直感で選んでみてね♡');
+    setPhase('quiz');
+  };
+
+  const handleSelectOption = (
+    optionId: string,
+    obsLog?: string,
+    comment?: string
+  ) => {
+    const currentQ = QUESTIONS[currentIndex];
+    const newAnswers = { ...answers, [currentQ.id]: optionId };
+    setAnswers(newAnswers);
+
+    if (obsLog) {
+      setObservationLogs((prev) => [...prev.slice(-6), obsLog]);
+    }
+    if (comment) {
+      setDarlingComment(comment);
+    }
+
+    // 次の質問へ進むか、診断完了判定
+    if (currentIndex + 1 < QUESTIONS.length) {
+      setCurrentIndex((prev) => prev + 1);
+    } else {
+      // 全問回答完了！判定計算を実行
+      finishQuiz(newAnswers);
+    }
+  };
+
+  const handlePrevOption = () => {
+    if (currentIndex > 0) {
+      playRetroBeep(440, 'square', 0.05);
+      setCurrentIndex((prev) => prev - 1);
+    }
+  };
+
+  const handleWormDefeated = () => {
+    setWormDefeated(true);
+    setObservationLogs((prev) => [
+      ...prev.slice(-6),
+      'EVENT: LSI_WORM_DEFEATED -> SLE_BONUS: Te+3 / Se+3 INJECTED'
+    ]);
+    setDarlingComment('あはは！芋虫潰しちゃったの？！ダーリンったら容赦ないわね♡');
+  };
+
+  const finishQuiz = (finalAnswers: Record<string, string>) => {
+    const elapsed = Math.round((Date.now() - startTime) / 1000);
+    setDurationSeconds(elapsed);
+
+    // 隠しボーナス加味
+    const bonus = wormDefeated ? { Te: 3, Se: 3 } : {};
+    const profiles = calculateFunctionProfiles(finalAnswers, bonus);
+    const mbtiRes = evaluateMbtiResult(profiles, finalAnswers, wormDefeated);
+    const mlPred = predictWithMachineLearning(finalAnswers);
+
+    setResult(mbtiRes);
+    setMlPrediction(mlPred);
+    setPhase('result');
+  };
+
+  const handleRestart = () => {
+    playRetroBeep(520, 'triangle', 0.1);
+    setPhase('welcome');
+    setResult(null);
+    setMlPrediction(null);
+    setAnswers({});
+    setCurrentIndex(0);
+    setObservationLogs([]);
+    setDarlingComment(undefined);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#fce7f0] text-[#4a044e] flex flex-col relative overflow-x-hidden selection:bg-[#f472b6] selection:text-white">
+      
+      {/* CRTスキャンラインオーバーレイ */}
+      {scanlinesEnabled && (
+        <div className="fixed inset-0 scanlines-overlay z-50 pointer-events-none" />
+      )}
+
+      {/* トップヘッダー */}
+      <RetroHeader
+        scanlinesEnabled={scanlinesEnabled}
+        onToggleScanlines={() => setScanlinesEnabled(!scanlinesEnabled)}
+        isMuted={isMuted}
+        onToggleMute={handleToggleMute}
+      />
+
+      {/* メインコンテンツエリア */}
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-4 sm:py-6 flex flex-col justify-between">
+        
+        {/* ========================================================
+            【PHASE 1: ウェルカム画面】
+            ======================================================== */}
+        {phase === 'welcome' && (
+          <div className="space-y-6 my-auto">
+            
+            {/* ヒーローコンソール */}
+            <div className="bg-[#fff9fb] border-3 border-[#e7a2b9] rounded-3xl p-6 sm:p-8 shadow-[0_8px_0_0_#f4a8c1,0_16px_32px_rgba(219,39,119,0.12)] text-center relative overflow-hidden">
+              
+              {/* 背景アクセントグリッド */}
+              <div className="absolute inset-0 bg-[radial-gradient(#fbcfe8_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" />
+
+              <div className="relative z-10 max-w-2xl mx-auto space-y-4">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fce7f3] border border-[#f472b6] text-xs font-mono font-bold text-[#831843] shadow-xs">
+                  <FontAwesomeIcon icon={faAtom} className="text-[#db2777]" />
+                  <span>RETRO COGNITION TERMINAL // 1989 ARCHIVE</span>
+                </div>
+
+                <h1 className="text-2xl sm:text-4xl font-black text-[#4a044e] font-['M_PLUS_Rounded_1c'] tracking-tight leading-tight">
+                  8機能スタック＆ジャンパー型<br />
+                  <span className="text-[#db2777]">レトロMBTIターミナル</span>
+                </h1>
+
+                <p className="text-xs sm:text-sm text-[#831843] leading-relaxed font-medium">
+                  単なる得点診断ではなく、「主機能」「補助機能の欠損痛」「第三機能への直通（ジャンパー傾向）」「劣勢と盲点の価値分離」を多角的に観測。AI補助観測者（過去回答パターン類似度モデル）を搭載したレトロフューチャー認知診断システムです。
+                </p>
+
+                {/* ダーリンちゃんのお迎え */}
+                <DarlingChan
+                  currentComment="ねぇ、ダーリン♡ ここから先は私が案内してあげる。あなたの回答ログ、楽しみに観察させてもらうわね♡"
+                />
+
+                {/* 自認タイプ自由入力欄 */}
+                <div className="text-left">
+                  <SelfReportInput
+                    value={selfReportedRaw}
+                    onChange={setSelfReportedRaw}
+                  />
+                </div>
+
+                {/* スタートボタン */}
+                <div className="pt-2">
+                  <motion.button
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={handleStart}
+                    className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-[#db2777] to-[#be185d] text-white text-sm sm:text-base font-bold rounded-2xl shadow-[0_5px_0_0_#9d174d,0_8px_16px_rgba(219,39,119,0.3)] hover:brightness-105 active:translate-y-1 transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                  >
+                    <Play className="w-4 h-4 fill-white" />
+                    <span>診断を開始する [START TEST]</span>
+                  </motion.button>
+                  <p className="text-[11px] text-[#9d174d] font-mono mt-2">
+                    全{QUESTIONS.length}問 / 所要時間 約2〜3分 / 登録不要
+                  </p>
+                </div>
+              </div>
+
+              {/* 3つのコア特徴カード */}
+              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left mt-8 pt-6 border-t border-[#fce7f3]">
+                <div className="bg-white/80 border border-[#fbcfe8] rounded-xl p-3">
+                  <div className="text-xs font-bold text-[#831843] flex items-center gap-1.5 mb-1">
+                    <FontAwesomeIcon icon={faBrain} className="text-[#db2777]" />
+                    <span>補助機能の欠損痛</span>
+                  </div>
+                  <p className="text-[11px] text-[#9d174d] leading-normal">
+                    「使えなくなった時の苦痛」を測定。健全な状態でも補助機能（Te, Fe, etc.）の存在位置を特定します。
+                  </p>
+                </div>
+
+                <div className="bg-white/80 border border-[#fbcfe8] rounded-xl p-3">
+                  <div className="text-xs font-bold text-[#831843] flex items-center gap-1.5 mb-1">
+                    <Layers className="w-3.5 h-3.5 text-[#db2777]" />
+                    <span>ジャンパー型を判別</span>
+                  </div>
+                  <p className="text-[11px] text-[#9d174d] leading-normal">
+                    第三機能を好んで使いつつも補助の痛みを抱えるジャンパー傾向を全タイプ平等に検出。
+                  </p>
+                </div>
+
+                <div className="bg-white/80 border border-[#fbcfe8] rounded-xl p-3">
+                  <div className="text-xs font-bold text-[#831843] flex items-center gap-1.5 mb-1">
+                    <FontAwesomeIcon icon={faMicrochip} className="text-[#db2777]" />
+                    <span>AI補助観測者 (ML)</span>
+                  </div>
+                  <p className="text-[11px] text-[#9d174d] leading-normal">
+                    過去データセットとの多次元回答コサイン類似度により、統計的一致度を算出。
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        )}
+
+        {/* ========================================================
+            【PHASE 2: 診断中（クイズ画面）】
+            ======================================================== */}
+        {phase === 'quiz' && (
+          <div className="space-y-4 my-auto">
+            {/* 上部ナビゲーター：ダーリンちゃん */}
+            <DarlingChan currentComment={darlingComment} />
+
+            {/* クイズコンソール */}
+            <QuizTerminal
+              currentQuestion={QUESTIONS[currentIndex]}
+              currentIndex={currentIndex}
+              totalQuestions={QUESTIONS.length}
+              selectedOptionId={answers[QUESTIONS[currentIndex].id]}
+              onSelectOption={handleSelectOption}
+              onPrev={handlePrevOption}
+              observationLogs={observationLogs}
+            />
+          </div>
+        )}
+
+        {/* ========================================================
+            【PHASE 3: 診断結果画面】
+            ======================================================== */}
+        {phase === 'result' && result && mlPrediction && (
+          <div className="my-auto">
+            <ResultReport
+              result={result}
+              mlPrediction={mlPrediction}
+              selfReportedRaw={selfReportedRaw}
+              selfReportedExtracted={parseSelfReportedType(selfReportedRaw).extracted}
+              wormDefeated={wormDefeated}
+              onRestart={handleRestart}
+              rawAnswers={answers}
+              durationSeconds={durationSeconds}
+            />
+          </div>
+        )}
+
+        {/* 画面下部をてくてく歩く LSI芋虫 🐛 */}
+        <div className="mt-auto pt-2">
+          <LsiWorm
+            onWormDefeated={handleWormDefeated}
+            isDefeated={wormDefeated}
+          />
+        </div>
+
+      </main>
+
+      {/* フッター */}
+      <footer className="w-full bg-[#fdf2f6] border-t border-[#fbcfe8] py-3 text-center text-xs text-[#9d174d] font-mono">
+        <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-1">
+          <span>レトロMBTIターミナル // 8-FUNCTION ARCHIVE</span>
+          <span className="text-[11px] opacity-75">
+            Designed with Retro Pink & 8-Stack Cognitive Architecture
+          </span>
+        </div>
+      </footer>
+
+    </div>
+  );
+}

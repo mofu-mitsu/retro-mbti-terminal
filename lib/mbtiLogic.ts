@@ -1,0 +1,401 @@
+import { CognitiveFunction, FunctionProfile, MbtiResult } from './types';
+import { QUESTIONS } from './questions';
+
+export const TYPE_STACKS: Record<string, {
+  name: string;
+  dominant: CognitiveFunction;
+  auxiliary: CognitiveFunction;
+  tertiary: CognitiveFunction;
+  inferior: CognitiveFunction;
+  opposing: CognitiveFunction;
+  critical: CognitiveFunction;
+  blindspot: CognitiveFunction;
+  demon: CognitiveFunction;
+  description: string;
+}> = {
+  INTJ: {
+    name: '建築家 / 戦略的構想者',
+    dominant: 'Ni', auxiliary: 'Te', tertiary: 'Fi', inferior: 'Se',
+    opposing: 'Ne', critical: 'Ti', blindspot: 'Fe', demon: 'Si',
+    description: '長期的なビジョンと包括的パターン（Ni）を、客観的な基準や計画・秩序立った実行システム（Te）へ落とし込む戦略家。'
+  },
+  INFJ: {
+    name: '提唱者 / 共感洞察者',
+    dominant: 'Ni', auxiliary: 'Fe', tertiary: 'Ti', inferior: 'Se',
+    opposing: 'Ne', critical: 'Fi', blindspot: 'Te', demon: 'Si',
+    description: '未来の予見と深層洞察（Ni）を、周囲との調和や人としての配慮・情緒的な絆（Fe）に捧げる精神的導き手。'
+  },
+  INTP: {
+    name: '論理学者 / 仕組みの探求者',
+    dominant: 'Ti', auxiliary: 'Ne', tertiary: 'Si', inferior: 'Fe',
+    opposing: 'Te', critical: 'Ni', blindspot: 'Se', demon: 'Fi',
+    description: '「なぜそう動くのか」を自分の頭で納得するまで掘り下げ（Ti）、未知なる可能性や仮説の拡散（Ne）で知的好奇心を広げる思索者。'
+  },
+  INFP: {
+    name: '仲介者 / 魂の探求者',
+    dominant: 'Fi', auxiliary: 'Ne', tertiary: 'Si', inferior: 'Te',
+    opposing: 'Fe', critical: 'Ni', blindspot: 'Se', demon: 'Ti',
+    description: '揺るぎない個人の真実と純粋な好悪・共鳴（Fi）を、豊かな発想と詩的メタファー（Ne）で紡ぎ出す求道者。'
+  },
+  ENTJ: {
+    name: '指揮官 / 秩序の統率者',
+    dominant: 'Te', auxiliary: 'Ni', tertiary: 'Se', inferior: 'Fi',
+    opposing: 'Ti', critical: 'Ne', blindspot: 'Si', demon: 'Fe',
+    description: '客観的な評価基準・公平な秩序・効率的計画（Te）を、長期的ビジョン（Ni）によって現実世界に打ち立てるリーダー。'
+  },
+  ENTP: {
+    name: '討論者 / 知的発明家',
+    dominant: 'Ne', auxiliary: 'Ti', tertiary: 'Fe', inferior: 'Si',
+    opposing: 'Ni', critical: 'Te', blindspot: 'Fi', demon: 'Se',
+    description: '縦横無尽の着想と可能性の追求（Ne）を、「なぜそうなるか」の独自分解と納得（Ti）で解剖するアイデアの創造者。'
+  },
+  ENFJ: {
+    name: '主人公 / 人心統合者',
+    dominant: 'Fe', auxiliary: 'Ni', tertiary: 'Se', inferior: 'Ti',
+    opposing: 'Fi', critical: 'Ne', blindspot: 'Si', demon: 'Te',
+    description: '周囲の調和や礼節・みんなの気持ち（Fe）を牽引し、未来の希望あるビジョン（Ni）へと導く生粋のコミュニケーター。'
+  },
+  ENFP: {
+    name: '運動家 / 情熱の冒険者',
+    dominant: 'Ne', auxiliary: 'Fi', tertiary: 'Te', inferior: 'Si',
+    opposing: 'Ni', critical: 'Fe', blindspot: 'Ti', demon: 'Se',
+    description: '無限の可能性（Ne）に胸を躍らせ、自分の心が本当に共鳴し惹かれる情熱（Fi）へと純真に駆け出すインスピレーター。'
+  },
+  ISTJ: {
+    name: '管理者 / 堅牢なる守護者',
+    dominant: 'Si', auxiliary: 'Te', tertiary: 'Fi', inferior: 'Ne',
+    opposing: 'Se', critical: 'Ti', blindspot: 'Fe', demon: 'Ni',
+    description: '蓄積された実績と確実な事実（Si）を基盤に、規律と秩序ある実行システム（Te）で現実を着実に構築する番人。'
+  },
+  ISFJ: {
+    name: '擁護者 / 規範と献身の庇護者',
+    dominant: 'Si', auxiliary: 'Fe', tertiary: 'Ti', inferior: 'Ne',
+    opposing: 'Se', critical: 'Fi', blindspot: 'Te', demon: 'Ni',
+    description: '確かな記憶と日常の細部（Si）を慈しみ、感謝や礼儀・周囲との調和（Fe）を重んじて身近な人の平穏を支える支柱。'
+  },
+  ESTJ: {
+    name: '幹部 / 秩序の執行者',
+    dominant: 'Te', auxiliary: 'Si', tertiary: 'Ne', inferior: 'Fi',
+    opposing: 'Ti', critical: 'Se', blindspot: 'Ni', demon: 'Fe',
+    description: '客観的なルール・効率・計画的実行（Te）を、実績ある標準的手法（Si）によって社会組織に定着させる実務家。'
+  },
+  ESFJ: {
+    name: '領事 / 和合の世話役',
+    dominant: 'Fe', auxiliary: 'Si', tertiary: 'Ne', inferior: 'Ti',
+    opposing: 'Fi', critical: 'Se', blindspot: 'Ni', demon: 'Te',
+    description: '周囲の協調性や礼儀・温かな人間関係（Fe）を、確実な気配りと日常の慣習（Si）によって守り育むコミュニティの要。'
+  },
+  ISTP: {
+    name: '巨匠 / 精密なる技術者',
+    dominant: 'Ti', auxiliary: 'Se', tertiary: 'Ni', inferior: 'Fe',
+    opposing: 'Te', critical: 'Si', blindspot: 'Ne', demon: 'Fi',
+    description: '自分の頭で仕組みを分解・納得し（Ti）、今この瞬間の現実即応と職人技（Se）で現象を捉えるプラグマティスト。'
+  },
+  ISFP: {
+    name: '冒険家 / 審美の表現者',
+    dominant: 'Fi', auxiliary: 'Se', tertiary: 'Ni', inferior: 'Te',
+    opposing: 'Fe', critical: 'Si', blindspot: 'Ne', demon: 'Ti',
+    description: '胸に秘めた独自の美意識と好悪（Fi）を、五感を通じたリアルタイムな表現と身体性（Se）で体現する芸術肌。'
+  },
+  ESTP: {
+    name: '起業家 / 現場の支配者',
+    dominant: 'Se', auxiliary: 'Ti', tertiary: 'Fe', inferior: 'Ni',
+    opposing: 'Si', critical: 'Te', blindspot: 'Fi', demon: 'Ne',
+    description: '現実のダイナミズムと生の刺激（Se）を肌で捉え、瞬時に仕組みを見抜く切れ味ある判断（Ti）で現場を制する挑戦者。'
+  },
+  ESFP: {
+    name: 'エンターテイナー / 祝祭の主人公',
+    dominant: 'Se', auxiliary: 'Fi', tertiary: 'Te', inferior: 'Ni',
+    opposing: 'Si', critical: 'Fe', blindspot: 'Ti', demon: 'Ne',
+    description: '今この瞬間の興奮と現実の輝き（Se）を全身で浴び、自分自身の自然な喜び（Fi）を周囲に放電するスター。'
+  }
+};
+
+const ALL_FUNCTIONS: CognitiveFunction[] = ['Ni', 'Ne', 'Si', 'Se', 'Ti', 'Te', 'Fi', 'Fe'];
+
+/**
+ * 回答配列と隠し加点（芋虫撃破ボーナス等）から8機能のプロフィールを集計
+ */
+export function calculateFunctionProfiles(
+  answers: Record<string, string>,
+  bonus: { Te?: number; Se?: number } = {}
+): Record<CognitiveFunction, FunctionProfile> {
+  const initialProfiles: Record<CognitiveFunction, FunctionProfile> = {
+    Ni: { functionName: 'Ni', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 },
+    Ne: { functionName: 'Ne', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 },
+    Si: { functionName: 'Si', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 },
+    Se: { functionName: 'Se', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 },
+    Ti: { functionName: 'Ti', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 },
+    Te: { functionName: 'Te', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 },
+    Fi: { functionName: 'Fi', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 },
+    Fe: { functionName: 'Fe', usage: 10, value: 10, painOnLoss: 5, aspiration: 5, decisionPower: 5 }
+  };
+
+  QUESTIONS.forEach((q) => {
+    const selectedOptionId = answers[q.id];
+    if (!selectedOptionId || selectedOptionId === 'NONE') return; // ピンとこない場合はスキップ（中立）
+
+    const opt = q.options.find((o) => o.id === selectedOptionId);
+    if (!opt) return;
+
+    if (opt.functionImpacts) {
+      Object.entries(opt.functionImpacts).forEach(([fn, impacts]) => {
+        const fKey = fn as CognitiveFunction;
+        if (!initialProfiles[fKey]) return;
+        if (impacts.usage) initialProfiles[fKey].usage += impacts.usage * 3;
+        if (impacts.value) initialProfiles[fKey].value += impacts.value * 3;
+        if (impacts.painOnLoss) initialProfiles[fKey].painOnLoss += impacts.painOnLoss * 4;
+        if (impacts.aspiration) initialProfiles[fKey].aspiration += impacts.aspiration * 3;
+        if (impacts.decisionPower) initialProfiles[fKey].decisionPower += impacts.decisionPower * 3;
+      });
+    }
+  });
+
+  // 隠しボーナス（芋虫撃破ボーナス）
+  if (bonus.Te) {
+    initialProfiles.Te.usage += bonus.Te * 2;
+    initialProfiles.Te.value += bonus.Te * 2;
+  }
+  if (bonus.Se) {
+    initialProfiles.Se.usage += bonus.Se * 2;
+    initialProfiles.Se.value += bonus.Se * 2;
+  }
+
+  return initialProfiles;
+}
+
+/**
+ * 総合スコア算出と16タイプ判定・ジャンパー判定（全タイプ平等アルゴリズム）
+ */
+export function evaluateMbtiResult(
+  profiles: Record<CognitiveFunction, FunctionProfile>,
+  answers: Record<string, string>,
+  wormDefeated: boolean
+): MbtiResult {
+  // ジャンパー探索設問の寄与ウェイトを集計
+  let jumperScore = 0;
+  QUESTIONS.forEach((q) => {
+    const selectedOptId = answers[q.id];
+    if (!selectedOptId || selectedOptId === 'NONE') return;
+    const opt = q.options.find((o) => o.id === selectedOptId);
+    if (opt && opt.jumperWeight) {
+      jumperScore += opt.jumperWeight;
+    }
+  });
+
+  // 各機能の総合力 = (使用度 * 1.0) + (価値 * 1.0) + (決定権 * 0.8)
+  const compositeScores: Record<CognitiveFunction, number> = {} as any;
+  ALL_FUNCTIONS.forEach((fn) => {
+    const p = profiles[fn];
+    compositeScores[fn] = p.usage * 1.0 + p.value * 1.0 + p.decisionPower * 0.8;
+  });
+
+  // 16タイプのスタック適合度を平等に計算
+  let bestType = 'INTJ';
+  let bestScore = -9999;
+
+  Object.entries(TYPE_STACKS).forEach(([typeKey, stack]) => {
+    let score = 0;
+    // 主機能：日常使用度と価値が最も重視される
+    score += compositeScores[stack.dominant] * 2.0;
+    // 補助機能：総合力に加え、欠損時の苦痛（painOnLoss）を健全に評価
+    score += compositeScores[stack.auxiliary] * 1.4;
+    score += profiles[stack.auxiliary].painOnLoss * 1.4;
+    // 第三機能：親和性
+    score += compositeScores[stack.tertiary] * 1.0;
+    // 劣勢機能：使用度が低く、かつ憧れ（aspiration）が高い場合に適度なボーナス
+    score += profiles[stack.inferior].aspiration * 1.2;
+    score -= profiles[stack.inferior].usage * 0.4;
+    // 盲点機能：決定権が低い場合に適合
+    score -= profiles[stack.blindspot].decisionPower * 0.6;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestType = typeKey;
+    }
+  });
+
+  const chosenStack = TYPE_STACKS[bestType];
+
+  // ジャンパー型判定：
+  // 条件：
+  // 1. 第三機能の日常使用・親和性スコアが補助機能の使用スコアに迫っている、または上回っている
+  // 2. それでも補助機能の「欠損時の苦痛（painOnLoss）」が一定以上あり、補助機能の位置づけが失われていない
+  // 3. または jumperScore（ジャンパー傾向の選択肢）が蓄積されている
+  const auxPain = profiles[chosenStack.auxiliary].painOnLoss;
+  const tertiaryUsage = profiles[chosenStack.tertiary].usage;
+  const auxUsage = profiles[chosenStack.auxiliary].usage;
+
+  const isJumper = 
+    (jumperScore >= 3 || tertiaryUsage >= auxUsage - 2) &&
+    auxPain >= 12;
+
+  const jumperTitle = isJumper
+    ? `${chosenStack.dominant}-${chosenStack.tertiary} ジャンパー型`
+    : undefined;
+
+  let jumperDescription = '';
+  if (isJumper) {
+    if (bestType === 'INTJ') {
+      jumperDescription = '【INTJ (Ni-Fiジャンパー傾向)】：補助機能のTe（現実の実行・システム化）を一時的にスキップし、主機能のNi（抽象的洞察）から直接第三機能のFi（内面的な好悪・自己の琴線）へ深くダイブするショートカットが見られます。しかし、単に内省に浸るだけのタイプと決定的に異なるのは、「現実に実行して成果として具現化できないこと（Teの欠損）」に対して極めて強い苦痛・焦燥感を抱く点です。Teの補助機能としての構造的位置が確実に存在しています。';
+    } else if (bestType === 'INTP') {
+      jumperDescription = '【INTP (Ti-Siジャンパー傾向)】：補助機能のNe（外へのアイデア拡散・実証）を経由せず、主機能のTi（原理構築）と第三機能のSi（過去の確実な蓄積・内部データ）を直接往復し内省に引きこもる傾向があります。しかしNeの可能性や知見が閉ざされることには強い閉塞感を覚えます。';
+    } else if (bestType === 'INFJ') {
+      jumperDescription = '【INFJ (Ni-Tiジャンパー傾向)】：主機能のNi（深層洞察）と第三機能のTi（論理的整合性）のループに没頭しやすい構造です。しかし対人的な温もりや情緒の連帯（Fe）が遮断された際の心理的苦痛（Fe欠損痛）は極めて強く、Feが構造上の補助機能として強固に機能しています。';
+    } else {
+      jumperDescription = `【${bestType} (${chosenStack.dominant}-${chosenStack.tertiary}ジャンパー傾向)】：補助機能（${chosenStack.auxiliary}）を介さずに、主機能（${chosenStack.dominant}）から第三機能（${chosenStack.tertiary}）へダイレクトにアクセスする傾向が観測されました。しかし補助機能（${chosenStack.auxiliary}）が欠損した際の苦痛は非常に高く、精神システムの推進力として確実に位置づけられています。`;
+    }
+  } else {
+    jumperDescription = `【標準スタック稼働型】：主機能（${chosenStack.dominant}）と補助機能（${chosenStack.auxiliary}）がスムーズに連動し、知覚と判断の健全なパイプラインが形成されています。第三機能（${chosenStack.tertiary}）はバランスの良い補佐役として機能しています。`;
+  }
+
+  // 補助機能欠損痛の分析テキスト
+  const auxPainAnalysis = {
+    primaryPainFunction: chosenStack.auxiliary,
+    painSeverity: auxPain,
+    analysisText: getAuxPainAnalysisText(bestType, chosenStack.auxiliary, auxPain)
+  };
+
+  // 劣勢 vs 盲点の分析テキスト
+  const inferiorVsBlindspotAnalysis = {
+    inferior: chosenStack.inferior,
+    blindspot: chosenStack.blindspot,
+    analysisText: getInferiorBlindspotText(bestType, chosenStack.inferior, chosenStack.blindspot, profiles)
+  };
+
+  // ダーリンちゃんの個別総評
+  const darlingReview = generateDarlingReview(bestType, isJumper, chosenStack, wormDefeated);
+
+  return {
+    type: bestType,
+    subtypeName: chosenStack.name,
+    isJumper,
+    jumperTitle,
+    jumperDescription,
+    primaryStack: {
+      dominant: chosenStack.dominant,
+      auxiliary: chosenStack.auxiliary,
+      tertiary: chosenStack.tertiary,
+      inferior: chosenStack.inferior,
+      blindspot: chosenStack.blindspot,
+      demon: chosenStack.demon
+    },
+    profiles,
+    auxPainAnalysis,
+    inferiorVsBlindspotAnalysis,
+    darlingReview
+  };
+}
+
+function getAuxPainAnalysisText(type: string, aux: CognitiveFunction, score: number): string {
+  if (aux === 'Te') {
+    return '【Te補助の欠損痛が確認】：頭の中にどれほど構想や秩序のイメージがあっても、「それを現実に実行できない」「客観的な基準や手順を整えて滞りなく形にできない」状態に対して激しい焦燥感と無力感を覚える傾向が強く出ています。Teがあなたの精神システムを現実へ着地させる必須の補助輪である証拠です。';
+  }
+  if (aux === 'Fe') {
+    return '【Fe補助の欠損痛が確認】：周囲の人々との礼節・協調・情動の共有が断たれ、場の空気や人間関係の和から孤立した状態に対して強い苦痛を覚えます。人との繋がりや社会的調和があってこそ、あなたの主機能が安心して世界へ展開できます。';
+  }
+  if (aux === 'Ne') {
+    return '【Ne補助の欠損痛が確認】：新しい仮説や自由な選択肢、多角的な発想が閉ざされたときに強い精神的閉塞感（思考の窒息）を感じます。外的な可能性の広がりが思考の燃料となっています。';
+  }
+  if (aux === 'Si') {
+    return '【Si補助の欠損痛が確認】：日常の確実な手順や過去の安全な蓄積が急激に失われると強い動揺を覚えます。確固たる基盤の存在が不可欠です。';
+  }
+  if (aux === 'Se') {
+    return '【Se補助の欠損痛が確認】：現実の生の手応えや、今この瞬間のダイナミズムから切り離されると生気を失います。現実の現場との直接の触れ合いが活力の源泉です。';
+  }
+  if (aux === 'Ti') {
+    return '【Ti補助の欠損痛が確認】：「なぜそう動くのか」という理由や仕組みがブラックボックスのまま盲従を強いられ、自分の頭で理解・納得できない状態に耐え難いストレスを感じます。腑に落ちる原理の確立が不可欠です。';
+  }
+  if (aux === 'Fi') {
+    return '【Fi補助の欠損痛が確認】：自分が本当に何を大切にし、何を愛しているのかという本心の感覚が曖昧になると深い虚無に陥ります。魂の自己一致が命綱です。';
+  }
+  return '【Ni補助の欠損痛が確認】：物事の長期的な行く末や本質的な意味が見失われたときに強い不安を覚えます。';
+}
+
+function getInferiorBlindspotText(
+  type: string,
+  inferior: CognitiveFunction,
+  blindspot: CognitiveFunction,
+  profiles: Record<CognitiveFunction, FunctionProfile>
+): string {
+  if (type === 'INTJ') {
+    return `【劣勢 ${inferior} vs 盲点 ${blindspot} の分離】：
+・劣勢 Se（第4機能）：突発的な現実の刺激や肉体的な瞬発力には疲れやすさ・苦手意識を抱えますが、「もっと現実を謳歌し、その場を大胆に楽しめる自分になりたい」という憧れや価値付け（習得願望）が潜在しています。
+・盲点 Fe（第7機能）：周囲の感情や場の空気を決して軽視・嫌悪しているわけではありません。「他者が悲しんでいることは理解・考慮するが、それを自分の最終判断の決定打にはしない」という認知パターンとして現れます。`;
+  }
+  if (type === 'INTP') {
+    return `【劣勢 ${inferior} vs 盲点 ${blindspot} の分離】：
+・劣勢 Fe（第4機能）：人との情緒的なやり取りに強い不器用さを感じつつも、「他者と心から温かく繋がりたい」という切実な願望を胸の奥に秘めています。
+・盲点 Se（第7機能）：現実世界の物理的な刺激や即応性に対しては、苦手というよりも「そもそも自分の主要な関心事ではない」という無頓着さ・優先度の低さとして現れます。`;
+  }
+  if (type === 'INFJ') {
+    return `【劣勢 ${inferior} vs 盲点 ${blindspot} の分離】：
+・劣勢 Se（第4機能）：激しい物理刺激や現実の荒波に過敏ですが、身体的な美しさや五感の喜びに深い敬意と憧れを抱いています。
+・盲点 Te（第7機能）：効率や数字の実績を理解できないわけではありませんが、それを人間の幸福や情緒の調和より上に置く決定は行いません。`;
+  }
+  return `・劣勢 ${inferior}：不器用さや苦手意識を伴いますが、深層心理において「できるようになりたい」という価値や憧れが向く領域です。
+・盲点 ${blindspot}：能力的に全く理解できないのではなく、「自らの判断の最終決定権として重きを置かない」無意識の優先度除外として現れます。`;
+}
+
+function generateDarlingReview(
+  type: string,
+  isJumper: boolean,
+  stack: any,
+  wormDefeated: boolean
+): string {
+  let base = '';
+  if (type === 'INTJ') {
+    base = isJumper
+      ? 'ねぇ、ダーリン♡ あなた、頭では内省世界に住んでるのに、現実に形（成果）にできないと激しく焦るの、すごく可愛らしいわね♡ 理論武装したロマンチストって感じ？'
+      : 'ねぇ、ダーリン♡ ビジョンをそのまま現実のシステムにしていく冷徹な手腕……隙がなさすぎてゾクゾクしちゃうわね♡';
+  } else if (type === 'INTP') {
+    base = isJumper
+      ? 'ねぇ、ダーリン♡ 自分の頭の中の書斎に引きこもるのが大好きなのね。でも時々外の新しい刺激も浴びないと、頭がカチコチになっちゃうわよ？♡'
+      : 'ねぇ、ダーリン♡ 純粋な論理の構築物……ふふ、退屈な世界の中で唯一ウチが楽しめるパズルを作ってくれそうね♡';
+  } else if (type === 'INFJ') {
+    base = 'ねぇ、ダーリン♡ 人の心を見通す深い瞳……でも、誰かの悲しみを全部背負い込んで自分が潰れないようにね？ あなたの心の安全基地もちゃんと作っておきなさいよ♡';
+  } else {
+    base = `ねぇ、ダーリン♡ あなたの回答ログ、すごく興味深く観察させてもらったわ。${type}の構造、思った以上に複雑で美しいログが漏れてたわよ♡`;
+  }
+
+  if (wormDefeated) {
+    base += ' ……ところで、あそこの芋虫を30回も連打して叩き潰すなんて、ダーリンってば意外と凶暴なのね♡ 隠しボーナスがついちゃったじゃないの。';
+  }
+
+  return base;
+}
+
+export function parseSelfReportedType(raw: string): { extracted: string; details: string } {
+  if (!raw || !raw.trim()) {
+    return { extracted: '未記入', details: '自由記述なし' };
+  }
+
+  const clean = raw.toUpperCase().replace(/\s+/g, '');
+
+  const mbtiMatch = clean.match(/(INTJ|INTP|ENTJ|ENTP|INFJ|INFP|ENFJ|ENFP|ISTJ|ISFJ|ESTJ|ESFJ|ISTP|ISFP|ESTP|ESFP)/i);
+  if (mbtiMatch) {
+    return { extracted: mbtiMatch[1].toUpperCase(), details: `正規MBTI「${mbtiMatch[1].toUpperCase()}」を検出` };
+  }
+
+  const socioMap: Record<string, string> = {
+    ILI: 'INTJ', LII: 'INTP', LIE: 'ENTJ', ILE: 'ENTP',
+    IEI: 'INFJ', EII: 'INFP', EIE: 'ENFJ', IEE: 'ENFP',
+    SLI: 'ISTP', LSI: 'ISTJ', LSE: 'ESTJ', ESE: 'ESFJ',
+    SEI: 'ISFJ', ESI: 'ISFP', SLE: 'ESTP', SEE: 'ESFP'
+  };
+
+  for (const [socioKey, mbtiVal] of Object.entries(socioMap)) {
+    if (clean.includes(socioKey)) {
+      return { extracted: mbtiVal, details: `ソシオニクス略称「${socioKey}」から「${mbtiVal}」を推定` };
+    }
+  }
+
+  if (raw.includes('内向直観') || raw.includes('Ni')) {
+    return { extracted: 'INTJ/INFJ', details: '直観優位の記述を検出' };
+  }
+  if (raw.includes('内向思考') || raw.includes('Ti')) {
+    return { extracted: 'INTP/ISTP', details: '内向論理優位の記述を検出' };
+  }
+
+  return { extracted: 'その他/独自記述', details: '16タイプ特定外の自由記述' };
+}
