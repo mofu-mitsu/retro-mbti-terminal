@@ -17,6 +17,7 @@ import { DarlingChan } from '../components/DarlingChan';
 import { LsiWorm } from '../components/LsiWorm';
 import { SelfReportInput } from '../components/SelfReportInput';
 import { QuizTerminal } from '../components/QuizTerminal';
+import { SeCodingChallenge } from '../components/SeCodingChallenge';
 import { ResultReport } from '../components/ResultReport';
 
 import { Play, Layers } from 'lucide-react';
@@ -267,7 +268,14 @@ export default function Home() {
             {/* 上部ナビゲーター：ダーリンちゃん */}
             <DarlingChan currentComment={darlingComment} />
 
-            {/* クイズコンソール */}
+            {/* クイズコンソール（実践課題は専用コンポーネント） */}
+            {flow[currentIndex].challenge === 'se-coding' ? (
+              <SeCodingChallenge
+                question={flow[currentIndex]}
+                onSelectOption={handleSelectOption}
+                onPrev={handlePrevOption}
+              />
+            ) : (
             <QuizTerminal
               currentQuestion={flow[currentIndex]}
               currentIndex={currentIndex}
@@ -277,6 +285,7 @@ export default function Home() {
               onPrev={handlePrevOption}
               observationLogs={observationLogs}
             />
+            )}
           </div>
         )}
 

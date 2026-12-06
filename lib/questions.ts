@@ -1194,5 +1194,84 @@ observationLog: 'DEEP_DIVE: Low Interest in Others Emotions (Fe blindspot-like)'
 ]
 }
 }
+},
+{
+id: 'Q18',
+category: 'perception',
+categoryLabel: '実践テスト（記号変換チャレンジ）',
+title: '実践テストよ、ダーリン♡ 見本の対応表を見て、記号に対応する数字をできるだけ速く押していってね。途中でやめても大丈夫。',
+description: '自己申告ではなく、実際の作業の様子を観測します。速さそのものより「急かされる作業への反応」を見ています。',
+challenge: 'se-coding',
+options: [
+{
+id: 'A',
+label: '速く・正確にこなした',
+functionImpacts: { Se: { usage: 3 } },
+darlingComment: '手が速いわね！現場対応力の片鱗を見たわ♡',
+observationLog: 'PRACTICE: Coding Task - Fast & Accurate'
+},
+{
+id: 'B',
+label: '普通のペースでこなした',
+functionImpacts: { Se: { usage: 1 } },
+darlingComment: '淡々とこなしたわね♡',
+observationLog: 'PRACTICE: Coding Task - Moderate Pace'
+},
+{
+id: 'C',
+label: '時間がかかった／ミスが多かった',
+functionImpacts: {},
+darlingComment: '急かされる作業は消耗するわよね♡',
+observationLog: 'PRACTICE: Coding Task - Slow or Error-prone'
+},
+{
+id: 'D',
+label: '途中でやめた／時間切れ',
+functionImpacts: { Se: { painOnLoss: 2 } },
+darlingComment: 'やめたくなった気持ち、正直に教えてくれてありがとう♡',
+observationLog: 'PRACTICE: Coding Task - Abandoned / Timed Out'
+}
+]
+},
+{
+id: 'Q19',
+category: 'aux_pain',
+categoryLabel: '実践テストの感想（急かされる感覚）',
+title: 'さっきの「急かされる作業」、正直どうだった？',
+description: '実践直後の感覚を観測します。理想の自己像ではなく、今の実感で選んでください。',
+options: [
+{
+id: 'A',
+label: '急かされるのが本当に苦手。焦って空回りする感じがして、かなり消耗した',
+subLabel: '時間に追われること自体が苦痛',
+functionImpacts: { Se: { painOnLoss: 3, aspiration: 1 } },
+darlingComment: '急かされる苦痛、よく分かるわ……お疲れさま♡',
+observationLog: 'SE_PRESSURE: Strong Aversion to Being Rushed'
+},
+{
+id: 'B',
+label: '急ぐのは嫌いじゃない。むしろノッてきて楽しかった',
+subLabel: 'スピード感そのものが気持ちいい',
+functionImpacts: { Se: { usage: 3, value: 2 } },
+darlingComment: 'ノッてくるタイプね！その瞬発力、羨ましいわ♡',
+observationLog: 'SE_PRESSURE: Enjoys Speed & Momentum'
+},
+{
+id: 'C',
+label: 'イライラはしたけど、作業自体は普通にこなせた',
+subLabel: '不快感はあるが実務は回る',
+functionImpacts: { Se: { usage: 1, painOnLoss: 1 } },
+darlingComment: 'イライラしつつも回せるのね。実務家だわ♡',
+observationLog: 'SE_PRESSURE: Irritated but Functional'
+},
+{
+id: 'D',
+label: '特に何も感じなかった。淡々とやっただけ',
+subLabel: '急かされても動じない',
+functionImpacts: { Si: { usage: 1 } },
+darlingComment: '淡々とこなす安定感ね♡',
+observationLog: 'SE_PRESSURE: Neutral / Unfazed'
+}
+]
 }
 ];
