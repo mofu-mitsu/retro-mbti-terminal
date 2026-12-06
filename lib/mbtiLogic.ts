@@ -290,7 +290,7 @@ export function evaluateMbtiResult(
   //    （痛みがなければジャンパーではなく、単に別のタイプとして扱う）
   const auxPain = profiles[chosenStack.auxiliary].painOnLoss;
 
-  const isJumper = jumperScore >= 3 && auxPain >= 12;
+  const rawJumper = jumperScore >= 3 && auxPain >= 12;
 
   // 現在の橋渡し状態（Q22優先、未回答ならQ08で補完）：
   // 「欠損痛」は不調時の記憶として出やすいため、ジャンパー判定を
@@ -301,12 +301,13 @@ export function evaluateMbtiResult(
   else if (answers['Q22'] === 'C') jumperState = 'blocked';
   else if (answers['Q08'] === 'A') jumperState = 'functional';
 
+  // 現在の橋渡しが機能している場合は、ジャンパーとは読まず本来の型として扱う
+  const isJumper = rawJumper && jumperState !== 'functional';
+
   const jumperTitle = isJumper
-    ? jumperState === 'functional'
-      ? `${chosenStack.dominant}-${chosenStack.tertiary} ジャンパー傾向（現在は橋渡し機能中）`
-      : jumperState === 'episodic'
-        ? `${chosenStack.dominant}-${chosenStack.tertiary} ジャンパー傾向（不調時に出る癖）`
-        : `${chosenStack.dominant}-${chosenStack.tertiary} ジャンパー型`
+    ? jumperState === 'episodic'
+      ? `${chosenStack.dominant}-${chosenStack.tertiary} ジャンパー傾向（不調時に出る癖）`
+      : `${chosenStack.dominant}-${chosenStack.tertiary} ジャンパー型`
     : undefined;
 
   let jumperDescription = '';
@@ -322,11 +323,12 @@ export function evaluateMbtiResult(
     }
   } else {
     jumperDescription = `【標準スタック稼働型】：主機能（${chosenStack.dominant}）と補助機能（${chosenStack.auxiliary}）がスムーズに連動し、知覚と判断の健全なパイプラインが形成されています。第三機能（${chosenStack.tertiary}）はバランスの良い補佐役として機能しています。`;
+    if (rawJumper && jumperState === 'functional') {
+      jumperDescription += '【補足】ジャンパー的な欠損痛の回答も見られましたが、現在の橋渡しが機能しているため、ジャンパーとは読まず本来の型として判定します。欠損痛は不調時に出る傾向として記録されます。';
+    }
   }
 
-  if (isJumper && jumperState === 'functional') {
-    jumperDescription += 'ただし現在の状態としては、補助機能の橋渡しは機能しているとの回答です。検出された欠損痛は主に不調時に出る傾向であり、現在の稼働は標準スタックに近い読みです。ジャンパーというより「不調時に出る癖」として扱ってください。';
-  } else if (isJumper && jumperState === 'episodic') {
+  if (isJumper && jumperState === 'episodic') {
     jumperDescription += 'ただし現在の状態としては、普段は橋渡しができており、欠損痛は調子が悪い時に強く出る傾向です。ジャンパー判定は「調子の波」として読むのが近いです。';
   }
 
