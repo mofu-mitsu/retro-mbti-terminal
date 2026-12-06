@@ -18,6 +18,7 @@ import { LsiWorm } from '../components/LsiWorm';
 import { SelfReportInput } from '../components/SelfReportInput';
 import { QuizTerminal } from '../components/QuizTerminal';
 import { SeCodingChallenge } from '../components/SeCodingChallenge';
+import { NiConvergenceChallenge } from '../components/NiConvergenceChallenge';
 import { ResultReport } from '../components/ResultReport';
 
 import { Play, Layers } from 'lucide-react';
@@ -271,6 +272,12 @@ export default function Home() {
             {/* クイズコンソール（実践課題は専用コンポーネント） */}
             {flow[currentIndex].challenge === 'se-coding' ? (
               <SeCodingChallenge
+                question={flow[currentIndex]}
+                onSelectOption={handleSelectOption}
+                onPrev={handlePrevOption}
+              />
+            ) : flow[currentIndex].challenge === 'ni-common' ? (
+              <NiConvergenceChallenge
                 question={flow[currentIndex]}
                 onSelectOption={handleSelectOption}
                 onPrev={handlePrevOption}

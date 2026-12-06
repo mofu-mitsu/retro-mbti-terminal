@@ -1273,5 +1273,81 @@ darlingComment: '淡々とこなす安定感ね♡',
 observationLog: 'SE_PRESSURE: Neutral / Unfazed'
 }
 ]
+},
+{
+id: 'Q20',
+category: 'perception',
+categoryLabel: '実践テスト（共通点さがし）',
+title: '実践テストその2よ、ダーリン♡ バラバラに見える3つのものに共通するものを探してみて。制限時間はないから、じっくりどうぞ。',
+description: '自己申告ではなく、実際に探す過程を観測します。直感でひとつに絞れるか、具体的な見た目に寄るかを見ています。',
+challenge: 'ni-common',
+options: [
+{
+id: 'A',
+label: '3問とも本質的な共通点に辿り着いた',
+functionImpacts: { Ni: { usage: 3 } },
+darlingComment: 'バラバラなものがひとつに収束する感覚、掴めてるわね♡',
+observationLog: 'PRACTICE: Convergence Task - Essence Reached x3'
+},
+{
+id: 'B',
+label: '2問は本質的な共通点に辿り着いた',
+functionImpacts: { Ni: { usage: 1 } },
+darlingComment: '収束の芽はあるわね♡',
+observationLog: 'PRACTICE: Convergence Task - Essence Reached x2'
+},
+{
+id: 'C',
+label: '具体的な見た目や用途の共通点を選ぶことが多かった',
+functionImpacts: { Si: { usage: 1 } },
+darlingComment: '目に見える共通点から入るタイプね♡',
+observationLog: 'PRACTICE: Convergence Task - Surface-oriented'
+},
+{
+id: 'D',
+label: '共通点はあまり見つからなかった',
+functionImpacts: {},
+darlingComment: '見つからないのも大事なデータよ♡',
+observationLog: 'PRACTICE: Convergence Task - No Convergence'
 }
+]
+},
+{
+id: 'Q21',
+category: 'perception',
+categoryLabel: '実践テストの感想（収束の感覚）',
+title: 'さっきの「共通点さがし」、頭の中ではどんな感じだった？',
+description: '実践直後の感覚を観測します。',
+options: [
+{
+id: 'A',
+label: 'バラバラだったものが、自然と「ひとつの答え」に絞られていく感覚があった',
+functionImpacts: { Ni: { usage: 2, value: 1 } },
+darlingComment: 'ひとつに収束していく感覚、それよ♡',
+observationLog: 'NI_PROCESS: Felt Convergence to One Answer'
+},
+{
+id: 'B',
+label: 'いろんな可能性が次々に広がって、ひとつに絞るのが難しかった',
+functionImpacts: { Ne: { usage: 2 } },
+darlingComment: '広がっていく方に引っ張られるのね♡',
+observationLog: 'NI_PROCESS: Divergence over Convergence'
+},
+{
+id: 'C',
+label: '見た目や具体的な用途・経験したことのある場面から考えた',
+functionImpacts: { Si: { usage: 1 }, Se: { usage: 1 } },
+darlingComment: '具体から入る思考なのね♡',
+observationLog: 'NI_PROCESS: Concrete Anchoring'
+},
+{
+id: 'D',
+label: '正直、よく分からなかった',
+functionImpacts: {},
+darlingComment: '分からない、も立派な観測結果よ♡',
+observationLog: 'NI_PROCESS: Unclear'
+}
+]
+}
+
 ];
