@@ -63,6 +63,7 @@ export interface MbtiResult {
   subtypeName: string;            // 例: "建築家 / 戦略的設計者"
   isJumper: boolean;              // ジャンパー型フラグ
   jumperTitle?: string;           // 例: "Ni-Fi ジャンパー型"
+  jumperState?: 'functional' | 'episodic' | 'blocked' | 'unknown'; // ジャンパー時の現在の橋渡し状態（Q22/Q08）
   jumperDescription?: string;     // ジャンパー型の心理構造解説
   primaryStack: {
     dominant: CognitiveFunction;

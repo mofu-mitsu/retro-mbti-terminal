@@ -243,7 +243,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             </h1>
             {result.isJumper && (
               <span className="bg-[#db2777] text-white text-xs sm:text-sm font-bold px-2.5 py-1 rounded-full shadow-sm">
-                ジャンパー型
+                {result.jumperState === 'functional' || result.jumperState === 'episodic' ? 'ジャンパー傾向' : 'ジャンパー型'}
               </span>
             )}
           </div>
