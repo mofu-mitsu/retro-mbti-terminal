@@ -161,8 +161,42 @@ export function calculateFunctionProfiles(
     initialProfiles.Se.value += bonus.Se * 2;
   }
 
+  // 次元ごとの正規化:
+  // 設問によって加点機会の多い機能（判断機能など）と少ない機能（知覚機能）の
+  // 機会格差を消すため、各機能・各次元の理論最大値で割って 0-50 に揃える。
+  // painOnLoss は補助機能判定の絶対閾値に使うため生値のまま残す。
+  const DIMS = ['usage', 'value', 'decisionPower'] as const;
+  const MULT: Record<string, number> = { usage: 3, value: 3, decisionPower: 3 };
+  const BASE: Record<string, number> = { usage: 10, value: 10, decisionPower: 5 };
+  const maxima: Record<CognitiveFunction, Record<string, number>> = {} as any;
+  ALL_FUNCTIONS.forEach((fn) => {
+    maxima[fn] = {};
+    DIMS.forEach((dim) => {
+      let max = BASE[dim];
+      QUESTIONS.forEach((q) => {
+        let qMax = 0;
+        q.options.forEach((o) => {
+          const v = o.functionImpacts?.[fn]?.[dim];
+          if (v && v > qMax) qMax = v;
+        });
+        max += qMax * MULT[dim];
+      });
+      maxima[fn][dim] = max;
+    });
+  });
+  ALL_FUNCTIONS.forEach((fn) => {
+    const p = initialProfiles[fn];
+    DIMS.forEach((dim) => {
+      const max = maxima[fn][dim];
+      if (max > 0) {
+        (p as any)[dim] = Math.round(((p as any)[dim] / max) * 50 * 10) / 10;
+      }
+    });
+  });
+
   return initialProfiles;
 }
+
 
 /**
  * 総合スコア算出と16タイプ判定・ジャンパー判定（全タイプ平等アルゴリズム）
@@ -217,18 +251,15 @@ export function evaluateMbtiResult(
 
   const chosenStack = TYPE_STACKS[bestType];
 
-  // ジャンパー型判定：
+  // ジャンパー型判定（記事「ジャンパー型について語る」の定義に準拠）：
   // 条件：
-  // 1. 第三機能の日常使用・親和性スコアが補助機能の使用スコアに迫っている、または上回っている
-  // 2. それでも補助機能の「欠損時の苦痛（painOnLoss）」が一定以上あり、補助機能の位置づけが失われていない
-  // 3. または jumperScore（ジャンパー傾向の選択肢）が蓄積されている
+  // 1. ジャンパー探索設問（Q06/Q07のペア直通、Q08の橋渡しの断絶、Q15の欠損痛）で
+  //    主機能→第三機能の直通パターンが実際に選ばれている（jumperScore >= 3）
+  // 2. それでも補助機能の「欠損時の苦痛（painOnLoss）」が一定以上ある
+  //    （痛みがなければジャンパーではなく、単に別のタイプとして扱う）
   const auxPain = profiles[chosenStack.auxiliary].painOnLoss;
-  const tertiaryUsage = profiles[chosenStack.tertiary].usage;
-  const auxUsage = profiles[chosenStack.auxiliary].usage;
 
-  const isJumper = 
-    (jumperScore >= 3 || tertiaryUsage >= auxUsage - 2) &&
-    auxPain >= 12;
+  const isJumper = jumperScore >= 3 && auxPain >= 12;
 
   const jumperTitle = isJumper
     ? `${chosenStack.dominant}-${chosenStack.tertiary} ジャンパー型`
@@ -241,7 +272,7 @@ export function evaluateMbtiResult(
     } else if (bestType === 'INTP') {
       jumperDescription = '【INTP (Ti-Siジャンパー傾向)】：補助機能のNe（外へのアイデア拡散・実証）を経由せず、主機能のTi（原理構築）と第三機能のSi（過去の確実な蓄積・内部データ）を直接往復し内省に引きこもる傾向があります。しかしNeの可能性や知見が閉ざされることには強い閉塞感を覚えます。';
     } else if (bestType === 'INFJ') {
-      jumperDescription = '【INFJ (Ni-Tiジャンパー傾向)】：主機能のNi（深層洞察）と第三機能のTi（論理的整合性）のループに没頭しやすい構造です。しかし対人的な温もりや情緒の連帯（Fe）が遮断された際の心理的苦痛（Fe欠損痛）は極めて強く、Feが構造上の補助機能として強固に機能しています。';
+      jumperDescription = '【INFJ (Ni-Tiジャンパー傾向)】：主機能のNi（深層洞察）と第三機能のTi（自分の頭で仕組みを理解し、納得するまで掘り下げる思考）の内向きループに没頭しやすい構造です。しかし対人的な温もりや情緒の連帯（Fe）が遮断された際の心理的苦痛（Fe欠損痛）は極めて強く、Feが構造上の補助機能として強固に機能しています。';
     } else {
       jumperDescription = `【${bestType} (${chosenStack.dominant}-${chosenStack.tertiary}ジャンパー傾向)】：補助機能（${chosenStack.auxiliary}）を介さずに、主機能（${chosenStack.dominant}）から第三機能（${chosenStack.tertiary}）へダイレクトにアクセスする傾向が観測されました。しかし補助機能（${chosenStack.auxiliary}）が欠損した際の苦痛は非常に高く、精神システムの推進力として確実に位置づけられています。`;
     }
