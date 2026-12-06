@@ -122,7 +122,7 @@ description: '8つの心理機能を対等に並べた網羅的な選択です�
 options: [
 {
 id: 'A',
-label: '複雑な情報から「先行きや本質的なテーマ」を鋭く直感し、未来を予測すること',
+label: 'バラバラな情報の中に共通するパターンや本質を見抜き、ひとつの見通しへ収束させること',
 functionImpacts: { Ni: { usage: 4}},
 darlingComment: '未来を見通す直感ね。千里眼でもついてるのかしら♡',
 observationLog: 'PRIMARY_TALENT: Holistic Intuition & Future Sight'
@@ -191,7 +191,7 @@ description: '普段健全に活かしているからこそ、失ったときに
 options: [
 {
 id: 'A',
-label: '：物事の先行きや生きる意味が見失われ、深い暗闇の中で足踏みすること',
+label: '：物事の意味や、全体を貫くパターンが見失われ、深い暗闇の中で足踏みすること',
 functionImpacts: { Ni: { painOnLoss: 4}},
 darlingComment: '見通しが立たない暗闇は一番の恐怖よね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Vision & Direction'
@@ -260,7 +260,7 @@ description: '普段使うかどうかではなく、その機能にどれだけ
 options: [
 {
 id: 'A',
-label: '物事の先行きや本質を見通す力。意味のないことに時間を使いたくない',
+label: '物事の共通パターンや本質を見抜く力。意味のないことに時間を使いたくない',
 functionImpacts: { Ni: { value: 4}},
 darlingComment: '先を見通す目が宝物なのね♡',
 observationLog: 'CORE_VALUE: Vision & Meaning'
@@ -568,7 +568,7 @@ observationLog: 'FE_PROFILE: Social & Emotional Impact As Primary Consideration'
 },
 {
 id: 'C',
-label: 'みんなにどう思われるかよりも、「自分の心に照らして本当に納得できるか・誠実か」を一番に大切にする',
+label: 'みんなにどう思われるかよりも、「自分の心に照らして本当に納得できるか」を一番に大切にする',
 subLabel: '集団の機嫌や規範よりも、自分自身の純粋な内心の感覚・好悪を貫く',
 functionImpacts: { Fi: { usage: 3, decisionPower: 3}},
 darlingComment: '自分を偽らない生き方。傷つくことも多そうだけど美しいわ♡',
@@ -592,12 +592,12 @@ observationLog: 'LOGIC_PROFILE: Emotions Deconstructed Mechanistically'
 id: 'Q10',
 category: 'aspiration',
 categoryLabel: '習得願望（8択・願望）',
-title: 'もし魔法のように「今より自由に使いこなせる力」を一つだけ授かるとしたら、どれに一番強く惹かれますか？',
-description: '普段苦手でありながらも、内心で価値を感じて克服したいと願う機能（劣勢機能）を特定します。',
+title: '普段はできない・苦手だけど、もし魔法のように「今より自由に使いこなせる力」を一つだけ授かるとしたら、どれに一番強く惹かれますか？',
+description: '得意なものではなく、普段できない・苦手なものの中から選んでください。苦手でありながら内心で価値を感じて克服したいと願う機能（劣勢機能）を特定します。',
 options: [
 {
 id: 'A',
-label: '物事の本質や先行きを、もっと鋭く確信を持って見通せる力',
+label: 'バラバラな物事の共通点やパターンを見抜いて、本質をひとつに見通せる力',
 functionImpacts: { Ni: { aspiration: 4}},
 darlingComment: '先を見通す力への憧れね♡',
 observationLog: 'ASPIRATION: Vision & Foresight'
@@ -618,7 +618,7 @@ observationLog: 'ASPIRATION: Steady Accumulation'
 },
 {
 id: 'D',
-label: '余計な深読みをやめて、今この瞬間の現実や身体に溶け込み、瞬発力とバイタリティで現実を謳歌する力',
+label: '深読みしすぎず、今この瞬間の現実や身体にちゃんと注意を向けられる力。普段は注意力が散漫だから、現実をしっかり見れるようになりたい',
 functionImpacts: { Se: { aspiration: 4}},
 darlingComment: '現実のその場に飛び込む力への憧れ……たまには頭を空っぽにして遊びたい？♡',
 observationLog: 'ASPIRATION: Real-time Physical Vitality'
@@ -667,7 +667,7 @@ description: '自分にとって自然と優先順位が下がるもの（盲点
 options: [
 {
 id: 'A',
-label: '目先の事実や手順ばかりにこだわって、「そもそもこの先どうなるのか」という大きな意味や先行きを全く考えないこと',
+label: '目先の事実や手順ばかりにこだわって、物事の意味や全体のパターン・つながりを考えようとしないこと',
 subLabel: '長期的な意味や見通しへの関心が薄い',
 functionImpacts: { Si: { value: 2}, Se: { value: 2}},
 darlingComment: '先を見ないことへの苛立ちね♡',
@@ -675,8 +675,8 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Long-term Meaning'
 },
 {
 id: 'B',
-label: '決まったやり方に固執して、「別の可能性」を試そうともしないこと',
-subLabel: '可能性の拡張への関心が薄い',
+label: 'ひとつの解釈ややり方に固執して、「別の見方をしたらどうか」と発想を広げようとしないこと',
+subLabel: 'アイデアや解釈の拡張への関心が薄い',
 functionImpacts: { Si: { value: 2}, Ti: { value: 2}},
 darlingComment: '可能性を閉ざすことへの苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for New Possibilities'

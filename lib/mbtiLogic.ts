@@ -23,7 +23,7 @@ export const TYPE_STACKS: Record<string, {
     name: '提唱者 / 共感洞察者',
     dominant: 'Ni', auxiliary: 'Fe', tertiary: 'Ti', inferior: 'Se',
     opposing: 'Ne', critical: 'Fi', blindspot: 'Te', demon: 'Si',
-    description: '未来の予見と深層洞察（Ni）を、周囲との調和や人としての配慮・情緒的な絆（Fe）に捧げる精神的導き手。'
+    description: '物事の深層パターンや意味を見抜く洞察（Ni）を、周囲との調和や人としての配慮・情緒的な絆（Fe）に捧げる精神的導き手。'
   },
   INTP: {
     name: '論理学者 / 仕組みの探求者',
@@ -53,7 +53,7 @@ export const TYPE_STACKS: Record<string, {
     name: '主人公 / 人心統合者',
     dominant: 'Fe', auxiliary: 'Ni', tertiary: 'Se', inferior: 'Ti',
     opposing: 'Fi', critical: 'Ne', blindspot: 'Si', demon: 'Te',
-    description: '周囲の調和や礼節・みんなの気持ち（Fe）を牽引し、未来の希望あるビジョン（Ni）へと導く生粋のコミュニケーター。'
+    description: '周囲の調和や礼節・みんなの気持ち（Fe）を牽引し、物事の意味や方向性のビジョン（Ni）へと導く生粋のコミュニケーター。'
   },
   ENFP: {
     name: '運動家 / 情熱の冒険者',
