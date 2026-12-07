@@ -12,8 +12,8 @@ import { Question} from './types';
 // 模倣であることが多いため、Q13の深掘り（Q13F）で分離して観測する。
 // - Fi = 個人的な好き嫌い・心地よさ。関係性の倫理（ソシオFi）は入れない。
 // - Fe = 社会的規範・礼儀・感謝・みんなの気持ち。共感（わかる〜）はFi共鳴と区別する。
-// - Te = 外から測れる成果・効率・客観的基準・計画・実行（T1/T3/T8を広く含む）。
-// 「公平なルールで整える」「現実が滞りなく機能するか」はソシオTe寄りの像なので入れない。
+// - Te = 外的秩序・公平・客観的評価基準・規律・計画・配置・資源配分・実行（T1/T3/T8を広く含む）。
+// 「効率的に機能するか」「事実そのものへの着目」はソシオの外向論理に寄るので、文面の軸にはしない。
 // 無駄の「発見」はTi寄り、「改善・実行」はTe。
 // 3. ジャンパー判定は記事「ジャンパー型について語る」の定義に従う:
 // 主機能→第三機能の直通があり、かつ補助機能が使えないことへの「痛み」がある場合のみジャンパー。
@@ -97,7 +97,7 @@ observationLog: 'PERCEPTION_VECTOR: Verification & Practical Memory'
 {
 id: 'D',
 label: '今目の前で起きている現実の変化やリアルタイムな刺激に、身体ごと即座に飛び込む',
-subLabel: '頭で考え込むより、直に体験して瞬発力で対応する',
+subLabel: '頭で考え込むより、直に体験して瞬発力で対応する。五感の心地よさや質感の良し悪しにも敏感',
 functionImpacts: { Se: { usage: 3}},
 darlingComment: 'リアルタイムで生きる肉体派？頭より先に身体が動くのね♡',
 observationLog: 'PERCEPTION_VECTOR: Immediate Action & Direct Physical Touch'
@@ -125,10 +125,10 @@ observationLog: 'JUDGMENT_AXIS: Internal Comprehension & Mechanism Curiosity'
 },
 {
 id: 'B',
-label: '現実に成果が出るか、無駄なく効率よく進められるか。数字やデータなど、客観的に測れる基準で判断できるか',
-subLabel: '外から確認できる物差しを重視し、計画を立てて現実に形として残す',
+label: '客観的な評価基準や公平なルールに沿って、計画や配置を整え、目標に向けて物事を前に進められるか',
+subLabel: '乱雑な状態を秩序ある状態に導き、決めたことを実行して現実を動かす',
 functionImpacts: { Te: { decisionPower: 3}},
-darlingComment: '数字で測れる成果と効率、そして現実を動かす実行力……無駄がなくて潔いわね♡',
+darlingComment: '公平な基準と秩序、そして現実を動かす実行力……無駄がなくて潔いわね♡',
 observationLog: 'JUDGMENT_AXIS: Objective Criteria & Pragmatic Order'
 },
 {
@@ -183,7 +183,7 @@ observationLog: 'PRIMARY_TALENT: Methodical Stability & Experience'
 },
 {
 id: 'D',
-label: '周囲の物理的変化やその場の空気に素早く反応し、身体を使って現場を動かすこと',
+label: '周囲の物理的変化や、五感の心地よさ・質感に敏感に反応し、身体を使って現場を動かすこと',
 functionImpacts: { Se: { usage: 4}},
 darlingComment: '現場の瞬発力！頭で考える前に動けるの、羨ましいわ♡',
 observationLog: 'PRIMARY_TALENT: Real-time Agility & Sensory Engagement'
@@ -321,7 +321,7 @@ observationLog: 'CORE_VALUE: Accumulated Stability'
 },
 {
 id: 'D',
-label: '今この瞬間を身体で感じ、現実を生きているという実感。瞬発力と躍動感',
+label: '今この瞬間を身体で感じ、現実を生きているという実感。瞬発力と躍動感、五感の心地よさ',
 functionImpacts: { Se: { value: 4}},
 darlingComment: '生きてる実感が何より大事ってことね♡',
 observationLog: 'CORE_VALUE: Lived Physical Presence'
@@ -335,10 +335,10 @@ observationLog: 'CORE_VALUE: Personal Understanding'
 },
 {
 id: 'F',
-label: '現実に成果として形になること。無駄なく効率よく進み、数字で確認できること',
+label: '物事が秩序だって進み、成果として形になること。公平な基準と、計画を立てて実行する力',
 functionImpacts: { Te: { value: 4}},
-darlingComment: '成果が形になって残る世界が大事なのね♡',
-observationLog: 'CORE_VALUE: Measurable Results & Efficiency'
+darlingComment: '物事がきちんと回る世界が大事なのね♡',
+observationLog: 'CORE_VALUE: Order, Fairness & Results'
 },
 {
 id: 'G',
