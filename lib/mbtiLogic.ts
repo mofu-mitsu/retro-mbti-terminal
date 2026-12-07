@@ -341,10 +341,19 @@ export function evaluateMbtiResult(
   }
 
   // 補助機能欠損痛の分析テキスト
+  // 実測で最も強い欠損痛が補助機能と大きくズレる場合は、盲点と同じく実測側も併記する
+  // （例：タイプ上はNe補助でも、回答全体ではTeの欠損痛が突出しているケース）
+  const maxPainFn = (Object.keys(profiles) as CognitiveFunction[]).reduce(
+    (max, fn) => (profiles[fn].painOnLoss > profiles[max].painOnLoss ? fn : max)
+  );
+  let auxPainText = getAuxPainAnalysisText(bestType, chosenStack.auxiliary, auxPain);
+  if (maxPainFn !== chosenStack.auxiliary && profiles[maxPainFn].painOnLoss >= auxPain + 10) {
+    auxPainText += `\n\n【実測の欠損痛 ${maxPainFn}】：なお、回答全体で最も強く出た欠損痛は ${maxPainFn}（${profiles[maxPainFn].painOnLoss}）でした。タイプ理論上の補助機能（${chosenStack.auxiliary}）の欠損痛（${auxPain}）とは別に、実測ではこちらが際立っています。封じられたときの苦痛が強い機能は、本人が思う以上に日常の推進力になっている可能性があります。`;
+  }
   const auxPainAnalysis = {
     primaryPainFunction: chosenStack.auxiliary,
     painSeverity: auxPain,
-    analysisText: getAuxPainAnalysisText(bestType, chosenStack.auxiliary, auxPain)
+    analysisText: auxPainText
   };
 
   // 実測盲点：価値（value）と決定権（decisionPower）の合計が最も低い機能を、本人の盲点として読む
@@ -456,9 +465,9 @@ function getMeasuredBlindspotText(
 ): string {
   const info = BLINDSPOT_INFO[measured];
   if (measured === theoretical) {
-    return `【あなたの実測盲点 ${measured}】：タイプ理論上の盲点と、あなたの回答から実測された盲点が一致しました。${info}を判断の重要な材料として扱いにくく、必要な場面でも見落としたり、重要性を低く見積もったりしやすい傾向が、回答パターンにも表れています。「できない」のではなく「判断材料に入ってこない」のが盲点の特徴です。`;
+    return `【あなたの実測盲点 ${measured}】：タイプ理論上の盲点と、あなたの回答から実測された盲点が一致しました。${info}。こうした情報を判断の材料として扱いにくいため、必要な場面でも見落としたり、重要性を低く見積もったりしやすい傾向が、回答パターンにも表れています。「できない」のではなく「判断材料に入ってこない」のが盲点の特徴です。`;
   }
-  return `【あなたの実測盲点 ${measured}】：${type}というタイプの理論上の盲点は ${theoretical} ですが、あなたの回答では ${measured} が最も判断材料に入りにくい機能として実測されました。${info}を重要な材料として扱いにくく、見落としたり、重要性を低く見積もったり、得意な機能で過剰に補おうとしたりする形で現れやすいはずです。盲点はタイプで決め打ちせず、個人の回答から読むのが正確です。`;
+  return `【あなたの実測盲点 ${measured}】：${type}というタイプの理論上の盲点は ${theoretical} ですが、あなたの回答では ${measured} が最も判断材料に入りにくい機能として実測されました。${info}。こうした情報は見落とされたり、重要性を低く見積もられたりしやすく、得意な機能で過剰に補おうとする形で現れやすいはずです。盲点はタイプで決め打ちせず、個人の回答から読むのが正確です。`;
 }
 
 function getInferiorBlindspotText(
