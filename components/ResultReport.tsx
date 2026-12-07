@@ -370,6 +370,21 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                   ※ 僅差でした — 次点: {result.typeRanking[1].type}（スコア差 {result.scoreMargin.toFixed(1)}）。回答の傾向によっては、こちらと読む余地もあります。
                 </p>
               )}
+              {result.typeRanking && result.typeRanking.length >= 2 && (
+                <div className="pt-1">
+                  <span className="text-[11px] text-[#9d174d]">適合度ランキング:</span>
+                  <div className="flex flex-wrap gap-1.5 mt-1">
+                    {result.typeRanking.map((r, i) => (
+                      <span
+                        key={r.type}
+                        className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-[#fbcfe8] text-[#831843]"
+                      >
+                        {i + 1}位 {r.type}: {r.score.toFixed(1)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -597,6 +612,13 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             <div style={{ fontSize: '12px', fontWeight: 700, color: '#831843', borderBottom: '1px solid #fbcfe8', paddingBottom: '6px' }}>認知機能スタック解析（ルールベース）</div>
             <div style={{ fontSize: '12px', fontWeight: 700, color: '#db2777', marginTop: '8px' }}>{result.isJumper ? `★ ${result.jumperTitle}` : '● 標準スタック稼働型'}</div>
             <p style={{ fontSize: '12px', lineHeight: 1.7, marginTop: '4px' }}>{result.jumperDescription}</p>
+            {result.typeRanking && result.typeRanking.length >= 2 && (
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '8px' }}>
+                {result.typeRanking.map((r, i) => (
+                  <span key={r.type} style={{ fontSize: '10px', fontFamily: 'monospace', backgroundColor: '#fff', border: '1px solid #fbcfe8', borderRadius: '4px', padding: '2px 6px', color: '#831843' }}>{i + 1}位 {r.type}: {r.score.toFixed(1)}</span>
+                ))}
+              </div>
+            )}
           </div>
           <div style={{ backgroundColor: '#fdf4ff', border: '2px solid #d946ef', borderRadius: '12px', padding: '14px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #f5d0fe', paddingBottom: '6px' }}>
@@ -616,10 +638,13 @@ export const ResultReport: React.FC<ResultReportProps> = ({
           </div>
         </div>
 
-        <div style={{ marginTop: '14px', fontSize: '12px', color: '#831843' }}>
-          認知カラー: <span style={{ fontWeight: 700 }}>{colorProfile.closestColor.jaName}</span>
-          <span style={{ fontFamily: 'monospace' }}> ({colorProfile.hex})</span>
-          <span> / {colorProfile.shapeType === 'circle' ? 'P:丸形' : 'J:四角'}</span>
+        <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '12px', color: '#831843' }}>
+          <span style={{ width: '34px', height: '34px', borderRadius: colorProfile.shapeType === 'circle' ? '50%' : '8px', backgroundColor: colorProfile.hex, border: '2px solid #e7a2b9', flexShrink: 0 }} />
+          <span>
+            認知カラー: <span style={{ fontWeight: 700 }}>{colorProfile.closestColor.jaName}</span>
+            <span style={{ fontFamily: 'monospace' }}> ({colorProfile.hex})</span>
+            <span> / {colorProfile.shapeType === 'circle' ? 'P:丸形' : 'J:四角'}</span>
+          </span>
         </div>
 
         <div style={{ marginTop: '10px' }}>
