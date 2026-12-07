@@ -190,7 +190,7 @@ observationLog: 'JUDGMENT_AXIS: Social Norms, Reciprocity & Group Harmony'
 }
 ],
 followUps: {
-A: DECISION_PROBE_QUESTION, B: DECISION_PROBE_QUESTION
+A: DECISION_PROBE_QUESTION
 }
 },
 
