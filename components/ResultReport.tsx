@@ -77,6 +77,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         inferiorCandidate: result.inferiorVsBlindspotAnalysis.inferior,
         blindspotCandidate: result.inferiorVsBlindspotAnalysis.blindspot,
         measuredBlindspotCandidate: result.inferiorVsBlindspotAnalysis.measuredBlindspot,
+        blindspotProbe: result.inferiorVsBlindspotAnalysis.blindspotProbe || '',
         wormDefeated,
         durationSeconds,
         userFeedback: feedbackText,

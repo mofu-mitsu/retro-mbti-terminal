@@ -19,6 +19,25 @@ import { Question} from './types';
 // 4. 8機能は対等に扱う。設問文・選択肢に機能名は出さない。
 // ============================================================
 
+// Q11の深掘り：自分の盲点（判断材料に入ってこない情報）の直接申告。全選択肢共通。
+const PROBE_QUESTION: Question = {
+id: 'Q11F',
+category: 'aspiration',
+categoryLabel: '深掘りインタビュー（自分の盲点）',
+title: '逆に、他人が大事にしていても、あなたには「そんなの重要じゃない」と感じて、判断の材料に入ってこないのはどれ？',
+description: 'ダーリンちゃんの深掘り：盲点は「できない」ものではなく「判断材料に入ってこない」ものとして観測します。',
+options: [
+{ id: 'A', label: '長期的な意味や見通し、全体のパターン。どうせ当たらないし、今の判断には無関係だと思う', functionImpacts: {}, darlingComment: '見通しは材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ni' },
+{ id: 'B', label: '別の可能性やアイデアの広がり。現実的じゃない思いつきに付き合う気にならない', functionImpacts: {}, darlingComment: '可能性の広がりは材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ne' },
+{ id: 'C', label: '過去の実績や確実な手順、前例。昔のやり方が今に使えるとは限らないと思う', functionImpacts: {}, darlingComment: '実績と前例は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Si' },
+{ id: 'D', label: '目の前の現実の細部や、身体の感覚。即応すること自体に価値を見出せない', functionImpacts: {}, darlingComment: '目の前の現実と体感は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Se' },
+{ id: 'E', label: '仕組みや理屈の細かい整合性。結果が合っていれば、途中の理屈はどうでもいい', functionImpacts: {}, darlingComment: '理屈の整合性は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ti' },
+{ id: 'F', label: '成果や効率、形に残すこと。数字や結果が全てだとは思えない', functionImpacts: {}, darlingComment: '成果と効率は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Te' },
+{ id: 'G', label: '自分の本心や好き嫌い。感情は判断の材料にならない', functionImpacts: {}, darlingComment: '自分の本心は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fi' },
+{ id: 'H', label: '場の空気や周囲の気持ち、同調すること。空気で判断は変わらない', functionImpacts: {}, darlingComment: '場の空気は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fe' }
+]
+};
+
 export const QUESTIONS: Question[] = [
 // ==========================================
 //
@@ -658,6 +677,8 @@ observationLog: 'ASPIRATION: Interpersonal Warmth'
 //
 // 「理解に苦しむ」対象 = 自分の中で価値が低い機能の裏返し。
 // ==========================================
+
+
 {
 id: 'Q11',
 category: 'aspiration',
@@ -730,6 +751,11 @@ darlingComment: '同調圧力への反発ね。自分の意志を持たないの
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Social Conformity'
 }
 ]
+,
+followUps: {
+A: PROBE_QUESTION, B: PROBE_QUESTION, C: PROBE_QUESTION, D: PROBE_QUESTION,
+E: PROBE_QUESTION, F: PROBE_QUESTION, G: PROBE_QUESTION, H: PROBE_QUESTION
+}
 },
 
 // ==========================================
@@ -1556,6 +1582,193 @@ observationLog: 'DEEP_DIVE: Switch by Relational Value Evaluation (Fe-read)'
 ]
 }
 }
+},
+{
+id: 'Q24',
+category: 'exploration',
+categoryLabel: '関心の移り変わりと完遂',
+title: '新しいことを始めたとき、その後どうなりやすい？',
+description: '関心が移る／終わらせる、の行動そのものではなく、理由の出どころを深掘りで観測します。',
+options: [
+{
+id: 'A',
+label: '次から次へと関心が移って、途中のものが残りがちだ',
+functionImpacts: {},
+darlingComment: '移り変わるタイプなのね。理由を深掘りさせて♡',
+observationLog: 'PERSISTENCE: Interest Shifts'
+},
+{
+id: 'B',
+label: '決めたことは、最後まで終わらせる方だ',
+functionImpacts: {},
+darlingComment: '終わらせるタイプなのね。理由を深掘りさせて♡',
+observationLog: 'PERSISTENCE: Completes Things'
+},
+{
+id: 'C',
+label: 'ものによる。熱中するものは終わらせるが、そうでないものは移っていく',
+functionImpacts: {},
+darlingComment: 'もので変わるのね。何で決まるか深掘りさせて♡',
+observationLog: 'PERSISTENCE: Depends'
+}
+],
+followUps: {
+A: {
+id: 'Q24F1',
+category: 'exploration',
+categoryLabel: '深掘りインタビュー（関心が移る理由）',
+title: '関心が移っていくのは、どうしてだと思う？',
+description: 'ダーリンちゃんの深掘り：外に発散するNe、頭の中で広がるNe、刺激のSe、空想のNeは、全部別物として観測します。',
+options: [
+{
+id: 'A',
+label: '新しいアイデアが次々と湧いて、つい口に出したり試したりしたくなる。話す・動く中でどんどん広がる',
+functionImpacts: { Ne: { usage: 3 } },
+darlingComment: '湧いたら外に出す発散型なのね♡',
+observationLog: 'DEEP_DIVE: Interest Shift by Output Ne'
+},
+{
+id: 'B',
+label: '頭の中で可能性が広がりすぎる。一つに絞る前に、別の可能性や解釈が見えてきてしまう',
+functionImpacts: { Ne: { usage: 3 } },
+darlingComment: '頭の中で並行して広がる型なのね♡',
+observationLog: 'DEEP_DIVE: Interest Shift by Internal Expansion Ne'
+},
+{
+id: 'C',
+label: '刺激が薄れると飽きてしまう。新しい体験そのものの手応えが楽しい',
+functionImpacts: { Se: { usage: 3 } },
+darlingComment: '刺激と手応えで移るのね♡',
+observationLog: 'DEEP_DIVE: Interest Shift by Stimulus (Se)'
+},
+{
+id: 'D',
+label: '行動するより、空想や夢想の中で広げている方が楽しくて、現実の着手や完遂が後回しになる',
+functionImpacts: { Ne: { usage: 2 }, Fi: { usage: 1 } },
+darlingComment: '空想の中で広げるのが本番なのね♡',
+observationLog: 'DEEP_DIVE: Interest Shift by Daydreaming (Ne-Fi)'
+},
+{
+id: 'E',
+label: '好きの温度が下がると続かなくなる。熱はあるが冷めるのも早い',
+functionImpacts: { Fi: { usage: 3 } },
+darlingComment: '好きの温度で移るのね♡',
+observationLog: 'DEEP_DIVE: Interest Shift by Cooling Affection (Fi)'
+}
+]
+},
+B: {
+id: 'Q24F2',
+category: 'exploration',
+categoryLabel: '深掘りインタビュー（終わらせる理由）',
+title: '最後まで終わらせるのは、どうしてだと思う？',
+description: 'ダーリンちゃんの深掘り：完遂のエンジンを観測します。',
+options: [
+{
+id: 'A',
+label: '終わらせるのが仕事だし、成果として残すのが当然だから',
+functionImpacts: { Te: { usage: 3 } },
+darlingComment: '成果として終わらせるのね♡',
+observationLog: 'DEEP_DIVE: Completion by Duty and Results (Te)'
+},
+{
+id: 'B',
+label: '最初に見通しを立てた以上、その通りに収束させたいから',
+functionImpacts: { Ni: { usage: 3 } },
+darlingComment: '見通し通りに収束させるのね♡',
+observationLog: 'DEEP_DIVE: Completion by Foreseen Convergence (Ni)'
+},
+{
+id: 'C',
+label: '途中で投げ出すのが気持ち悪い。手順として、きちんと片付けてから次に行きたい',
+functionImpacts: { Si: { usage: 3 } },
+darlingComment: '片付けてから次へ、の手順型なのね♡',
+observationLog: 'DEEP_DIVE: Completion by Procedural Closure (Si)'
+},
+{
+id: 'D',
+label: '自分で決めたことだから。自分の気持ちに筋を通したい',
+functionImpacts: { Fi: { usage: 3 } },
+darlingComment: '自分の決断への筋通しなのね♡',
+observationLog: 'DEEP_DIVE: Completion by Personal Commitment (Fi)'
+}
+]
+},
+C: {
+id: 'Q24F3',
+category: 'exploration',
+categoryLabel: '深掘りインタビュー（続くかどうかは何で決まる）',
+title: '続くものと移るものは、何で分かれる？',
+description: 'ダーリンちゃんの深掘り：継続のスイッチがどこにあるかを観測します。',
+options: [
+{
+id: 'A',
+label: '好きかどうか。本気で好きなものだけが残る',
+functionImpacts: { Fi: { usage: 3 } },
+darlingComment: 'スイッチは好き嫌いにあるのね♡',
+observationLog: 'DEEP_DIVE: Persistence Switch by Affection (Fi)'
+},
+{
+id: 'B',
+label: '意味や見通しが見えるかどうか。先が見えるものは続けられる',
+functionImpacts: { Ni: { usage: 3 } },
+darlingComment: 'スイッチは見通しにあるのね♡',
+observationLog: 'DEEP_DIVE: Persistence Switch by Meaning/Foresight (Ni)'
+},
+{
+id: 'C',
+label: '刺激や手応えがあるかどうか。手応えが続くものは続けられる',
+functionImpacts: { Se: { usage: 3 } },
+darlingComment: 'スイッチは手応えにあるのね♡',
+observationLog: 'DEEP_DIVE: Persistence Switch by Stimulus (Se)'
+},
+{
+id: 'D',
+label: '締切や外からの要請があるかどうか。追われれば終わる',
+functionImpacts: { Te: { usage: 3 } },
+darlingComment: 'スイッチは締切と外圧にあるのね♡',
+observationLog: 'DEEP_DIVE: Persistence Switch by Deadline (Te)'
+}
+]
+}
+}
+},
+{
+id: 'Q25',
+category: 'sensation',
+categoryLabel: '感覚の楽しみ方',
+title: '休みの日や自由な時間、感覚的な楽しみで一番近いのはどれ？',
+description: '感覚の楽しみ方にも、スリル型と心地よさ・質感型があります。衝動だけが感覚の使い方ではありません。',
+options: [
+{
+id: 'A',
+label: '新しい刺激やスリル。今この瞬間に没頭できる体験が好き（スピード感、冒険、初めての場所や体験）',
+functionImpacts: { Se: { usage: 3 } },
+darlingComment: '今この瞬間のスリル型なのね♡',
+observationLog: 'SENSATION: Thrill and Immersion (Se)'
+},
+{
+id: 'B',
+label: '五感の心地よさと質。美味しいもの、質感のいい素材、心地いい空間を味わったり整えたりするのが好きで、手先の器用さも活かせる',
+functionImpacts: { Se: { usage: 3 } },
+darlingComment: '心地よさと質感の職人型なのね♡',
+observationLog: 'SENSATION: Comfort, Texture and Craft (Se, Socionics-Si-corresponding)'
+},
+{
+id: 'C',
+label: '慣れた心地よさ。いつもの場所・いつもの手順で、安定してリラックスできるのが一番',
+functionImpacts: { Si: { usage: 3 } },
+darlingComment: '慣れた心地よさで安定する型なのね♡',
+observationLog: 'SENSATION: Familiar Comfort and Stability (Si)'
+},
+{
+id: 'D',
+label: '感覚より頭の中。空想・読書・考えごとが主で、身体や五感の楽しみは二の次になりがち',
+functionImpacts: { Ni: { usage: 1 }, Ne: { usage: 1 } },
+darlingComment: '頭の中が主戦場なのね♡',
+observationLog: 'SENSATION: Mental World over Senses'
+}
+]
 }
 
 ];

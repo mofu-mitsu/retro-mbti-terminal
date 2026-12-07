@@ -350,15 +350,33 @@ export function evaluateMbtiResult(
     }
   );
 
+  // Q11深掘り（Q11F）で直接申告された盲点候補。「判断材料に入ってこないもの」として選択肢と1対1対応させる
+  const BLINDSPOT_PROBE_MAP: Record<string, CognitiveFunction> = {
+    A: 'Ni', B: 'Ne', C: 'Si', D: 'Se', E: 'Ti', F: 'Te', G: 'Fi', H: 'Fe'
+  };
+  const blindspotProbe = answers['Q11F'] ? BLINDSPOT_PROBE_MAP[answers['Q11F']] : undefined;
+  let probeText = '';
+  if (blindspotProbe) {
+    if (blindspotProbe === measuredBlindspot) {
+      probeText = `\n\n【盲点の直接申告 ${blindspotProbe}】：深掘りで「判断の材料に入ってこない」と申告されたものも ${blindspotProbe} で、実測盲点と一致しました。`;
+    } else if (blindspotProbe === chosenStack.blindspot) {
+      probeText = `\n\n【盲点の直接申告 ${blindspotProbe}】：申告された盲点はタイプ理論上の盲点（${chosenStack.blindspot}）と一致しました。ただし回答全体の実測では ${measuredBlindspot} の方がより低く出ています。`;
+    } else {
+      probeText = `\n\n【盲点の直接申告 ${blindspotProbe}】：申告された盲点は ${blindspotProbe} でしたが、回答全体の実測では ${measuredBlindspot} が最も低く出ました。盲点は自覚しにくいものなので、ここでは実測側を優先して読みます。`;
+    }
+  }
+
   // 劣勢 vs 盲点の分析テキスト
   const inferiorVsBlindspotAnalysis = {
     inferior: chosenStack.inferior,
     blindspot: chosenStack.blindspot,
     measuredBlindspot,
+    blindspotProbe,
     analysisText:
       getInferiorBlindspotText(bestType, chosenStack.inferior, chosenStack.blindspot, profiles) +
       '\n\n' +
-      getMeasuredBlindspotText(bestType, measuredBlindspot, chosenStack.blindspot)
+      getMeasuredBlindspotText(bestType, measuredBlindspot, chosenStack.blindspot) +
+      probeText
   };
 
   // ダーリンちゃんの個別総評
