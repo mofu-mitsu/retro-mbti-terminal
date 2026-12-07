@@ -99,6 +99,24 @@ options: [
 ]
 };
 
+
+// Q28の深掘り：「正したい」の動機の分離。
+// A（理屈が腑に落ちない）を選んだ層の中で、MBTIのTi（自分の納得で完結）と、
+// 「全体の整合性・分類の正しさ」を求める動き（LIIの訂正欲。MBTIではTeに読める）を分ける。
+// CはQ02F・Q13Fと同じTi模倣（Niの違和感）として扱う。
+const CORRECTION_PROBE_QUESTION: Question = {
+id: 'Q28F',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（訂正の動機）',
+title: 'その「正したい」は、どこが引っかかるから？',
+description: 'ダーリンちゃんの深掘り：理屈を正したくなる動機の所在を観測します。',
+options: [
+{ id: 'A', label: '自分が腑に落ちないから。納得できる形にならないと、気持ちが悪い', functionImpacts: { Ti: { usage: 2, decisionPower: 2 } }, darlingComment: '自分の納得が済んでないのが引っかかるのね♡', observationLog: 'CORRECTION_PROBE: Inner Conviction (Ti)' },
+{ id: 'B', label: '全体として整合性が取れていないことや、間違ったものが同じ分類に入っているのが許せないから。正しく整理されていないとダメ', functionImpacts: { Te: { usage: 3 } }, darlingComment: '全体の整理と仕分けの正しさが気になるのね♡', observationLog: 'CORRECTION_PROBE: Global Order and Classification (Te)' },
+{ id: 'C', label: '間違った前提のまま話が進んでいく違和感が、消えないから', functionImpacts: { Ni: { usage: 2 }, Ti: { usage: -1 } }, darlingComment: '前提のズレへの違和感が残るのね♡', observationLog: 'CORRECTION_PROBE: Premise Dissonance (Ni)' }
+]
+};
+
 // Q13の深掘り：「理解したい」動機の分離。
 // MBTIのTi（対象の内側を掘って自分の納得で完結）と、ソシオ−Ti-p的な
 // 「全体の整合・矛盾検出」（実態はNiの違和感＋Teの検証＝Tiの模倣）を分ける。
@@ -1906,6 +1924,28 @@ darlingComment: '拠り所は周囲との調和なのね♡',
 observationLog: 'AXIS: Other via Fe'
 }
 ]
+}
+,
+
+{
+id: 'Q28',
+category: 'judgment',
+categoryLabel: '判断の軸（正したくなるもの）',
+title: '見ていて「それは違う、正したい」と一番強く感じるのは？',
+description: '「正す」という動きにも、その人の判断の軸が出ます。何を正さずにいられないかで観測します。',
+options: [
+{ id: 'A', label: '説明や理屈が、自分の中で腑に落ちないとき。納得できる形に考え直さないと前に進めない', functionImpacts: { Ti: { usage: 3 } }, darlingComment: '腑に落ちない理屈は、正さずにいられないのね♡', observationLog: 'CORRECTION: Analyzing (Ti)' },
+{ id: 'B', label: '段取り・役割分担・ルールといった「物事を回すための秩序」が乱れているとき。整理し直して、前に進める形にしたくなる', functionImpacts: { Te: { usage: 3, decisionPower: 1 } }, darlingComment: '回すための秩序の乱れが気になるのね♡', observationLog: 'CORRECTION: Organizing (Te)' },
+{ id: 'C', label: '人の態度や在り方。人としてどうあるべきかから外れた言い方・振る舞いを見ると、正したくなる。出来事の是非より、その人の姿勢の問題だと思う', functionImpacts: { Fe: { usage: 3 } }, darlingComment: '人の姿勢の是非が気になるのね♡', observationLog: 'CORRECTION: Ethical Stance (Fe)' },
+{ id: 'D', label: '自分の価値観に反することや、大事にしたいものを軽く扱われること。そこは譲れない', functionImpacts: { Fi: { usage: 3, value: 1 } }, darlingComment: '大事なものを軽く扱われるのは、正さずにいられないのね♡', observationLog: 'CORRECTION: Valuing (Fi)' },
+{ id: 'E', label: '物事の全体像やテーマの捉え方がズレているとき。もっと深い意味や、新しい視点に置き換えたくなる', functionImpacts: { Ni: { usage: 3 } }, darlingComment: '全体像の捉え方のズレが気になるのね♡', observationLog: 'CORRECTION: Visioning (Ni)' },
+{ id: 'F', label: '一つの見方で決めつけられているとき。別のアイデアや発想の方向に、開きたくなる', functionImpacts: { Ne: { usage: 3 } }, darlingComment: '決めつけは開きたくなるのね♡', observationLog: 'CORRECTION: Ideas and Directions (Ne)' },
+{ id: 'G', label: '過去の経験や実績と照らしてズレているとき。経験に基づく、確かなやり方に戻したくなる', functionImpacts: { Si: { usage: 3 } }, darlingComment: '経験と照らしたズレが気になるのね♡', observationLog: 'CORRECTION: Remembering (Si)' },
+{ id: 'H', label: '今この瞬間の体験の質が損なわれているとき。五感で味わう「今」を、いい状態にし直したくなる', functionImpacts: { Se: { usage: 3 } }, darlingComment: '今の体験の質が損なわれるのは、正したくなるのね♡', observationLog: 'CORRECTION: Experiencing (Se)' }
+],
+followUps: {
+A: CORRECTION_PROBE_QUESTION
+}
 }
 ,
 {
