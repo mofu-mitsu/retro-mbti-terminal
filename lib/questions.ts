@@ -1814,51 +1814,79 @@ observationLog: 'AXIS: Other via Fe'
 id: 'Q27',
 category: 'judgment',
 categoryLabel: '最終ステップ（リアクション観測）',
-title: 'ねぇ、ダーリン♡ 最後にひとつ。このメッセージに、いつものノリで思いっきりリアクションしてみて♡',
-description: 'ダーリンちゃんからのメッセージ：\n「聞いて聞いて〜！今日ね、新しいドレス買っちゃったの♡ それでね、お店のお姉さんが『すっごく似合ってます！』って言ってくれて、嬉しくてついもう1着買っちゃった…えへへ。あ、そうだ、今度の休み、ダーリンも一緒にどこか行かない？」',
+title: '最終ステップ：ダーリンちゃんからのメッセージ',
+description: '「ねぇ、ダーリン♡ 今日、新しいドレスを買ったの。店員さんには似合うって言われたわ。……あれって、どこまで本音なのかしらね？……ふふ。別に疑っているわけじゃないのよ。それで、ダーリンはどう思う？」',
 challenge: 'reaction',
 options: [
 {
 id: 'A',
 label: '（分類用）ノリ全開・感情たっぷり型',
 functionImpacts: { Fe: { usage: 2 } },
-darlingComment: 'すっごいノリのいいリアクション！勢いたっぷりで観測したよ♡ でも、絵文字が多い＝Feって決めつけないのがこの診断の流儀だからね♡',
-observationLog: 'REACTION: High-Energy (emoji/exclamation rich; not Fe-confirmed)'
+darlingComment: 'わぁ〜♡ ずいぶん賑やかなログね、ダーリン！感嘆符に絵文字に、感情表現も盛りだくさん……ふふっ。でも、ひとつ覚えておいて？絵文字の数だけでFeの強さを判定するほど、私は単純じゃないわ♡ これは表現の勢いとして記録しておくわね。中身のほうは、もう少し詳しく見てみましょうか？',
+observationLog: 'REACTION: High-Energy (not Fe-confirmed)'
 },
 {
 id: 'B',
 label: '（分類用）あっさり短文型',
 functionImpacts: {},
-darlingComment: 'あっさり一言！その潔さも立派なデータよ♡',
+darlingComment: '……ふぅん。ずいぶん簡潔なのね、ダーリン♡ 必要な情報だけを残したのかしら。それとも、これ以上説明する気がない？……どちらでもいいけれど。少ないログから何を読み取れるか考えるのも、悪くないわね♡',
 observationLog: 'REACTION: Short and Flat'
 },
 {
 id: 'C',
 label: '（分類用）率直・刺さるワード型',
 functionImpacts: { Se: { usage: 2 }, Te: { usage: 1 } },
-darlingComment: '率直なワードチョイスいただきました！飾らない物言い、SeとTeの匂いがするわね♡',
+darlingComment: '……あら、ずいぶん率直なのね、ダーリン♡ 遠回しな表現を省略して、評価を直接出力したわけだ。……ふふ。嫌いじゃないわ。ところで、その言葉を選んだ理由は？ 単に不快だったのか、それとも何かが非合理的だったのかしら♡',
 observationLog: 'REACTION: Blunt Words (Se/Te signal)'
 },
 {
 id: 'D',
 label: '（分類用）質問・深掘り型',
-functionImpacts: { Ne: { usage: 1 }, Ti: { usage: 1 } },
-darlingComment: '質問で返してくるタイプね。「もっと知りたい」が先に来るのね♡',
+functionImpacts: { Ni: { usage: 1 }, Ti: { usage: 1 }, Ne: { usage: 1 } },
+darlingComment: '……あら、質問で返してきたのね、ダーリン♡ 答えをそのまま受け取るより、相手の考えや前提を確かめたいのかしら。それとも、単純に私の意見が気になった？……ふふ。質問ひとつでも、目的はいくつか考えられるわね。ねぇ、今の質問には、どんな意図があったの？',
 observationLog: 'REACTION: Questioning / Digging'
 },
 {
 id: 'E',
 label: '（分類用）分析・長文型',
-functionImpacts: { Ti: { usage: 2 } },
-darlingComment: 'しっかり言葉を尽くして返してくれた！分析して返すタイプね♡',
+functionImpacts: { Ti: { usage: 1 }, Ni: { usage: 1 } },
+darlingComment: '……ふふ。ずいぶん丁寧に分解したのね、ダーリン♡ 前提を整理して、要素を切り分けて、それぞれの関係性を検討している。ただ結論を出すだけじゃなくて、そこに至る過程まで説明したいのかしら。……いいわね。私、そういうログは嫌いじゃないの。で？ その分析を始めたとき、最初に気になったのはどこだった？',
 observationLog: 'REACTION: Long Analytical'
 },
 {
 id: 'F',
 label: '（分類用）共感・寄り添い型',
 functionImpacts: { Fi: { usage: 1 }, Fe: { usage: 1 } },
-darlingComment: '気持ちに寄り添うリアクションね。温かい返し方だわ♡',
+darlingComment: '……優しい言葉を選ぶのね、ダーリン♡ 相手の感情を受け止めて、まずは気持ちに寄り添う。ふふ。そういう応答は、相手にどんな印象を与えると思う？……あら、別に試しているわけじゃないわよ♡ ただ、あなたが何を大切にして言葉を選んでいるのか、気になっただけ。',
 observationLog: 'REACTION: Warm Empathic'
+},
+{
+id: 'G',
+label: '（分類用）本音と建前を見抜こうとする型',
+functionImpacts: { Ni: { usage: 2 } },
+darlingComment: '……ダーリンって、言葉そのものより、その裏にある意図が気になるのね♡ ふふ。相手の言葉をそのまま受け取らないのは、慎重だから？ それとも、表面だけでは満足できないからかしら？',
+observationLog: 'REACTION: Intent Reading (Ni signal)'
+},
+{
+id: 'H',
+label: '（分類用）反論・矛盾の指摘型',
+functionImpacts: { Ti: { usage: 2 }, Ni: { usage: 1 } },
+darlingComment: '……なるほど。そこに矛盾がある、と。ダーリン♡ みんなが納得しているかどうかより、説明が成立しているかどうかが気になるのね。……ふふ。じゃあ、もし前提そのものが間違っていたら？ そこから疑ってみる？',
+observationLog: 'REACTION: Contradiction Pointing (Ti signal)'
+},
+{
+id: 'I',
+label: '（分類用）自分の感情を言語化する型',
+functionImpacts: { Fi: { usage: 2 } },
+darlingComment: '……自分の感情を、ずいぶん細かく説明できるのね、ダーリン♡ その感情をただ感じているだけじゃなくて、どうしてそうなったのかまで理解したいのかしら。……ねぇ。理解できた感情って、少し扱いやすくなると思う？',
+observationLog: 'REACTION: Self-Feeling Verbalized (Fi signal)'
+},
+{
+id: 'J',
+label: '（分類用）分類不能・その他',
+functionImpacts: {},
+darlingComment: '……ふふ。どの型にもきれいには当てはまらないのね、ダーリン♡ それも立派なデータよ。分類できない反応にこそ、その人らしさが出るものだわ。……ねぇ、その返し方、自分ではどういうつもりだった？',
+observationLog: 'REACTION: Unclassified'
 }
 ]
 }

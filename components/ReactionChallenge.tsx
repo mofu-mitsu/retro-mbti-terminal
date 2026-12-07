@@ -46,7 +46,7 @@ export function ReactionChallenge({ question, onSelectOption, onPrev, onReaction
             </div>
           )}
           <p className="mt-3 text-xs text-[#9d174d]">
-            普段の返し方そのままで書いてみて。絵文字も言葉遣いも、素のノリが一番のデータだよ。
+            ダーリンちゃんに対して、思いっきりリアクションしてみて。普段の返し方そのままで書くのが一番のデータだよ。
           </p>
           <textarea
             value={text}
