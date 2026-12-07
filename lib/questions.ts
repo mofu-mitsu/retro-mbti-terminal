@@ -34,7 +34,7 @@ options: [
 { id: 'E', label: '仕組みや理屈の細かい整合性。結果が合っていれば、途中の理屈はどうでもいい', functionImpacts: {}, darlingComment: '理屈の整合性は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ti' },
 { id: 'F', label: '成果や効率、形に残すこと。数字や結果が全てだとは思えない', functionImpacts: {}, darlingComment: '成果と効率は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Te' },
 { id: 'G', label: '自分の本心や好き嫌い。感情は判断の材料にならない', functionImpacts: {}, darlingComment: '自分の本心は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fi' },
-{ id: 'H', label: '場の空気や周囲の気持ち、同調すること。空気で判断は変わらない', functionImpacts: {}, darlingComment: '場の空気は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fe' }
+{ id: 'H', label: '場の空気や周囲の気持ち、同調すること。空気で判断は変わらないし、愛想やお気持ちのやり取りの作法も、意味が分からないし価値を感じない', functionImpacts: {}, darlingComment: '場の空気もお気持ちの作法も、材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fe' }
 ]
 };
 
@@ -1771,4 +1771,42 @@ observationLog: 'SENSATION: Mental World over Senses'
 ]
 }
 
+,
+{
+id: 'Q26',
+category: 'judgment',
+categoryLabel: '判断の軸（自分軸／他人軸）',
+title: '何かを決めるとき、最後に一番効く「拠り所」はどれ？',
+description: '判断の軸を観測します。自分の価値観と現実の成果を拠り所にする「自分軸」と、理屈の整合と周囲との調和を拠り所にする「他人軸」は、どちらが正しいという話ではありません。',
+options: [
+{
+id: 'A',
+label: '自分の中の「これは正しい・好きだ・譲れない」という感覚',
+functionImpacts: { Fi: { usage: 3, decisionPower: 2 } },
+darlingComment: '拠り所は自分の感覚なのね♡',
+observationLog: 'AXIS: Self via Fi'
+},
+{
+id: 'B',
+label: '現実にうまくいくか、成果が出るかどうか',
+functionImpacts: { Te: { usage: 3, decisionPower: 2 } },
+darlingComment: '拠り所は現実の成果なのね♡',
+observationLog: 'AXIS: Self via Te'
+},
+{
+id: 'C',
+label: '理屈の筋が通っているか、矛盾がないかどうか',
+functionImpacts: { Ti: { usage: 3, decisionPower: 2 } },
+darlingComment: '拠り所は理屈の整合なのね♡',
+observationLog: 'AXIS: Other via Ti'
+},
+{
+id: 'D',
+label: '周りの人の気持ちや、場が収まるかどうか',
+functionImpacts: { Fe: { usage: 3, decisionPower: 2 } },
+darlingComment: '拠り所は周囲との調和なのね♡',
+observationLog: 'AXIS: Other via Fe'
+}
+]
+}
 ];

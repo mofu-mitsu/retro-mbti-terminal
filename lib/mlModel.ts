@@ -1,71 +1,71 @@
 import { MachineLearningPrediction } from './types';
 import { QUESTIONS } from './questions';
 
-// 各タイプの典型回答ベクトルとバリエーションプロファイル (全25問対応・設問v2)
+// 各タイプの典型回答ベクトルとバリエーションプロファイル (全26問対応・設問v2)
 interface TrainingSample {
   type: string;
   isJumper: boolean;
-  featureVector: number[]; // 25設問の選択肢インデックス (A=0, B=1, ... H=7, NONE=-1)
+  featureVector: number[]; // 26設問の選択肢インデックス (A=0, B=1, ... H=7, NONE=-1)
   label: string;
 }
 
 // 蓄積された過去データセット（各タイプの回答パターン集団）
 const TRAINING_DATASET: TrainingSample[] = [
   // INTJ 通常型 & ジャンパー型
-  { type: 'INTJ', isJumper: true, featureVector: [0, 1, 0, 5, 0, 1, -1, 1, 0, 3, 7, 5, 0, 1, 0, 0, 3, 2, 0, 0, 0, 1, 0, 1, 3], label: 'INTJ (Ni-Fi Jumper Cluster)' },
-  { type: 'INTJ', isJumper: false, featureVector: [0, 1, 0, 5, 0, -1, -1, 0, 0, 3, 7, 5, 2, 1, 0, 0, 3, 2, 0, 0, 0, 1, 0, 1, 3], label: 'INTJ (Standard Ni-Te Cluster)' },
+  { type: 'INTJ', isJumper: true, featureVector: [0, 1, 0, 5, 0, 1, -1, 1, 0, 3, 7, 5, 0, 1, 0, 0, 3, 2, 0, 0, 0, 1, 0, 1, 3, 0], label: 'INTJ (Ni-Fi Jumper Cluster)' },
+  { type: 'INTJ', isJumper: false, featureVector: [0, 1, 0, 5, 0, -1, -1, 0, 0, 3, 7, 5, 2, 1, 0, 0, 3, 2, 0, 0, 0, 1, 0, 1, 3, 1], label: 'INTJ (Standard Ni-Te Cluster)' },
 
   // INFJ 通常型 & ジャンパー型
-  { type: 'INFJ', isJumper: false, featureVector: [0, 3, 0, 7, 0, -1, -1, 0, 1, 3, 5, 7, 3, 2, 2, 1, 0, 3, 0, 0, 0, 1, 2, 1, 3], label: 'INFJ (Standard Ni-Fe Cluster)' },
-  { type: 'INFJ', isJumper: true, featureVector: [0, 0, 0, 7, 0, 0, -1, 1, 0, 3, 5, 7, 1, 2, 2, 2, 3, 3, 0, 0, 0, 1, 2, 1, 3], label: 'INFJ (Ni-Ti Jumper Cluster)' },
+  { type: 'INFJ', isJumper: false, featureVector: [0, 3, 0, 7, 0, -1, -1, 0, 1, 3, 5, 7, 3, 2, 2, 1, 0, 3, 0, 0, 0, 1, 2, 1, 3, 3], label: 'INFJ (Standard Ni-Fe Cluster)' },
+  { type: 'INFJ', isJumper: true, featureVector: [0, 0, 0, 7, 0, 0, -1, 1, 0, 3, 5, 7, 1, 2, 2, 2, 3, 3, 0, 0, 0, 1, 2, 1, 3, 2], label: 'INFJ (Ni-Ti Jumper Cluster)' },
 
   // INTP 通常型 & ジャンパー型
-  { type: 'INTP', isJumper: false, featureVector: [1, 0, 4, 1, 4, -1, -1, 0, 3, 7, 3, 4, 1, 0, 1, 2, 3, 1, 2, 1, 1, 1, 2, 0, 3], label: 'INTP (Standard Ti-Ne Cluster)' },
-  { type: 'INTP', isJumper: true, featureVector: [1, 0, 4, 1, 4, 2, -1, 1, 3, 7, 3, 4, 1, 0, 1, 2, 3, 1, 2, 1, 1, 1, 2, 0, 3], label: 'INTP (Ti-Si Jumper Cluster)' },
+  { type: 'INTP', isJumper: false, featureVector: [1, 0, 4, 1, 4, -1, -1, 0, 3, 7, 3, 4, 1, 0, 1, 2, 3, 1, 2, 1, 1, 1, 2, 0, 3, 2], label: 'INTP (Standard Ti-Ne Cluster)' },
+  { type: 'INTP', isJumper: true, featureVector: [1, 0, 4, 1, 4, 2, -1, 1, 3, 7, 3, 4, 1, 0, 1, 2, 3, 1, 2, 1, 1, 1, 2, 0, 3, 2], label: 'INTP (Ti-Si Jumper Cluster)' },
 
   // INFP 通常型 & ジャンパー型
-  { type: 'INFP', isJumper: false, featureVector: [1, 2, 6, 1, 6, -1, -1, 0, 2, 5, 3, 6, 3, 3, 3, 0, 1, 1, 2, 1, 1, 1, 1, 0, 3], label: 'INFP (Standard Fi-Ne Cluster)' },
-  { type: 'INFP', isJumper: true, featureVector: [1, 2, 6, 1, 6, 4, -1, 1, 2, 5, 3, 6, 3, 3, 3, 0, 1, 1, 2, 1, 1, 1, 1, 0, 3], label: 'INFP (Fi-Si Jumper Cluster)' },
+  { type: 'INFP', isJumper: false, featureVector: [1, 2, 6, 1, 6, -1, -1, 0, 2, 5, 3, 6, 3, 3, 3, 0, 1, 1, 2, 1, 1, 1, 1, 0, 3, 0], label: 'INFP (Standard Fi-Ne Cluster)' },
+  { type: 'INFP', isJumper: true, featureVector: [1, 2, 6, 1, 6, 4, -1, 1, 2, 5, 3, 6, 3, 3, 3, 0, 1, 1, 2, 1, 1, 1, 1, 0, 3, 0], label: 'INFP (Fi-Si Jumper Cluster)' },
 
   // ENTJ 通常型
-  { type: 'ENTJ', isJumper: false, featureVector: [0, 1, 5, 0, 5, -1, -1, 0, 0, 6, 2, 5, 2, 1, 0, 3, 3, 0, 1, 1, 0, 1, 0, 1, 0], label: 'ENTJ (Standard Te-Ni Cluster)' },
+  { type: 'ENTJ', isJumper: false, featureVector: [0, 1, 5, 0, 5, -1, -1, 0, 0, 6, 2, 5, 2, 1, 0, 3, 3, 0, 1, 1, 0, 1, 0, 1, 0, 1], label: 'ENTJ (Standard Te-Ni Cluster)' },
 
   // ENTP 通常型 & ジャンパー型
-  { type: 'ENTP', isJumper: false, featureVector: [1, 0, 1, 4, 1, -1, -1, 0, 3, 2, 6, 1, 1, 3, 1, 2, 3, 1, 3, 1, 1, 1, 0, 0, 0], label: 'ENTP (Standard Ne-Ti Cluster)' },
-  { type: 'ENTP', isJumper: true, featureVector: [1, 3, 7, 4, 7, -1, 0, 2, 1, 2, 6, 7, 3, 3, 2, 1, 2, 1, 3, 1, 1, 1, 0, 0, 0], label: 'ENTP (Ne-Fe Jumper Cluster)' },
+  { type: 'ENTP', isJumper: false, featureVector: [1, 0, 1, 4, 1, -1, -1, 0, 3, 2, 6, 1, 1, 3, 1, 2, 3, 1, 3, 1, 1, 1, 0, 0, 0, 2], label: 'ENTP (Standard Ne-Ti Cluster)' },
+  { type: 'ENTP', isJumper: true, featureVector: [1, 3, 7, 4, 7, -1, 0, 2, 1, 2, 6, 7, 3, 3, 2, 1, 2, 1, 3, 1, 1, 1, 0, 0, 0, 3], label: 'ENTP (Ne-Fe Jumper Cluster)' },
 
   // ENFJ 通常型
-  { type: 'ENFJ', isJumper: false, featureVector: [0, 3, 7, 0, 7, -1, -1, 0, 1, 4, 2, 7, 3, 2, 2, 1, 0, 0, 1, 1, 0, 1, 2, 1, 1], label: 'ENFJ (Standard Fe-Ni Cluster)' },
+  { type: 'ENFJ', isJumper: false, featureVector: [0, 3, 7, 0, 7, -1, -1, 0, 1, 4, 2, 7, 3, 2, 2, 1, 0, 0, 1, 1, 0, 1, 2, 1, 1, 3], label: 'ENFJ (Standard Fe-Ni Cluster)' },
 
   // ENFP 通常型 & ジャンパー型
-  { type: 'ENFP', isJumper: false, featureVector: [1, 2, 1, 6, 6, -1, -1, 0, 2, 2, 4, 6, 3, 3, 3, 0, 1, 1, 2, 1, 1, 1, 2, 0, 1], label: 'ENFP (Standard Ne-Fi Cluster)' },
-  { type: 'ENFP', isJumper: true, featureVector: [1, 1, 5, 6, 5, -1, 1, 2, 0, 2, 4, 5, 2, 1, 0, 2, 3, 1, 2, 1, 1, 1, 0, 0, 0], label: 'ENFP (Ne-Te Jumper Cluster)' },
+  { type: 'ENFP', isJumper: false, featureVector: [1, 2, 1, 6, 6, -1, -1, 0, 2, 2, 4, 6, 3, 3, 3, 0, 1, 1, 2, 1, 1, 1, 2, 0, 1, 0], label: 'ENFP (Standard Ne-Fi Cluster)' },
+  { type: 'ENFP', isJumper: true, featureVector: [1, 1, 5, 6, 5, -1, 1, 2, 0, 2, 4, 5, 2, 1, 0, 2, 3, 1, 2, 1, 1, 1, 0, 0, 0, 1], label: 'ENFP (Ne-Te Jumper Cluster)' },
 
   // ISTJ 通常型
-  { type: 'ISTJ', isJumper: false, featureVector: [2, 1, 2, 5, 2, -1, -1, 0, 0, 1, 7, 2, 2, 1, 0, 2, 3, 1, 3, 2, 2, 1, 0, 1, 2], label: 'ISTJ (Standard Si-Te Cluster)' },
+  { type: 'ISTJ', isJumper: false, featureVector: [2, 1, 2, 5, 2, -1, -1, 0, 0, 1, 7, 2, 2, 1, 0, 2, 3, 1, 3, 2, 2, 1, 0, 1, 2, 1], label: 'ISTJ (Standard Si-Te Cluster)' },
 
   // ISFJ 通常型 (Fe規範・礼儀配慮型)
-  { type: 'ISFJ', isJumper: false, featureVector: [2, 3, 2, 7, 7, -1, -1, 0, 1, 1, 5, 7, 3, 1, 2, 1, 0, 1, 3, 2, 2, 1, 1, 1, 1], label: 'ISFJ (Standard Si-Fe Cluster)' },
+  { type: 'ISFJ', isJumper: false, featureVector: [2, 3, 2, 7, 7, -1, -1, 0, 1, 1, 5, 7, 3, 1, 2, 1, 0, 1, 3, 2, 2, 1, 1, 1, 1, 3], label: 'ISFJ (Standard Si-Fe Cluster)' },
 
   // ISTP 通常型 & ジャンパー型
-  { type: 'ISTP', isJumper: false, featureVector: [3, 0, 4, 3, 4, -1, -1, 0, 3, 7, 1, 3, 1, 0, 1, 2, 3, 0, 1, 1, 2, 1, 0, 2, 0], label: 'ISTP (Standard Ti-Se Cluster)' },
-  { type: 'ISTP', isJumper: true, featureVector: [3, 0, 4, 3, 4, 3, -1, 1, 3, 7, 1, 3, 1, 0, 1, 2, 3, 0, 1, 1, 2, 1, 0, 2, 0], label: 'ISTP (Ti-Ni Jumper Cluster)' },
+  { type: 'ISTP', isJumper: false, featureVector: [3, 0, 4, 3, 4, -1, -1, 0, 3, 7, 1, 3, 1, 0, 1, 2, 3, 0, 1, 1, 2, 1, 0, 2, 0, 2], label: 'ISTP (Standard Ti-Se Cluster)' },
+  { type: 'ISTP', isJumper: true, featureVector: [3, 0, 4, 3, 4, 3, -1, 1, 3, 7, 1, 3, 1, 0, 1, 2, 3, 0, 1, 1, 2, 1, 0, 2, 0, 2], label: 'ISTP (Ti-Ni Jumper Cluster)' },
 
   // ISFP 通常型
-  { type: 'ISFP', isJumper: false, featureVector: [3, 2, 6, 3, 6, -1, -1, 0, 2, 5, 1, 6, 3, 3, 3, 0, 1, 0, 1, 1, 2, 1, 1, 2, 1], label: 'ISFP (Standard Fi-Se Cluster)' },
+  { type: 'ISFP', isJumper: false, featureVector: [3, 2, 6, 3, 6, -1, -1, 0, 2, 5, 1, 6, 3, 3, 3, 0, 1, 0, 1, 1, 2, 1, 1, 2, 1, 0], label: 'ISFP (Standard Fi-Se Cluster)' },
 
   // ESTP 通常型
-  { type: 'ESTP', isJumper: false, featureVector: [3, 0, 3, 4, 3, -1, -1, 0, 3, 0, 6, 3, 2, 1, 0, 3, 3, 0, 1, 2, 2, 1, 0, 0, 0], label: 'ESTP (Standard Se-Ti Cluster)' },
+  { type: 'ESTP', isJumper: false, featureVector: [3, 0, 3, 4, 3, -1, -1, 0, 3, 0, 6, 3, 2, 1, 0, 3, 3, 0, 1, 2, 2, 1, 0, 0, 0, 2], label: 'ESTP (Standard Se-Ti Cluster)' },
 
   // ESFP 通常型 & ジャンパー型
-  { type: 'ESFP', isJumper: false, featureVector: [3, 2, 3, 6, 6, -1, -1, 0, 2, 0, 4, 3, 3, 3, 3, 3, 1, 0, 1, 2, 2, 1, 2, 0, 1], label: 'ESFP (Standard Se-Fi Cluster)' },
-  { type: 'ESFP', isJumper: true, featureVector: [3, 1, 5, 6, 5, -1, 3, 2, 0, 0, 4, 5, 2, 1, 0, 3, 3, 0, 1, 2, 2, 1, 0, 0, 0], label: 'ESFP (Se-Te Jumper Cluster)' },
+  { type: 'ESFP', isJumper: false, featureVector: [3, 2, 3, 6, 6, -1, -1, 0, 2, 0, 4, 3, 3, 3, 3, 3, 1, 0, 1, 2, 2, 1, 2, 0, 1, 0], label: 'ESFP (Standard Se-Fi Cluster)' },
+  { type: 'ESFP', isJumper: true, featureVector: [3, 1, 5, 6, 5, -1, 3, 2, 0, 0, 4, 5, 2, 1, 0, 3, 3, 0, 1, 2, 2, 1, 0, 0, 0, 1], label: 'ESFP (Se-Te Jumper Cluster)' },
 
   // ESTJ 通常型
-  { type: 'ESTJ', isJumper: false, featureVector: [2, 1, 5, 2, 5, -1, -1, 0, 0, 6, 0, 5, 2, 1, 0, 2, 0, 1, 3, 2, 2, 1, 0, 1, 2], label: 'ESTJ (Standard Te-Si Cluster)' },
+  { type: 'ESTJ', isJumper: false, featureVector: [2, 1, 5, 2, 5, -1, -1, 0, 0, 6, 0, 5, 2, 1, 0, 2, 0, 1, 3, 2, 2, 1, 0, 1, 2, 1], label: 'ESTJ (Standard Te-Si Cluster)' },
 
   // ESFJ 通常型
-  { type: 'ESFJ', isJumper: false, featureVector: [2, 3, 7, 2, 7, -1, -1, 0, 1, 4, 0, 7, 3, 1, 2, 1, 0, 1, 2, 2, 2, 1, 1, 1, 1], label: 'ESFJ (Standard Fe-Si Cluster)' }
+  { type: 'ESFJ', isJumper: false, featureVector: [2, 3, 7, 2, 7, -1, -1, 0, 1, 4, 0, 7, 3, 1, 2, 1, 0, 1, 2, 2, 2, 1, 1, 1, 1, 3], label: 'ESFJ (Standard Fe-Si Cluster)' }
 ];
 
 const OPTION_MAP: Record<string, number> = {
