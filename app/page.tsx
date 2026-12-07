@@ -20,6 +20,7 @@ import { QuizTerminal } from '../components/QuizTerminal';
 import { SeCodingChallenge } from '../components/SeCodingChallenge';
 import { NiConvergenceChallenge } from '../components/NiConvergenceChallenge';
 import { ResultReport } from '../components/ResultReport';
+import { LoadingScreen } from '../components/LoadingScreen';
 import { ReactionChallenge } from '../components/ReactionChallenge';
 
 import { Play, Layers } from 'lucide-react';
@@ -52,6 +53,7 @@ export default function Home() {
   const [startTime, setStartTime] = useState<number>(0);
   const [durationSeconds, setDurationSeconds] = useState(0);
   const [niSeconds, setNiSeconds] = useState<number | null>(null);
+  const [loadingKind, setLoadingKind] = useState<'start' | 'end' | null>(null);
   const questionStartRef = React.useRef<number>(0);
 
   // 表示中の設問が切り替わった時刻を記録（Q20=Ni実践の所要時間の計測用）
@@ -75,7 +77,12 @@ export default function Home() {
 
   const handleStart = () => {
     playRetroBeep(660, 'triangle', 0.1);
-    setStartTime(Date.now());
+    setLoadingKind('start');
+    setTimeout(() => {
+      setStartTime(Date.now());
+      setLoadingKind(null);
+      setPhase('quiz');
+    }, 1000);
     setCurrentIndex(0);
     setAnswers({});
     setObservationLogs([
@@ -84,7 +91,6 @@ export default function Home() {
     ]);
     setNiSeconds(null);
     setDarlingComment('さぁ、ダーリン♡ 最初の質問よ。直感で選んでみてね♡');
-    setPhase('quiz');
   };
 
   const flow = buildFlow(answers);
@@ -146,7 +152,11 @@ export default function Home() {
 
     setResult(mbtiRes);
     setMlPrediction(mlPred);
-    setPhase('result');
+    setLoadingKind('end');
+    setTimeout(() => {
+      setLoadingKind(null);
+      setPhase('result');
+    }, 1600);
   };
 
   const handleRestart = () => {
@@ -176,6 +186,24 @@ export default function Home() {
         isMuted={isMuted}
         onToggleMute={handleToggleMute}
       />
+
+      {/* パンくずリスト（もふみつ工房 > ラボ > レトロMBTIターミナル） */}
+      <nav aria-label="パンくずリスト" className="max-w-5xl w-full mx-auto px-4 pt-3">
+        <ol className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-[#9d174d]">
+          <li>
+            <a href="https://mofu-mitsu.github.io/" className="hover:text-[#db2777] hover:underline font-bold">もふみつ工房</a>
+          </li>
+          <li aria-hidden="true" className="text-[#f472b6]">›</li>
+          <li>
+            <a href="https://mofu-mitsu.github.io/lab.html" className="hover:text-[#db2777] hover:underline font-bold">ラボ</a>
+          </li>
+          <li aria-hidden="true" className="text-[#f472b6]">›</li>
+          <li aria-current="page" className="text-[#831843] font-bold">レトロMBTIターミナル</li>
+        </ol>
+      </nav>
+
+      {/* ローディング画面（開始時・結果表示前） */}
+      {loadingKind && <LoadingScreen kind={loadingKind} />}
 
       {/* メインコンテンツエリア */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-4 sm:py-6 flex flex-col justify-between">
