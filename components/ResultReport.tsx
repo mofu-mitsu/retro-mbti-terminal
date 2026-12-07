@@ -363,6 +363,13 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                 {result.isJumper ? `★ ${result.jumperTitle}` : '● 標準スタック稼働型'}
               </div>
               <p>{result.jumperDescription}</p>
+              {result.typeRanking && result.typeRanking.length >= 2 &&
+                result.scoreMargin !== undefined &&
+                result.scoreMargin <= result.typeRanking[0].score * 0.05 && (
+                <p className="mt-2 bg-[#fff5f8] border border-[#f9a8d4] rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-[#9d174d]">
+                  ※ 僅差でした — 次点: {result.typeRanking[1].type}（スコア差 {result.scoreMargin.toFixed(1)}）。回答の傾向によっては、こちらと読む余地もあります。
+                </p>
+              )}
             </div>
           </div>
 

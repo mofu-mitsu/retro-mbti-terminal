@@ -263,11 +263,26 @@ export function evaluateMbtiResult(
     compositeScores[fn] = p.usage * 1.0 + p.value * 1.0 + p.decisionPower * 0.8;
   });
 
+  // 主機能の複合スコアが2位に大差（1.3倍以上）をつけて突出している場合は、
+  // その機能を主機能に固定してスタックを選ぶ（使用過多の第三機能などに引っ張られすぎない範囲で、
+  // 本人の主導権が明確なケースを優先する）。拮抗している場合は固定せず全スタックで判定する。
+  const sortedComposites = [...ALL_FUNCTIONS].sort(
+    (a, b) => compositeScores[b] - compositeScores[a]
+  );
+  const lockedDominant: CognitiveFunction | null =
+    compositeScores[sortedComposites[0]] >= compositeScores[sortedComposites[1]] * 1.3
+      ? sortedComposites[0]
+      : null;
+
   // 16タイプのスタック適合度を平等に計算
   let bestType = 'INTJ';
   let bestScore = -9999;
 
-  Object.entries(TYPE_STACKS).forEach(([typeKey, stack]) => {
+  const stackScores: { type: string; score: number }[] = [];
+
+  Object.entries(TYPE_STACKS)
+    .filter(([, stack]) => !lockedDominant || stack.dominant === lockedDominant)
+    .forEach(([typeKey, stack]) => {
     let score = 0;
     // 主機能：日常使用度と価値が最も重視される
     score += compositeScores[stack.dominant] * 2.0;
@@ -277,16 +292,22 @@ export function evaluateMbtiResult(
     // 第三機能：親和性
     score += compositeScores[stack.tertiary] * 1.0;
     // 劣勢機能：使用度が低く、かつ憧れ（aspiration）が高い場合に適度なボーナス
-    score += profiles[stack.inferior].aspiration * 1.2;
+    score += profiles[stack.inferior].aspiration * 0.6;
     score -= profiles[stack.inferior].usage * 0.4;
     // 盲点機能：決定権が低い場合に適合
     score -= profiles[stack.blindspot].decisionPower * 0.6;
 
+    stackScores.push({ type: typeKey, score });
     if (score > bestScore) {
       bestScore = score;
       bestType = typeKey;
     }
   });
+
+  // ランキング（上位3件）と僅差判定用のマージン
+  const typeRanking = [...stackScores].sort((a, b) => b.score - a.score).slice(0, 3);
+  const scoreMargin =
+    typeRanking.length >= 2 ? typeRanking[0].score - typeRanking[1].score : 999;
 
   const chosenStack = TYPE_STACKS[bestType];
 
@@ -417,7 +438,9 @@ export function evaluateMbtiResult(
     profiles,
     auxPainAnalysis,
     inferiorVsBlindspotAnalysis,
-    darlingReview
+    darlingReview,
+    typeRanking,
+    scoreMargin
   };
 }
 

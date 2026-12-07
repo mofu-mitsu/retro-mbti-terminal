@@ -87,6 +87,9 @@ export interface MbtiResult {
     analysisText: string;
   };
   darlingReview: string;          // ダーリンちゃんの個別総評
+  // スタック適合度ランキング（上位3件）と1位・2位のスコア差。僅差の可視化用
+  typeRanking?: { type: string; score: number }[];
+  scoreMargin?: number;
 }
 
 export interface MachineLearningPrediction {
