@@ -1585,7 +1585,7 @@ observationLog: 'DEEP_DIVE: Switch by Relational Value Evaluation (Fe-read)'
 },
 {
 id: 'Q24',
-category: 'exploration',
+category: 'perception',
 categoryLabel: '関心の移り変わりと完遂',
 title: '新しいことを始めたとき、その後どうなりやすい？',
 description: '関心が移る／終わらせる、の行動そのものではなく、理由の出どころを深掘りで観測します。',
@@ -1615,7 +1615,7 @@ observationLog: 'PERSISTENCE: Depends'
 followUps: {
 A: {
 id: 'Q24F1',
-category: 'exploration',
+category: 'perception',
 categoryLabel: '深掘りインタビュー（関心が移る理由）',
 title: '関心が移っていくのは、どうしてだと思う？',
 description: 'ダーリンちゃんの深掘り：外に発散するNe、頭の中で広がるNe、刺激のSe、空想のNeは、全部別物として観測します。',
@@ -1659,7 +1659,7 @@ observationLog: 'DEEP_DIVE: Interest Shift by Cooling Affection (Fi)'
 },
 B: {
 id: 'Q24F2',
-category: 'exploration',
+category: 'perception',
 categoryLabel: '深掘りインタビュー（終わらせる理由）',
 title: '最後まで終わらせるのは、どうしてだと思う？',
 description: 'ダーリンちゃんの深掘り：完遂のエンジンを観測します。',
@@ -1696,7 +1696,7 @@ observationLog: 'DEEP_DIVE: Completion by Personal Commitment (Fi)'
 },
 C: {
 id: 'Q24F3',
-category: 'exploration',
+category: 'perception',
 categoryLabel: '深掘りインタビュー（続くかどうかは何で決まる）',
 title: '続くものと移るものは、何で分かれる？',
 description: 'ダーリンちゃんの深掘り：継続のスイッチがどこにあるかを観測します。',
@@ -1735,7 +1735,7 @@ observationLog: 'DEEP_DIVE: Persistence Switch by Deadline (Te)'
 },
 {
 id: 'Q25',
-category: 'sensation',
+category: 'perception',
 categoryLabel: '感覚の楽しみ方',
 title: '休みの日や自由な時間、感覚的な楽しみで一番近いのはどれ？',
 description: '感覚の楽しみ方にも、スリル型と心地よさ・質感型があります。衝動だけが感覚の使い方ではありません。',
