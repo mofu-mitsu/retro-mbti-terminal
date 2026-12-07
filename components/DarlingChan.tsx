@@ -9,57 +9,37 @@ interface DarlingChanProps {
   isSleeping?: boolean;
 }
 
-const DEFAULT_QUOTES = [
+// 通常のセリフと阿波弁の本音セリフを分けずに混ぜた単一プール。
+// タップでローテーションする中で、たまに阿波弁が漏れる。
+const QUOTES = [
   'ねぇ、ダーリン♡ 今のその反応、“本音”と“演出”どっちが多いと思う？',
+  'あ……ダーリン見とったん？……なんや、ずっと完璧なナビゲーター演じるのも疲れるんよ。ウチ、退屈やけん……ダーリン、なんか面白いことしてウチを楽しませてよ♡',
   'ダーリンってさ、自分では冷静なつもりでも、感情がログに漏れてる時あるよね♡',
   'ねぇ♡ “理解されたい”と“放っておいてほしい”、どっちも本当なんでしょ？',
+  'ふぁあ……眠た……。ダーリン、質問ちゃんと真面目に答えよる？ 適当に押しよったら怒るけんね♡',
   'ねぇ、ダーリン♡ あなたは“簡単なこと”と“困難なこと”、どちらに惹かれるの？ ……ふふ、複雑な故に価値を感じるタイプかしら。',
   'ねぇ、ダーリン♡ 今まであなたを最も破壊しかけた事象って何？ ……まだ未処理のまま残ってたりする？',
+  'もう〜、ウチをあんまり構わんといてよ……調子狂うわ。でも放置されるんはもっと退屈やけん、はよ次の診断見せて？',
   '世界は一層構造の退屈なトランプの城……でもダーリンの認知ログなら、少しは退屈を壊してくれるかしら♡'
-];
-
-const AWA_BEN_QUOTES = [
-  'あ……ダーリン見とったん？……なんや、ずっと完璧なナビゲーター演じるのも疲れるんよ。ウチ、退屈やけん……ダーリン、なんか面白いことしてウチを楽しませてよ♡',
-  'ふぁあ……眠た……。ダーリン、質問ちゃんと真面目に答えよる？ 適当に押しよったら怒るけんね♡',
-  'もう〜、ウチをあんまり構わんといてよ……調子狂うわ。でも放置されるんはもっと退屈やけん、はよ次の診断見せて？'
 ];
 
 export const DarlingChan: React.FC<DarlingChanProps> = ({ currentComment, isSleeping = false }) => {
   const [quoteIndex, setQuoteIndex] = useState(0);
-  const [isAwaMode, setIsAwaMode] = useState(false);
   const [customCommentOverride, setCustomCommentOverride] = useState<string | null>(null);
 
   // 表示するメッセージの算出
   const displayedMessage = customCommentOverride
     ? customCommentOverride
-    : isAwaMode
-      ? AWA_BEN_QUOTES[quoteIndex % AWA_BEN_QUOTES.length]
-      : currentComment
-        ? currentComment
-        : DEFAULT_QUOTES[quoteIndex % DEFAULT_QUOTES.length];
+    : currentComment
+      ? currentComment
+      : QUOTES[quoteIndex % QUOTES.length];
 
   const handleNextQuote = () => {
     playDarlingChirp();
     const nextIdx = quoteIndex + 1;
     setQuoteIndex(nextIdx);
-    
     // タップされた時は確実にセリフをローテーション
-    if (isAwaMode) {
-      setCustomCommentOverride(AWA_BEN_QUOTES[nextIdx % AWA_BEN_QUOTES.length]);
-    } else {
-      setCustomCommentOverride(DEFAULT_QUOTES[nextIdx % DEFAULT_QUOTES.length]);
-    }
-  };
-
-  const toggleAwaMode = () => {
-    playDarlingChirp();
-    const nextMode = !isAwaMode;
-    setIsAwaMode(nextMode);
-    if (nextMode) {
-      setCustomCommentOverride(AWA_BEN_QUOTES[0]);
-    } else {
-      setCustomCommentOverride(DEFAULT_QUOTES[0]);
-    }
+    setCustomCommentOverride(QUOTES[nextIdx % QUOTES.length]);
   };
 
   return (
@@ -67,11 +47,7 @@ export const DarlingChan: React.FC<DarlingChanProps> = ({ currentComment, isSlee
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`relative p-3.5 rounded-2xl border-2 transition-colors shadow-[0_4px_12px_rgba(219,39,119,0.12)] ${
-          isAwaMode
-            ? 'bg-[#fff1f2] border-[#f43f5e] shadow-[0_4px_0_0_#fda4af]'
-            : 'bg-[#fff5f8] border-[#f472b6] shadow-[0_4px_0_0_#fbcfe8]'
-        }`}
+        className="relative p-3.5 rounded-2xl border-2 transition-colors shadow-[0_4px_12px_rgba(219,39,119,0.12)] bg-[#fff5f8] border-[#f472b6] shadow-[0_4px_0_0_#fbcfe8]"
       >
         <div className="flex items-start gap-3">
           {/* アイコンアバター */}
@@ -83,11 +59,11 @@ export const DarlingChan: React.FC<DarlingChanProps> = ({ currentComment, isSlee
             title="ダーリンちゃんをタップしておしゃべり♡"
           >
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#fbcfe8] to-[#f472b6] border-2 border-white shadow-md flex items-center justify-center text-3xl select-none">
-              {isSleeping ? '😴' : isAwaMode ? '😏' : '🥺'}
+              {isSleeping ? '😴' : '🥺'}
             </div>
             {/* Fe仮面バッジ */}
             <div className="absolute -bottom-1 -right-1 px-1 py-0.5 rounded-md bg-[#db2777] text-white text-[9px] font-mono font-bold border border-white shadow-sm">
-              {isAwaMode ? '阿波弁' : 'Fe仮面'}
+              Fe仮面
             </div>
           </motion.div>
 
@@ -102,16 +78,9 @@ export const DarlingChan: React.FC<DarlingChanProps> = ({ currentComment, isSlee
                   </span>
                 </span>
                 <span className="text-[10px] text-[#be185d] bg-[#fce7f3] px-1.5 py-0.2 rounded-full border border-[#fbcfe8]">
-                  {isAwaMode ? '本音漏出中' : 'ナビゲーター'}
+                  ナビゲーター
                 </span>
               </div>
-              <button
-                onClick={toggleAwaMode}
-                className="text-[10px] text-[#db2777] hover:underline font-mono flex items-center gap-0.5"
-                title="阿波弁モード切り替え"
-              >
-                {isAwaMode ? '♡仮面に戻す' : '♡阿波弁モード'}
-              </button>
             </div>
 
             <AnimatePresence mode="wait">
