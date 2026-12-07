@@ -1641,17 +1641,17 @@ description: 'ダーリンちゃんの深掘り：判断のスイッチがどこ
 options: [
 {
 id: 'A',
-label: '相手が誰かによる。大事な相手かどうか、関係性で変える',
+label: '自分の気持ちが納得するかどうかによる。譲れないと感じたら通すし、心が引いたら引く',
 functionImpacts: { Fi: { usage: 3 } },
 darlingComment: 'スイッチは関係性にあるのね♡',
-observationLog: 'DEEP_DIVE: Switch by Relationship (Fi)'
+observationLog: 'DEEP_DIVE: Switch by Inner Acceptance (Fi)'
 },
 {
 id: 'B',
-label: 'その場の空気と、周りの反応を見て決める',
+label: '周りの人がどう感じるか、関係がどうなるかを見て決める',
 functionImpacts: { Fe: { usage: 3 } },
-darlingComment: 'スイッチは場の空気にあるのね♡',
-observationLog: 'DEEP_DIVE: Switch by Atmosphere (Fe)'
+darlingComment: 'スイッチは周りの人の気持ちと関係の行方にあるのね♡',
+observationLog: 'DEEP_DIVE: Switch by Others Feelings & Harmony (Fe)'
 },
 {
 id: 'C',
