@@ -41,6 +41,24 @@ options: [
 ]
 };
 
+// Q25の深掘り：「今の欲求」の優先度。
+// ISFPのSeは刹那的な形で現れる：「今欲しい・今食べたい」という今この瞬間の
+// 欲求や心地よさが、後先の計画に勝ってしまう動きを直接観測する。
+// （ながれぼしさんのISFP×IEI論：Fi-Seは「今その瞬間の内面的充足」を体験で満たす）
+const SENSATION_PROBE_QUESTION: Question = {
+id: 'Q25F',
+category: 'perception',
+categoryLabel: '深掘りインタビュー（今の欲求）',
+title: '美味しそうなものや、素敵なものを見つけたとき。あなたに近いのはどれ？',
+description: 'ダーリンちゃんの深掘り：「今この瞬間」の欲求と、後先の計画の力関係を観測します。',
+options: [
+{ id: 'A', label: '後先や予算を深く考えず、「今欲しい・今食べたい・今やりたい」が勝ってしまうことが多い', functionImpacts: { Se: { usage: 3 } }, darlingComment: '「今」が勝っちゃうのね。刹那の正直さだわ♡', observationLog: 'PRESENT_DESIRE: Immediate Want Wins (Se)' },
+{ id: 'B', label: '今の心地よさは大事だけど、慣れた手順や安定を崩してまでは動かない。まず落ち着ける形を整える', functionImpacts: { Si: { usage: 2 } }, darlingComment: '心地よさは、安定の中で味わいたいのね♡', observationLog: 'PRESENT_DESIRE: Comfort within Stability (Si)' },
+{ id: 'C', label: '欲しくなっても、計画・予算・目的と照らして、一度立ち止まることが多い', functionImpacts: { Te: { usage: 2 } }, darlingComment: '欲求より計画が先に立つのね♡', observationLog: 'PRESENT_DESIRE: Checked against Plan (Te)' },
+{ id: 'D', label: '物や体験そのものより、頭の中の空想やアイデアで想像している時間の方が楽しい', functionImpacts: { Ne: { usage: 2 }, Ni: { usage: 1 } }, darlingComment: '実物より、想像の中の方が輝くのね♡', observationLog: 'PRESENT_DESIRE: Imagination over Experience (Ne/Ni)' }
+]
+};
+
 // Q13の深掘り：「理解したい」動機の分離。
 // MBTIのTi（対象の内側を掘って自分の納得で完結）と、ソシオ−Ti-p的な
 // 「全体の整合・矛盾検出」（実態はNiの違和感＋Teの検証＝Tiの模倣）を分ける。
@@ -1795,7 +1813,10 @@ functionImpacts: { Ni: { usage: 1 }, Ne: { usage: 1 } },
 darlingComment: '頭の中が主戦場なのね♡',
 observationLog: 'SENSATION: Mental World over Senses'
 }
-]
+],
+followUps: {
+A: SENSATION_PROBE_QUESTION, B: SENSATION_PROBE_QUESTION, C: SENSATION_PROBE_QUESTION, D: SENSATION_PROBE_QUESTION
+}
 }
 
 ,
