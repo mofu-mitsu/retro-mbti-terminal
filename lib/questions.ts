@@ -64,6 +64,23 @@ options: [
 ]
 };
 
+
+// Q16の深掘り：感情を「起爆剤」と捉える人（主にSF型）の内訳。
+// 気持ちそのものが価値で嘘がつけないFi型か、勢いと場の盛り上がりのSe/Fe型か、
+// 燃えたらすぐ結果に移すSe/Te型かを分ける。
+const EMOTION_PROBE_QUESTION: Question = {
+id: 'Q16F',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（感情の起爆剤）',
+title: 'その「起爆剤」、中身はどっちに近い？',
+description: 'ダーリンちゃんの深掘り：感情が行動を起こすときの質を観測します。',
+options: [
+{ id: 'A', label: '好き・嫌い・やりたいという気持ちそのものが行動の理由。その気持ちに嘘をつくくらいなら、動かない方がいい', functionImpacts: { Fi: { usage: 2, decisionPower: 2 } }, darlingComment: '気持ちに嘘がつけないのが起爆条件なのね♡', observationLog: 'EMOTION_PROBE: Feeling as Truth (Fi)' },
+{ id: 'B', label: '気持ちが高ぶった瞬間の勢いが大事。あと先を考えずに飛び込むからこそ場が動くし、自分も生きてる実感がある', functionImpacts: { Se: { usage: 2 }, Fe: { usage: 1 } }, darlingComment: '勢いとその場の熱が起爆剤なのね♡', observationLog: 'EMOTION_PROBE: Momentum and Heat (Se/Fe)' },
+{ id: 'C', label: '感情は一瞬の燃料。燃えたらすぐ行動に移して結果を見て、次を考える。引きずらない', functionImpacts: { Se: { usage: 2 }, Te: { usage: 1 } }, darlingComment: '燃えたら即、結果に変えるタイプね♡', observationLog: 'EMOTION_PROBE: Fuel to Result (Se/Te)' }
+]
+};
+
 // Q25の深掘り：「今の欲求」の優先度。
 // ISFPのSeは刹那的な形で現れる：「今欲しい・今食べたい」という今この瞬間の
 // 欲求や心地よさが、後先の計画に勝ってしまう動きを直接観測する。
@@ -681,21 +698,21 @@ description: '得意なものではなく、普段できない・苦手なもの
 options: [
 {
 id: 'A',
-label: 'バラバラな物事の共通点やパターンを見抜いて、本質をひとつに掴み取れる力',
+label: 'バラバラな物事の共通点やパターンを見抜いて、本質をひとつに掴み取れる力。普段は目の前の情報に引っ張られて全体像が掴みにくいから、奥にある本質を掴めるようになりたい',
 functionImpacts: { Ni: { aspiration: 4}},
 darlingComment: '先を見通す力への憧れね♡',
 observationLog: 'ASPIRATION: Vision & Foresight'
 },
 {
 id: 'B',
-label: 'どんな状況でも新しいアイデアや選択肢を次々に生み出せる力',
+label: 'どんな状況でも新しいアイデアや選択肢を次々に生み出せる力。普段は発想が同じところを回りがちだから、もっと自由に広げられるようになりたい',
 functionImpacts: { Ne: { aspiration: 4}},
 darlingComment: '発想の泉への憧れね♡',
 observationLog: 'ASPIRATION: Idea Generation'
 },
 {
 id: 'C',
-label: '日々の積み重ねを着実に継続し、生活や仕事の基盤を安定させる力',
+label: '日々の積み重ねを着実に継続し、生活や仕事の基盤を安定させる力。普段は三日坊主で積み重ねが続かないから、着実に続けられるようになりたい',
 functionImpacts: { Si: { aspiration: 4}},
 darlingComment: '着実な継続力への憧れね♡',
 observationLog: 'ASPIRATION: Steady Accumulation'
@@ -709,28 +726,28 @@ observationLog: 'ASPIRATION: Real-time Physical Vitality'
 },
 {
 id: 'E',
-label: 'どんな仕組みでも自分の頭で分解して理解し、理由を説明できる力',
+label: 'どんな仕組みでも自分の頭で分解して理解し、理由を説明できる力。普段は「なんとなく」で済ませてしまいがちだから、ちゃんと理解して説明できるようになりたい',
 functionImpacts: { Ti: { aspiration: 4}},
 darlingComment: '仕組みを解き明かす力への憧れね♡',
 observationLog: 'ASPIRATION: Mechanism Comprehension'
 },
 {
 id: 'F',
-label: 'あらゆるアイデアを迷わず次々に現実の成果や事業として立ち上げ、社会を動かす力',
+label: 'あらゆるアイデアを迷わず次々に現実の成果や事業として立ち上げ、社会を動かす力。普段は思いついても形にできないまま終わりがちだから、実行して形にできるようになりたい',
 functionImpacts: { Te: { aspiration: 4}},
 darlingComment: '圧倒的な実行力への憧れ！手に入れたら無敵じゃない？♡',
 observationLog: 'ASPIRATION: Decisive Execution Power'
 },
 {
 id: 'G',
-label: '自分の本当の気持ちや好き嫌いを、いつでもはっきり感じ取れる力',
+label: '自分の本当の気持ちや好き嫌いを、いつでもはっきり感じ取れる力。普段は自分の気持ちが後回しで、気づいたら流されているから、はっきり感じ取れるようになりたい',
 functionImpacts: { Fi: { aspiration: 4}},
 darlingComment: '自分の心を感じ取る力への憧れね♡',
 observationLog: 'ASPIRATION: Inner Feeling Clarity'
 },
 {
 id: 'H',
-label: '周囲の人々と自然に情緒を交わし、場の空気を温かく包み込み、誰とでも心を通わせられる力',
+label: '周囲の人々と自然に情緒を交わし、場の空気を温かく包み込み、誰とでも心を通わせられる力。普段は人との距離感が分からず不器用だから、自然に心を通わせられるようになりたい',
 functionImpacts: { Fe: { aspiration: 4}},
 darlingComment: '情緒的につながりたい願望……不器用だけど愛されたいってやつね♡',
 observationLog: 'ASPIRATION: Interpersonal Warmth'
@@ -1082,7 +1099,10 @@ functionImpacts: { Se: { usage: 3}},
 darlingComment: 'ガソリンとしての感情！勢いで突っ走るの、気持ち良さそうね♡',
 observationLog: 'CORE_VALUING: Kinetic Energy Driver'
 }
-]
+],
+followUps: {
+D: EMOTION_PROBE_QUESTION
+}
 },
 
 // ==========================================

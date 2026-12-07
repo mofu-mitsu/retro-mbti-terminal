@@ -29,6 +29,7 @@ interface ResultReportProps {
   rawAnswers: Record<string, string>;
   reactionText?: string;
   durationSeconds: number;
+  niChallengeSeconds?: number;
 }
 
 export const ResultReport: React.FC<ResultReportProps> = ({
@@ -40,7 +41,8 @@ export const ResultReport: React.FC<ResultReportProps> = ({
   onRestart,
   rawAnswers,
   reactionText,
-  durationSeconds
+  durationSeconds,
+  niChallengeSeconds
 }) => {
   const [copied, setCopied] = useState(false);
   const [sharedToast, setSharedToast] = useState(false);
@@ -50,6 +52,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
   const [ratingSubmitted, setRatingSubmitted] = useState(false);
 
   const reportCardRef = useRef<HTMLDivElement>(null);
+  const exportCardRef = useRef<HTMLDivElement>(null);
   const colorProfile = React.useMemo(() => calculateCognitiveColor(result), [result]);
 
   const sendDataToGas = React.useCallback(async (feedbackText: string) => {
@@ -83,6 +86,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         reactionText: reactionText || '',
         wormDefeated,
         durationSeconds,
+        niChallengeSeconds: typeof niChallengeSeconds === 'number' ? niChallengeSeconds : null,
         userFeedback: feedbackText,
         answers: rawAnswers
       };
@@ -103,6 +107,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
     mlPrediction,
     wormDefeated,
     durationSeconds,
+    niChallengeSeconds,
     rawAnswers
   ]);
 
@@ -171,13 +176,15 @@ export const ResultReport: React.FC<ResultReportProps> = ({
 
   // 画像保存（html-to-image）
   const handleSaveAsImage = async () => {
-    if (!reportCardRef.current) return;
+    if (!reportCardRef.current && !exportCardRef.current) return;
     setIsExportingImage(true);
 
     try {
       // 走査線やスケールを綺麗にキャプチャするため少し待機
       await new Promise((r) => setTimeout(r, 150));
-      const dataUrl = await toPng(reportCardRef.current, {
+      const target = exportCardRef.current || reportCardRef.current;
+      if (!target) return;
+      const dataUrl = await toPng(target, {
         cacheBust: true,
         backgroundColor: '#fff9fb',
         pixelRatio: 2
@@ -245,6 +252,11 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             COMPLETED IN {durationSeconds}s
           </div>
         </div>
+        {typeof niChallengeSeconds === 'number' && (
+          <div className="text-[11px] font-mono text-[#9d174d] -mt-3">
+            PRACTICE OBSERVATION // 共通点さがし（Ni実践）の所要時間: {niChallengeSeconds}s
+          </div>
+        )}
 
         {/* 判定タイプ巨大バナー */}
         <div className="bg-gradient-to-br from-[#fce7f3] via-[#fff1f5] to-[#fbcfe8] border-2 border-[#f472b6] rounded-2xl p-5 sm:p-7 text-center relative overflow-hidden shadow-inner">
@@ -486,6 +498,138 @@ export const ResultReport: React.FC<ResultReportProps> = ({
           </div>
         </div>
 
+      </div>
+
+
+      {/* 画像保存専用の書き出しカード（PC幅840px固定・インラインスタイルで再現性を担保） */}
+      <div
+        ref={exportCardRef}
+        style={{
+          position: 'fixed', left: '-10000px', top: 0, width: '840px',
+          backgroundColor: '#fff9fb', border: '3px solid #e7a2b9', borderRadius: '16px',
+          padding: '28px', fontFamily: "'M PLUS Rounded 1c', sans-serif", color: '#4a044e',
+          boxSizing: 'border-box'
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #fbcfe8', paddingBottom: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{ backgroundColor: '#db2777', color: '#fff', fontSize: '11px', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace' }}>DIAGNOSTIC REPORT // 8-STACK</span>
+            <span style={{ fontSize: '12px', fontFamily: 'monospace', fontWeight: 600, color: '#831843' }}>Model-89 CRT Terminal</span>
+          </div>
+          <div style={{ fontSize: '11px', fontFamily: 'monospace', color: '#db2777' }}>
+            COMPLETED IN {durationSeconds}s{typeof niChallengeSeconds === 'number' ? ` / Ni実践 ${niChallengeSeconds}s` : ''}
+          </div>
+        </div>
+
+        <div style={{ background: 'linear-gradient(135deg, #fce7f3, #fff1f5, #fbcfe8)', border: '2px solid #f472b6', borderRadius: '16px', padding: '24px', textAlign: 'center', marginTop: '20px' }}>
+          <div style={{ fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, color: '#db2777', letterSpacing: '0.1em' }}>FINAL COGNITIVE DETERMINATION</div>
+          <div style={{ fontSize: '56px', fontWeight: 900, color: '#831843', lineHeight: 1.15 }}>
+            {result.type}
+            {result.isJumper && (
+              <span style={{ fontSize: '13px', backgroundColor: '#db2777', color: '#fff', padding: '3px 10px', borderRadius: '999px', verticalAlign: 'middle', marginLeft: '10px' }}>
+                {result.jumperState === 'functional' || result.jumperState === 'episodic' ? 'ジャンパー傾向' : 'ジャンパー型'}
+              </span>
+            )}
+          </div>
+          <div style={{ fontSize: '15px', fontWeight: 700 }}>{result.subtypeName}</div>
+          <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'center', gap: '6px', fontFamily: 'monospace', fontSize: '12px', fontWeight: 700, flexWrap: 'wrap' }}>
+            <span style={{ backgroundColor: 'rgba(255,255,255,0.85)', border: '1px solid #f472b6', borderRadius: '4px', padding: '3px 8px', color: '#db2777' }}>主: {result.primaryStack.dominant}</span>
+            <span style={{ color: '#be185d' }}>→</span>
+            <span style={{ backgroundColor: 'rgba(255,255,255,0.85)', border: '1px solid #f472b6', borderRadius: '4px', padding: '3px 8px', color: '#db2777' }}>補: {result.primaryStack.auxiliary}</span>
+            <span style={{ color: '#be185d' }}>→</span>
+            <span style={{ backgroundColor: 'rgba(255,255,255,0.85)', border: '1px solid #f472b6', borderRadius: '4px', padding: '3px 8px', color: '#db2777' }}>三: {result.primaryStack.tertiary}</span>
+            <span style={{ color: '#be185d' }}>→</span>
+            <span style={{ backgroundColor: 'rgba(255,255,255,0.85)', border: '1px solid #f472b6', borderRadius: '4px', padding: '3px 8px', color: '#db2777' }}>劣: {result.primaryStack.inferior}</span>
+            <span style={{ color: '#94a3b8' }}>|</span>
+            <span style={{ backgroundColor: 'rgba(255,255,255,0.6)', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '3px 8px', color: '#475569' }}>盲点: {result.primaryStack.blindspot}</span>
+            <span style={{ backgroundColor: 'rgba(255,255,255,0.6)', border: '1px dashed #94a3b8', borderRadius: '4px', padding: '3px 8px', color: '#475569' }}>実測盲点: {result.inferiorVsBlindspotAnalysis.measuredBlindspot}</span>
+          </div>
+          {selfReportedRaw && (
+            <div style={{ marginTop: '10px', fontSize: '12px', color: '#831843' }}>
+              自認タイプ記入: <span style={{ fontWeight: 700, color: '#db2777', fontFamily: 'monospace' }}>{selfReportedRaw}</span>
+              {selfReportedExtracted && selfReportedExtracted !== '未記入' && (
+                <span style={{ fontSize: '11px', color: '#9d174d' }}> ({selfReportedExtracted === result.type ? '✨ 判定と完全一致！' : `判定との比較: ${result.type}`})</span>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginTop: '16px' }}>
+          <div style={{ backgroundColor: '#fff0f5', border: '2px solid #f472b6', borderRadius: '12px', padding: '14px' }}>
+            <div style={{ fontSize: '12px', fontWeight: 700, color: '#831843', borderBottom: '1px solid #fbcfe8', paddingBottom: '6px' }}>認知機能スタック解析（ルールベース）</div>
+            <div style={{ fontSize: '12px', fontWeight: 700, color: '#db2777', marginTop: '8px' }}>{result.isJumper ? `★ ${result.jumperTitle}` : '● 標準スタック稼働型'}</div>
+            <p style={{ fontSize: '12px', lineHeight: 1.7, marginTop: '4px' }}>{result.jumperDescription}</p>
+          </div>
+          <div style={{ backgroundColor: '#fdf4ff', border: '2px solid #d946ef', borderRadius: '12px', padding: '14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #f5d0fe', paddingBottom: '6px' }}>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: '#701a75' }}>AI機械学習類似度（多次元k-NN）</span>
+              <span style={{ fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, color: '#a21caf', backgroundColor: '#fae8ff', border: '1px solid #f0abfc', borderRadius: '4px', padding: '1px 6px' }}>一致度 {mlPrediction.confidence}%</span>
+            </div>
+            <div style={{ fontSize: '12px', marginTop: '8px' }}>
+              推論ベクトル: <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '14px', color: '#701a75' }}>{mlPrediction.predictedType}</span>
+              <span style={{ fontSize: '10px', color: '#a21caf' }}> ({TYPE_STACKS[mlPrediction.predictedType]?.name || ''})</span>
+            </div>
+            <p style={{ fontSize: '11px', lineHeight: 1.7, color: '#701a75', marginTop: '6px' }}>{mlPrediction.patternInsight}</p>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '8px' }}>
+              {mlPrediction.topMatches.map((m) => (
+                <span key={m.type} style={{ fontSize: '10px', fontFamily: 'monospace', backgroundColor: '#fff', border: '1px solid #f5d0fe', borderRadius: '4px', padding: '2px 6px', color: '#701a75' }}>{m.type}: {m.similarity}%</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div style={{ marginTop: '14px', fontSize: '12px', color: '#831843' }}>
+          認知カラー: <span style={{ fontWeight: 700 }}>{colorProfile.closestColor.jaName}</span>
+          <span style={{ fontFamily: 'monospace' }}> ({colorProfile.hex})</span>
+          <span> / {colorProfile.shapeType === 'circle' ? 'P:丸形' : 'J:四角'}</span>
+        </div>
+
+        <div style={{ marginTop: '10px' }}>
+          <div style={{ fontSize: '12px', fontWeight: 700, color: '#831843', borderBottom: '1px solid #fbcfe8', paddingBottom: '4px' }}>8機能スタック精密スコアボード <span style={{ fontSize: '10px', fontFamily: 'monospace', color: '#9d174d', fontWeight: 400 }}>MAX: 50pts // NORMALIZED</span></div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginTop: '10px' }}>
+            {functionsList.map((fn) => {
+              const p = result.profiles[fn];
+              const role = result.primaryStack.dominant === fn ? '主機能'
+                : result.primaryStack.auxiliary === fn ? '補助'
+                : result.primaryStack.tertiary === fn ? '第三'
+                : result.primaryStack.inferior === fn ? '劣勢'
+                : result.primaryStack.blindspot === fn ? (result.inferiorVsBlindspotAnalysis.measuredBlindspot === fn ? '盲点・実測一致' : '盲点')
+                : result.inferiorVsBlindspotAnalysis.measuredBlindspot === fn ? '実測盲点' : '';
+              return (
+                <div key={fn} style={{ border: '1px solid #fbcfe8', borderRadius: '10px', padding: '8px', backgroundColor: '#fff' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontFamily: 'monospace', fontSize: '15px', fontWeight: 900 }}>{fn}</span>
+                    {role && <span style={{ fontSize: '9px', border: '1px solid #f472b6', borderRadius: '3px', padding: '0 4px', color: '#db2777' }}>{role}</span>}
+                  </div>
+                  <div style={{ backgroundColor: '#e2e8f0', height: '6px', borderRadius: '999px', marginTop: '5px', overflow: 'hidden' }}>
+                    <div style={{ width: `${Math.min(100, (p.usage / 45) * 100)}%`, height: '100%', background: 'linear-gradient(90deg, #f472b6, #db2777)' }} />
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', fontFamily: 'monospace', color: '#9d174d', marginTop: '4px' }}>
+                    <span>使用: {p.usage}</span>
+                    <span>欠損痛: {p.painOnLoss}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div style={{ backgroundColor: '#fff0f5', border: '1px solid #f9a8d4', borderRadius: '12px', padding: '14px', marginTop: '16px' }}>
+          <div style={{ fontSize: '12px', fontWeight: 700, color: '#831843' }}>補助機能の欠損痛（Auxiliary Pain）と劣勢・盲点プロファイリング</div>
+          <div style={{ backgroundColor: 'rgba(255,255,255,0.9)', border: '1px solid #fbcfe8', borderRadius: '8px', padding: '10px', fontSize: '12px', lineHeight: 1.7, marginTop: '8px' }}>{result.auxPainAnalysis.analysisText}</div>
+          <div style={{ backgroundColor: 'rgba(255,255,255,0.9)', border: '1px solid #fbcfe8', borderRadius: '8px', padding: '10px', fontSize: '12px', lineHeight: 1.7, marginTop: '8px', whiteSpace: 'pre-line' }}>{result.inferiorVsBlindspotAnalysis.analysisText}</div>
+        </div>
+
+        <div style={{ background: 'linear-gradient(90deg, #fff1f2, #fff5f8)', border: '2px solid #f43f5e', borderRadius: '12px', padding: '14px', marginTop: '16px', display: 'flex', gap: '12px' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#db2777', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', flexShrink: 0 }}>🥺</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: '#831843' }}>ダーリンちゃんの総評観測ログ</span>
+              <span style={{ fontSize: '10px', color: '#db2777', fontFamily: 'monospace' }}>INTP / ILI 5w4</span>
+            </div>
+            <p style={{ fontSize: '13px', lineHeight: 1.7, marginTop: '4px' }}>{result.darlingReview}</p>
+          </div>
+        </div>
       </div>
 
       {/* アクションボタンバー（共有・画像保存・再診断） */}

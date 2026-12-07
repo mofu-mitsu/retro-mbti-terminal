@@ -51,6 +51,13 @@ export default function Home() {
   const [wormDefeated, setWormDefeated] = useState(false);
   const [startTime, setStartTime] = useState<number>(0);
   const [durationSeconds, setDurationSeconds] = useState(0);
+  const [niSeconds, setNiSeconds] = useState<number | null>(null);
+  const questionStartRef = React.useRef<number>(0);
+
+  // 表示中の設問が切り替わった時刻を記録（Q20=Ni実践の所要時間の計測用）
+  React.useEffect(() => {
+    questionStartRef.current = Date.now();
+  }, [currentIndex, phase]);
 
   // 表示効果
   const [scanlinesEnabled, setScanlinesEnabled] = useState(true);
@@ -75,6 +82,7 @@ export default function Home() {
       'INIT: COGNITIVE SYSTEM INITIALIZED',
       'CALIBRATION: 8-STACK SENSORS ONLINE'
     ]);
+    setNiSeconds(null);
     setDarlingComment('さぁ、ダーリン♡ 最初の質問よ。直感で選んでみてね♡');
     setPhase('quiz');
   };
@@ -87,6 +95,9 @@ export default function Home() {
     comment?: string
   ) => {
     const currentQ = flow[currentIndex];
+    if (currentQ.id === 'Q20') {
+      setNiSeconds(Math.max(1, Math.round((Date.now() - questionStartRef.current) / 1000)));
+    }
     const newAnswers = { ...answers, [currentQ.id]: optionId };
     setAnswers(newAnswers);
     const newFlow = buildFlow(newAnswers);
@@ -146,6 +157,7 @@ export default function Home() {
     setAnswers({});
     setCurrentIndex(0);
     setObservationLogs([]);
+    setNiSeconds(null);
     setDarlingComment(undefined);
   };
 
@@ -320,6 +332,7 @@ export default function Home() {
               rawAnswers={answers}
               reactionText={reactionText}
               durationSeconds={durationSeconds}
+              niChallengeSeconds={niSeconds ?? undefined}
             />
           </div>
         )}
