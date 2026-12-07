@@ -27,6 +27,7 @@ interface ResultReportProps {
   wormDefeated: boolean;
   onRestart: () => void;
   rawAnswers: Record<string, string>;
+  reactionText?: string;
   durationSeconds: number;
 }
 
@@ -38,6 +39,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
   wormDefeated,
   onRestart,
   rawAnswers,
+  reactionText,
   durationSeconds
 }) => {
   const [copied, setCopied] = useState(false);
@@ -78,6 +80,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         blindspotCandidate: result.inferiorVsBlindspotAnalysis.blindspot,
         measuredBlindspotCandidate: result.inferiorVsBlindspotAnalysis.measuredBlindspot,
         blindspotProbe: result.inferiorVsBlindspotAnalysis.blindspotProbe || '',
+        reactionText: reactionText || '',
         wormDefeated,
         durationSeconds,
         userFeedback: feedbackText,

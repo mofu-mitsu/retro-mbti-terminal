@@ -110,7 +110,7 @@ function calculateVectorSimilarity(vecA: number[], vecB: number[]): number {
 export function predictWithMachineLearning(
   userAnswers: Record<string, string>
 ): MachineLearningPrediction {
-  const userVector: number[] = QUESTIONS.map((q) => {
+  const userVector: number[] = QUESTIONS.filter((q) => q.id !== 'Q27').map((q) => {
     const ans = userAnswers[q.id];
     return ans && OPTION_MAP[ans] !== undefined ? OPTION_MAP[ans] : -1;
   });

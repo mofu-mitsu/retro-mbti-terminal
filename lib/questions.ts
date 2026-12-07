@@ -1809,4 +1809,57 @@ observationLog: 'AXIS: Other via Fe'
 }
 ]
 }
+,
+{
+id: 'Q27',
+category: 'judgment',
+categoryLabel: '最終ステップ（リアクション観測）',
+title: 'ねぇ、ダーリン♡ 最後にひとつ。このメッセージに、いつものノリで思いっきりリアクションしてみて♡',
+description: 'ダーリンちゃんからのメッセージ：\n「聞いて聞いて〜！今日ね、新しいドレス買っちゃったの♡ それでね、お店のお姉さんが『すっごく似合ってます！』って言ってくれて、嬉しくてついもう1着買っちゃった…えへへ。あ、そうだ、今度の休み、ダーリンも一緒にどこか行かない？」',
+challenge: 'reaction',
+options: [
+{
+id: 'A',
+label: '（分類用）ノリ全開・感情たっぷり型',
+functionImpacts: { Fe: { usage: 2 } },
+darlingComment: 'すっごいノリのいいリアクション！勢いたっぷりで観測したよ♡ でも、絵文字が多い＝Feって決めつけないのがこの診断の流儀だからね♡',
+observationLog: 'REACTION: High-Energy (emoji/exclamation rich; not Fe-confirmed)'
+},
+{
+id: 'B',
+label: '（分類用）あっさり短文型',
+functionImpacts: {},
+darlingComment: 'あっさり一言！その潔さも立派なデータよ♡',
+observationLog: 'REACTION: Short and Flat'
+},
+{
+id: 'C',
+label: '（分類用）率直・刺さるワード型',
+functionImpacts: { Se: { usage: 2 }, Te: { usage: 1 } },
+darlingComment: '率直なワードチョイスいただきました！飾らない物言い、SeとTeの匂いがするわね♡',
+observationLog: 'REACTION: Blunt Words (Se/Te signal)'
+},
+{
+id: 'D',
+label: '（分類用）質問・深掘り型',
+functionImpacts: { Ne: { usage: 1 }, Ti: { usage: 1 } },
+darlingComment: '質問で返してくるタイプね。「もっと知りたい」が先に来るのね♡',
+observationLog: 'REACTION: Questioning / Digging'
+},
+{
+id: 'E',
+label: '（分類用）分析・長文型',
+functionImpacts: { Ti: { usage: 2 } },
+darlingComment: 'しっかり言葉を尽くして返してくれた！分析して返すタイプね♡',
+observationLog: 'REACTION: Long Analytical'
+},
+{
+id: 'F',
+label: '（分類用）共感・寄り添い型',
+functionImpacts: { Fi: { usage: 1 }, Fe: { usage: 1 } },
+darlingComment: '気持ちに寄り添うリアクションね。温かい返し方だわ♡',
+observationLog: 'REACTION: Warm Empathic'
+}
+]
+}
 ];

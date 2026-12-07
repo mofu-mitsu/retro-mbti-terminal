@@ -20,6 +20,7 @@ import { QuizTerminal } from '../components/QuizTerminal';
 import { SeCodingChallenge } from '../components/SeCodingChallenge';
 import { NiConvergenceChallenge } from '../components/NiConvergenceChallenge';
 import { ResultReport } from '../components/ResultReport';
+import { ReactionChallenge } from '../components/ReactionChallenge';
 
 import { Play, Layers } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -46,6 +47,7 @@ export default function Home() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [observationLogs, setObservationLogs] = useState<string[]>([]);
   const [darlingComment, setDarlingComment] = useState<string | undefined>(undefined);
+  const [reactionText, setReactionText] = useState<string>('');
   const [wormDefeated, setWormDefeated] = useState(false);
   const [startTime, setStartTime] = useState<number>(0);
   const [durationSeconds, setDurationSeconds] = useState(0);
@@ -276,6 +278,13 @@ export default function Home() {
                 onSelectOption={handleSelectOption}
                 onPrev={handlePrevOption}
               />
+            ) : flow[currentIndex].challenge === 'reaction' ? (
+              <ReactionChallenge
+                question={flow[currentIndex]}
+                onSelectOption={handleSelectOption}
+                onPrev={handlePrevOption}
+                onReactionText={setReactionText}
+              />
             ) : flow[currentIndex].challenge === 'ni-common' ? (
               <NiConvergenceChallenge
                 question={flow[currentIndex]}
@@ -309,6 +318,7 @@ export default function Home() {
               wormDefeated={wormDefeated}
               onRestart={handleRestart}
               rawAnswers={answers}
+              reactionText={reactionText}
               durationSeconds={durationSeconds}
             />
           </div>

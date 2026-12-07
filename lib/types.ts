@@ -52,7 +52,7 @@ export interface Question {
   description?: string;
   options: QuestionOption[];
   // 実践課題の種別（通常設問は undefined）
-  challenge?: 'se-coding' | 'ni-common';
+  challenge?: 'se-coding' | 'ni-common' | 'reaction';
   // 分岐設問: 特定の選択肢を選んだ場合にだけ直後へ挿入される深掘り設問。
   // キーはトリガーとなる選択肢ID。値は深掘り設問そのもの。
   followUps?: Partial<Record<string, Question>>;
