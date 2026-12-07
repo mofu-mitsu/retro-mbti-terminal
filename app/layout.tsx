@@ -1,5 +1,9 @@
 import type {Metadata} from 'next';
+import Script from 'next/script';
 import './globals.css';
+
+// もふみつ工房共通のGA4測定ID（工房サイト・他の診断ツールと同一プロパティ）
+const GA_MEASUREMENT_ID = 'G-GNTX973GET';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://retro-mbti-terminal.vercel.app'),
@@ -24,6 +28,18 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
     <html lang="ja">
       <body suppressHydrationWarning className="bg-[#fce7f0] text-[#4a2835] antialiased selection:bg-[#f472b6] selection:text-white">
         {children}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
       </body>
     </html>
   );
