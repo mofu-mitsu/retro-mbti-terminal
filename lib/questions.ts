@@ -237,7 +237,7 @@ observationLog: 'PRIMARY_TALENT: Idea Generation & Brainstorming'
 },
 {
 id: 'C',
-label: '過去の出来事を、いつ・どこで・何があったかまで細部まで正確に覚えていて、その経験や実績をもとに手順やデータを几帳面に整えて安全を守ること',
+label: '強く印象に残った過去の出来事は、いつ・どこで・何があったかまで細部まで覚えていて、その経験や実績をもとに手順やデータを几帳面に整えて安全を守ること',
 functionImpacts: { Si: { usage: 4}},
 darlingComment: '着実な積み重ね。あなたのいるチームは安心安全ね♡',
 observationLog: 'PRIMARY_TALENT: Methodical Stability & Experience'
