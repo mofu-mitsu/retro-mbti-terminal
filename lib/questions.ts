@@ -47,6 +47,23 @@ options: [
 ]
 };
 
+// Q02の深掘り：「決定の軸」の分離。
+// Q02のA（Ti）とB（Te）で迷う層（特にLII）が多いため、決定の瞬間に最後に効くものを聞く。
+// Q13Fが「理解の動機（使用）」を分けるのに対し、こちらは「決定権」の所在を分ける。
+const DECISION_PROBE_QUESTION: Question = {
+id: 'Q02F',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（決定の軸）',
+title: '決める瞬間、最後に効いてくるのはどれ？',
+description: 'ダーリンちゃんの深掘り：判断の決定権がどこにあるかを観測します。',
+options: [
+{ id: 'A', label: '自分が「なるほど」と腑に落ちること。理由が自分の中で通らないと、決められない', functionImpacts: { Ti: { decisionPower: 3 } }, darlingComment: '自分の腑に落ち具合が最後の決め手なのね♡', observationLog: 'DECISION_PROBE: Inner Conviction (Ti)' },
+{ id: 'B', label: '全体として矛盾がなく、前提が正しいこと。「なんかおかしい」という違和感が残ると、決められない', functionImpacts: { Ni: { decisionPower: 2 }, Te: { decisionPower: 1 }, Ti: { decisionPower: -1 } }, darlingComment: '違和感が残ると決められないのね。全体の整合が決め手だ♡', observationLog: 'DECISION_PROBE: Global Coherence (Ni+Te)' },
+{ id: 'C', label: '決めたことが現実に実行できて、秩序だって前に進むこと。動かない正しさには意味を感じない', functionImpacts: { Te: { decisionPower: 3 } }, darlingComment: '決めたことが現実に動くかどうかが決め手なのね♡', observationLog: 'DECISION_PROBE: Executable Order (Te)' },
+{ id: 'D', label: '自分の心が本当に納得していること。理屈や効率が合っていても、心が違うと言えば決められない', functionImpacts: { Fi: { decisionPower: 3 } }, darlingComment: '最後は心の納得が決め手なのね♡', observationLog: 'DECISION_PROBE: Inner Resonance (Fi)' }
+]
+};
+
 // Q25の深掘り：「今の欲求」の優先度。
 // ISFPのSeは刹那的な形で現れる：「今欲しい・今食べたい」という今この瞬間の
 // 欲求や心地よさが、後先の計画に勝ってしまう動きを直接観測する。
@@ -171,7 +188,10 @@ functionImpacts: { Fe: { decisionPower: 3}},
 darlingComment: '人との付き合い方や場の空気を大切にするのね……礼儀や和を重んじるタイプ？♡',
 observationLog: 'JUDGMENT_AXIS: Social Norms, Reciprocity & Group Harmony'
 }
-]
+],
+followUps: {
+A: DECISION_PROBE_QUESTION, B: DECISION_PROBE_QUESTION
+}
 },
 
 // ==========================================
@@ -290,7 +310,7 @@ observationLog: 'PAIN_VULNERABILITY: Loss of Personal Logical Comprehension'
 },
 {
 id: 'F',
-label: '：頭の中に構想やルールがあるのに、無秩序な状態のまま現実に手を動かして形にできないこと',
+label: '：計画や段取りは頭の中でできているのに、現実の方が散らかったままで、なかなか形にしていけないこと',
 functionImpacts: { Te: { painOnLoss: 4}},
 darlingComment: '実行できず秩序や成果が作れないもどかしさ……一番イライラするやつね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Pragmatic Order & Implementation'
@@ -723,6 +743,10 @@ observationLog: 'ASPIRATION: Interpersonal Warmth'
 // 「理解に苦しむ」対象 = 自分の中で価値が低い機能の裏返し。
 // 本編は盲点候補と1対1対応しないため加点せず、直後の深掘り（Q11F）で
 // 「判断材料に入ってこないもの」を直接申告させる導線として使う。
+// 注意：同じ選択肢でも苛立ちの理由が人によって違う（例：Q11-HはINTPなら
+// 「自分の頭で考えずに同調すること」へのTi的苛立ち、INTJならお気持ちの
+// ルール自体が分からないFe盲点側の苛立ち）。だから本編では理由を聞かず、
+// 動機の分離はQ11Fの申告に任せる。Hの文面はFe盲点側に寄せてある。
 // 盲点の判定は、回答全体の実測（価値＋決定権の最低値）とQ11Fの申告の2点で行う。
 // ==========================================
 
@@ -792,10 +816,10 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Inner Feelings'
 },
 {
 id: 'H',
-label: '「みんながそう言ってるから」「場の空気が壊れるから」という理由だけで、自分の頭で考えずに同調すること',
-subLabel: '他者の感情や同調圧力への関心が薄く、判断の決定打にしない',
+label: 'みんなが「空気を読め」「気持ちを察して」と、感情のルールや周囲の気持ちを大事にしているのを見ても、なぜそれが重要なのか分からず、面倒に感じてしまうこと',
+subLabel: '感情のルールや空気への関心が薄く、判断の決定打にしない',
 functionImpacts: {},
-darlingComment: '同調圧力への反発ね。自分の意志を持たないのが嫌いなのね♡',
+darlingComment: 'お気持ちのルール、ピンとこないのね。面倒に感じちゃうやつだ♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Social Conformity'
 }
 ]
