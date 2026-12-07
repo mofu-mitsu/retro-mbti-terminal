@@ -76,6 +76,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         auxPainScore: result.auxPainAnalysis.painSeverity,
         inferiorCandidate: result.inferiorVsBlindspotAnalysis.inferior,
         blindspotCandidate: result.inferiorVsBlindspotAnalysis.blindspot,
+        measuredBlindspotCandidate: result.inferiorVsBlindspotAnalysis.measuredBlindspot,
         wormDefeated,
         durationSeconds,
         userFeedback: feedbackText,
@@ -283,6 +284,9 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             <span className="text-slate-600 bg-white/60 px-2 py-1 rounded border border-slate-300">
               盲点: {result.primaryStack.blindspot}
             </span>
+            <span className="text-slate-600 bg-white/60 px-2 py-1 rounded border border-dashed border-slate-400">
+              実測盲点: {result.inferiorVsBlindspotAnalysis.measuredBlindspot}
+            </span>
           </div>
 
           {/* 自認タイプとの照合 */}
@@ -381,6 +385,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
               const isTertiary = result.primaryStack.tertiary === fn;
               const isInferior = result.primaryStack.inferior === fn;
               const isBlindspot = result.primaryStack.blindspot === fn;
+              const isMeasuredBlindspot = result.inferiorVsBlindspotAnalysis.measuredBlindspot === fn;
 
               let roleTag = '';
               let badgeColor = 'bg-white text-[#9d174d] border-[#fbcfe8]';
@@ -398,8 +403,11 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                 roleTag = '劣勢';
                 badgeColor = 'bg-slate-50 text-slate-600 border-slate-300';
               } else if (isBlindspot) {
-                roleTag = '盲点';
+                roleTag = isMeasuredBlindspot ? '盲点・実測一致' : '盲点';
                 badgeColor = 'bg-slate-100 text-slate-400 border-slate-200';
+              } else if (isMeasuredBlindspot) {
+                roleTag = '実測盲点';
+                badgeColor = 'bg-slate-50 text-slate-500 border-dashed border-slate-300';
               }
 
               return (

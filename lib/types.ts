@@ -82,6 +82,7 @@ export interface MbtiResult {
   inferiorVsBlindspotAnalysis: {
     inferior: CognitiveFunction;
     blindspot: CognitiveFunction;
+    measuredBlindspot: CognitiveFunction;
     analysisText: string;
   };
   darlingReview: string;          // ダーリンちゃんの個別総評

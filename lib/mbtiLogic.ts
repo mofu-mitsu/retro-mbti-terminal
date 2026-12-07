@@ -339,11 +339,26 @@ export function evaluateMbtiResult(
     analysisText: getAuxPainAnalysisText(bestType, chosenStack.auxiliary, auxPain)
   };
 
+  // 実測盲点：価値（value）と決定権（decisionPower）の合計が最も低い機能を、本人の盲点として読む
+  const measuredBlindspot = (Object.keys(profiles) as CognitiveFunction[]).reduce(
+    (lowest, fn) => {
+      const score = profiles[fn].value + profiles[fn].decisionPower;
+      const lowestScore = profiles[lowest].value + profiles[lowest].decisionPower;
+      if (score < lowestScore) return fn;
+      if (score === lowestScore && profiles[fn].decisionPower < profiles[lowest].decisionPower) return fn;
+      return lowest;
+    }
+  );
+
   // 劣勢 vs 盲点の分析テキスト
   const inferiorVsBlindspotAnalysis = {
     inferior: chosenStack.inferior,
     blindspot: chosenStack.blindspot,
-    analysisText: getInferiorBlindspotText(bestType, chosenStack.inferior, chosenStack.blindspot, profiles)
+    measuredBlindspot,
+    analysisText:
+      getInferiorBlindspotText(bestType, chosenStack.inferior, chosenStack.blindspot, profiles) +
+      '\n\n' +
+      getMeasuredBlindspotText(bestType, measuredBlindspot, chosenStack.blindspot)
   };
 
   // ダーリンちゃんの個別総評
@@ -394,6 +409,30 @@ function getAuxPainAnalysisText(type: string, aux: CognitiveFunction, score: num
     return '【Fi補助の欠損痛が確認】：自分が本当に何を大切にし、何を愛しているのかという本心の感覚が曖昧になると深い虚無に陥ります。魂の自己一致が命綱です。';
   }
   return '【Ni補助の欠損痛が確認】：物事の長期的な行く末や本質的な意味が見失われたときに強い不安を覚えます。';
+}
+
+// 盲点（第7機能相当）で扱いにくい情報の対応表（ビービー理論の整理に基づく）
+const BLINDSPOT_INFO: Record<CognitiveFunction, string> = {
+  Te: '外部的な成果・効率・数値・実績といった「外から確認できる結果」',
+  Ti: '内部的な論理・細かな分類・整合性',
+  Fe: '他人の感情・場の空気・社会的反応といった対人的な事情',
+  Fi: '自分自身の価値観・好悪・欲求（自分は本当は何をしたいのか）',
+  Ne: '別の可能性・複数の解釈・未来の分岐',
+  Ni: '長期的な方向性・未来の展開・潜在的な意味',
+  Se: '現在の環境・身体感覚・その場への即時対応',
+  Si: '過去の経験・前例・蓄積・身体的履歴'
+};
+
+function getMeasuredBlindspotText(
+  type: string,
+  measured: CognitiveFunction,
+  theoretical: CognitiveFunction
+): string {
+  const info = BLINDSPOT_INFO[measured];
+  if (measured === theoretical) {
+    return `【あなたの実測盲点 ${measured}】：タイプ理論上の盲点と、あなたの回答から実測された盲点が一致しました。${info}を判断の重要な材料として扱いにくく、必要な場面でも見落としたり、重要性を低く見積もったりしやすい傾向が、回答パターンにも表れています。「できない」のではなく「判断材料に入ってこない」のが盲点の特徴です。`;
+  }
+  return `【あなたの実測盲点 ${measured}】：${type}というタイプの理論上の盲点は ${theoretical} ですが、あなたの回答では ${measured} が最も判断材料に入りにくい機能として実測されました。${info}を重要な材料として扱いにくく、見落としたり、重要性を低く見積もったり、得意な機能で過剰に補おうとしたりする形で現れやすいはずです。盲点はタイプで決め打ちせず、個人の回答から読むのが正確です。`;
 }
 
 function getInferiorBlindspotText(
