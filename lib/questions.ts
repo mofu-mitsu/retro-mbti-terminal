@@ -1123,6 +1123,13 @@ label: '場が荒れると後が面倒だから。円滑に回すための実務
 functionImpacts: { Te: { usage: 3 } },
 darlingComment: '和ませるのも実務のうち、ってわけね♡',
 observationLog: 'DEEP_DIVE: Mood Regulation as Te Strategy'
+},
+{
+id: 'D',
+label: '場を和ませておくと、自分の話や目的が進めやすくなるから。和ませるのは、自分の目的を達成するための道具でもある',
+functionImpacts: { Fi: { usage: 3 }, Te: { usage: 1 } },
+darlingComment: '和ませるのを「目的のための道具」として使ってるのね。感情を読む力はFe専用じゃないのよ♡',
+observationLog: 'DEEP_DIVE: Mood Regulation as Instrument for Own Purpose (Fi-driven)'
 }
 ]
 },
@@ -1385,6 +1392,149 @@ darlingComment: '分からないのもデータよ♡',
 observationLog: 'CURRENT_STATE: Unknown'
 }
 ]
+},
+{
+id: 'Q23',
+category: 'judgment',
+categoryLabel: '意志の通し方',
+title: '自分の意見や意志が、周囲の意見や空気とぶつかりそうなとき、あなたはどうしやすい？',
+description: '「突き通す／引く」という行動そのものではなく、その理由の出どころを深掘りで観測します。同じ行動でも、理由が違えば働いている機能は別物です。',
+options: [
+{
+id: 'A',
+label: '基本的に突き通す。ぶつかっても自分の意志を通す方だ',
+functionImpacts: {},
+darlingComment: '通すタイプなのね。理由を深掘りさせて♡',
+observationLog: 'WILL: Push Through'
+},
+{
+id: 'B',
+label: '基本的に突き通さない。ぶつかりそうなら引く方だ',
+functionImpacts: {},
+darlingComment: '引くタイプなのね。理由は人それぞれのはず、深掘りさせて♡',
+observationLog: 'WILL: Withdraw'
+},
+{
+id: 'C',
+label: '状況による。通すときと引くときがある',
+functionImpacts: {},
+darlingComment: '状況で変わるのね。何で決まるのか深掘りさせて♡',
+observationLog: 'WILL: Depends on Situation'
+}
+],
+followUps: {
+A: {
+id: 'Q23F1',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（突き通す理由）',
+title: '突き通すときのエンジン、どれに近い？',
+description: 'ダーリンちゃんの深掘り：「突き通す」の理由は、信念・正しさ・皆のため・見通し、のどれかで全く別の機能になります。',
+options: [
+{
+id: 'A',
+label: '自分の信念や「これは譲れない」という価値観の問題だから',
+functionImpacts: { Fi: { usage: 3, decisionPower: 2 } },
+darlingComment: '譲れない信念がエンジンなのね♡',
+observationLog: 'DEEP_DIVE: Push by Conviction (Fi)'
+},
+{
+id: 'B',
+label: '自分の案の方が正しい・効率的だと判断しているから',
+functionImpacts: { Te: { usage: 3, decisionPower: 2 } },
+darlingComment: '正しさと効率がエンジンなのね♡',
+observationLog: 'DEEP_DIVE: Push by Correctness/Efficiency (Te)'
+},
+{
+id: 'C',
+label: '皆のために必要だと思うから。場を良い方向へ持っていく側の責任だと思う',
+functionImpacts: { Fe: { usage: 3, decisionPower: 2 } },
+darlingComment: '皆のために通すのね♡',
+observationLog: 'DEEP_DIVE: Push for the Group (Fe)'
+},
+{
+id: 'D',
+label: '結論や見通しが見えているから。途中で曲げると全体が崩れる',
+functionImpacts: { Ni: { usage: 3, decisionPower: 2 } },
+darlingComment: '見えている結論がエンジンなのね♡',
+observationLog: 'DEEP_DIVE: Push by Foreseen Conclusion (Ni)'
+}
+]
+},
+B: {
+id: 'Q23F2',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（引く理由）',
+title: '引くときの理由、どれに近い？',
+description: 'ダーリンちゃんの深掘り：「引く」の理由も、自己防衛・関係への警戒・場の和・コスト計算で全く別の機能になります。',
+options: [
+{
+id: 'A',
+label: '自分が傷ついたり、嫌な思いをするのがしんどいから',
+functionImpacts: { Fi: { usage: 3 } },
+darlingComment: '自分を守るために引くのね♡',
+observationLog: 'DEEP_DIVE: Withdraw for Self-Protection (Fi)'
+},
+{
+id: 'B',
+label: '相手との関係を壊したくないから。特に、よく知らない相手の地雷は踏まないよう気を付ける',
+functionImpacts: { Fi: { usage: 2, value: 2 } },
+darlingComment: '関係を壊さないための警戒なのね。知らない相手ほど慎重になるやつ♡',
+observationLog: 'DEEP_DIVE: Withdraw by Relational Caution (Normative Fi)'
+},
+{
+id: 'C',
+label: '場の和や、みんなの気持ちを乱したくないから',
+functionImpacts: { Fe: { usage: 3, value: 2 } },
+darlingComment: '場の和のために引くのね♡',
+observationLog: 'DEEP_DIVE: Withdraw for Harmony (Fe)'
+},
+{
+id: 'D',
+label: '波風を立てるコストが見合わないから。引いた方が得だと計算する',
+functionImpacts: { Te: { usage: 3 } },
+darlingComment: 'コスト計算で引くのね♡',
+observationLog: 'DEEP_DIVE: Withdraw by Cost Calculation (Te)'
+}
+]
+},
+C: {
+id: 'Q23F3',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（状況で変わる理由）',
+title: '通すか引くかは、何で決まることが多い？',
+description: 'ダーリンちゃんの深掘り：判断のスイッチがどこにあるかを観測します。',
+options: [
+{
+id: 'A',
+label: '相手が誰かによる。大事な相手かどうか、関係性で変える',
+functionImpacts: { Fi: { usage: 3 } },
+darlingComment: 'スイッチは関係性にあるのね♡',
+observationLog: 'DEEP_DIVE: Switch by Relationship (Fi)'
+},
+{
+id: 'B',
+label: 'その場の空気と、周りの反応を見て決める',
+functionImpacts: { Fe: { usage: 3 } },
+darlingComment: 'スイッチは場の空気にあるのね♡',
+observationLog: 'DEEP_DIVE: Switch by Atmosphere (Fe)'
+},
+{
+id: 'C',
+label: '勝算とコストによる。勝てる・割に合うなら通す',
+functionImpacts: { Te: { usage: 2 }, Ti: { usage: 1 } },
+darlingComment: 'スイッチは勝算とコスト計算にあるのね♡',
+observationLog: 'DEEP_DIVE: Switch by Odds and Cost (Te/Ti)'
+},
+{
+id: 'D',
+label: '自分の見通しに、どれだけ確信が持てるかによる',
+functionImpacts: { Ni: { usage: 3 } },
+darlingComment: 'スイッチは確信度にあるのね♡',
+observationLog: 'DEEP_DIVE: Switch by Confidence in Foresight (Ni)'
+}
+]
+}
+}
 }
 
 ];
