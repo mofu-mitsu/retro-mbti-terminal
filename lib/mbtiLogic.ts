@@ -29,7 +29,7 @@ export const TYPE_STACKS: Record<string, {
     name: '論理学者 / 仕組みの探求者',
     dominant: 'Ti', auxiliary: 'Ne', tertiary: 'Si', inferior: 'Fe',
     opposing: 'Te', critical: 'Ni', blindspot: 'Se', demon: 'Fi',
-    description: '「なぜそう動くのか」を自分の頭で納得するまで掘り下げ（Ti）、未知なる可能性や仮説の拡散（Ne）で知的好奇心を広げる思索者。'
+    description: '「なぜそう動くのか」を自分の頭で納得するまで掘り下げ（Ti）、未知なる可能性や仮説の拡散（Ne）で知的好奇心を広げる思索者。無駄なルールや無意味な慣習を嫌い、自分が納得する論理と手法で作業を最小の労力に圧縮しようとする、省エネ志向も出やすい。'
   },
   INFP: {
     name: '仲介者 / 魂の探求者',
