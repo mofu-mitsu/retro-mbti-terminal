@@ -14,6 +14,10 @@ import { Question} from './types';
 // - Fe = 社会的規範・礼儀・感謝・みんなの気持ち。共感（わかる〜）はFi共鳴と区別する。
 // - Te = 外的秩序・公平・客観的評価基準・規律・計画・配置・資源配分・実行（T1/T3/T8を広く含む）。
 // 「効率的に機能するか」「事実そのものへの着目」はソシオの外向論理に寄るので、文面の軸にはしない。
+// - Ne = 外の世界の物事・出来事に可能性を見出し、アイデアを外へ広げていくこと（ブレインストーミング）。
+// 物や人の内面に潜む潜在的可能性を見抜くのはソシオNeの像なので軸にしない。
+// - Ni = 無意識のイメージやテーマ、つながりを結びつけて新しい視点に収束すること（幻視）。
+// 時間軸・未来予測はMBTIのNiの必須要素ではないので、文面の軸にしない。
 // - Se = 今この瞬間を五感で「体験」すること（心地よさ・質感・今の欲求を含む）。
 // 現実へ働きかける意志・支配・衝動性はソシオSeの像なので軸にしない（Myers & Briggs FoundationのSeは Experiencing）。
 // 無駄の「発見」はTi寄り、「改善・実行」はTe。
@@ -32,7 +36,7 @@ categoryLabel: '深掘りインタビュー（自分の盲点）',
 title: '逆に、他人が大事にしていても、あなたには「そんなの重要じゃない」と感じて、判断の材料に入ってこないのはどれ？',
 description: 'ダーリンちゃんの深掘り：盲点は「できない」ものではなく「判断材料に入ってこない」ものとして観測します。',
 options: [
-{ id: 'A', label: '長期的な意味や見通し、全体のパターン。どうせ当たらないし、今の判断には無関係だと思う', functionImpacts: {}, darlingComment: '見通しは材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ni' },
+{ id: 'A', label: '物事の奥にある意味やテーマ、全体のパターン。掴みにくいし、今の判断には無関係だと思う', functionImpacts: {}, darlingComment: '見通しは材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ni' },
 { id: 'B', label: '別の可能性やアイデアの広がり。現実的じゃない思いつきに付き合う気にならない', functionImpacts: {}, darlingComment: '可能性の広がりは材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ne' },
 { id: 'C', label: '過去の実績や確実な手順、前例。昔のやり方が今に使えるとは限らないと思う', functionImpacts: {}, darlingComment: '実績と前例は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Si' },
 { id: 'D', label: '目の前の現実の細部や、身体の感覚・心地よさ。即応したり、五感で味わうこと自体に価値を見出せない', functionImpacts: {}, darlingComment: '目の前の現実と体感は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Se' },
@@ -100,7 +104,7 @@ observationLog: 'PERCEPTION_VECTOR: Convergence & Pattern Insight'
 },
 {
 id: 'B',
-label: '「こんな可能性もある」「別の切り口ならどうか」とアイデアや関連性を次々に広げる',
+label: '目の前の物事や出来事から、「こんな可能性もある」「別の切り口ならどうか」とアイデアや関連性を次々に広げる',
 subLabel: '連想ゲームのように発想を飛ばし、多様な選択肢を楽しむ',
 functionImpacts: { Ne: { usage: 3}},
 darlingComment: '可能性を広げまくるタイプね。頭の中がアイデアで忙しそう♡',
@@ -184,7 +188,7 @@ options: [
 id: 'A',
 label: 'バラバラな情報の中に共通するパターンや本質を見抜き、ひとつの見通しへ収束させること',
 functionImpacts: { Ni: { usage: 4}},
-darlingComment: '未来を見通す直感ね。千里眼でもついてるのかしら♡',
+darlingComment: 'バラバラなイメージを結びつけて、新しい見え方に辿り着く直感ね♡',
 observationLog: 'PRIMARY_TALENT: Holistic Intuition & Future Sight'
 },
 {
@@ -392,7 +396,7 @@ description: '内側で完結しやすい処理と、その代わりに生じる
 options: [
 {
 id: 'A',
-label: '物事の本質や先行きは鋭く見えるのに、それを人に伝えて調和させる段になると詰まる。「人の気持ちは分かるのに、うまく扱えない」「優しくしたいのに冷たくなる」というズレに苦しむ',
+label: '物事の本質や全体像は鋭く見えるのに、それを人に伝えて調和させる段になると詰まる。「人の気持ちは分かるのに、うまく扱えない」「優しくしたいのに冷たくなる」というズレに苦しむ',
 subLabel: '洞察→内面の論理で完結しがち／人との橋渡しが弱い',
 functionImpacts: { Ni: { usage: 3}, Ti: { usage: 3}, Fe: { painOnLoss: 3}},
 jumperWeight: 3,
@@ -401,7 +405,7 @@ observationLog: 'JUMPER_PAIR: Ni-Ti (aux Fe pain)'
 },
 {
 id: 'B',
-label: '先行きや構想は頭の中で組み上がっているのに、「自分の心が納得しない」と動けない。正しいと分かっていても“なんか違う”で止まり、現実に実行へ移せないことに強い焦りを感じる',
+label: '全体の構想やイメージは頭の中で組み上がっているのに、「自分の心が納得しない」と動けない。正しいと分かっていても“なんか違う”で止まり、現実に実行へ移せないことに強い焦りを感じる',
 subLabel: '洞察→自分の好悪・納得で完結しがち／実行への橋渡しが弱い',
 functionImpacts: { Ni: { usage: 3}, Fi: { usage: 3}, Te: { painOnLoss: 3}},
 jumperWeight: 3,
@@ -523,7 +527,7 @@ observationLog: 'JUMPER_PAIR: Fe-Ne (aux Si pain)'
 },
 {
 id: 'F',
-label: '人との関わりやその場の空気を動かすのは得意なのに、長期的な見通しや深いビジョンが持てない。「その場はいいけど長期が見えない」「浅く感じる不安」に苦しむ',
+label: '人との関わりやその場の空気を動かすのは得意なのに、物事の奥にある意味や深いビジョンが持てない。「その場はいいけど長期が見えない」「浅く感じる不安」に苦しむ',
 subLabel: '調和→現実で直通しがち／洞察への橋渡しが弱い',
 functionImpacts: { Fe: { usage: 3}, Se: { usage: 3}, Ni: { painOnLoss: 3}},
 jumperWeight: 3,
@@ -541,7 +545,7 @@ observationLog: 'JUMPER_PAIR: Te-Ne (aux Si pain)'
 },
 {
 id: 'H',
-label: '目標に向けて現実を動かす力は強いのに、長期的な意味や先行きの読みが浅くなりがち。「突っ走った先で、そもそも何のためだったか分からなくなる」感覚に苦しむ',
+label: '目標に向けて現実を動かす力は強いのに、物事の奥にある意味や全体像の読みが浅くなりがち。「突っ走った先で、そもそも何のためだったか分からなくなる」感覚に苦しむ',
 subLabel: '実行→現実で直通しがち／洞察への橋渡しが弱い',
 functionImpacts: { Te: { usage: 3}, Se: { usage: 3}, Ni: { painOnLoss: 3}},
 jumperWeight: 3,
@@ -657,7 +661,7 @@ description: '得意なものではなく、普段できない・苦手なもの
 options: [
 {
 id: 'A',
-label: 'バラバラな物事の共通点やパターンを見抜いて、本質をひとつに見通せる力',
+label: 'バラバラな物事の共通点やパターンを見抜いて、本質をひとつに掴み取れる力',
 functionImpacts: { Ni: { aspiration: 4}},
 darlingComment: '先を見通す力への憧れね♡',
 observationLog: 'ASPIRATION: Vision & Foresight'
@@ -814,7 +818,7 @@ description: 'どの認知機能を再起動することで自己肯定感と前
 options: [
 {
 id: 'A',
-label: '静かな時間の中で、物事の先行きや意味の見通しがふっと開けること',
+label: '静かな時間の中で、バラバラだったイメージがつながって、物事の意味がふっと開けること',
 functionImpacts: { Ni: { painOnLoss: 2}},
 darlingComment: '見通しが開けると息を吹き返すのね♡',
 observationLog: 'RECOVERY_TRIGGER: Restored Vision'
@@ -946,8 +950,8 @@ observationLog: 'SYSTEM_RESPONSE: Active Ordering & Pragmatic Optimization'
 },
 {
 id: 'C',
-label: '細かな手順の粗以上に、「そもそもこの活動全体の本質や、行き着く先の未来像に意味があるのか」を静かに見極めたくなる',
-subLabel: '目先の効率より、長期的な意味・方向性の収束を問う',
+label: '細かな手順の粗以上に、「そもそもこの活動全体の本質や、奥にあるテーマに意味があるのか」を静かに見極めたくなる',
+subLabel: '目先の効率より、本質や意味への収束を問う',
 functionImpacts: { Ni: { usage: 4}},
 darlingComment: '表面の効率より「その先に何があるか」を見抜くのね。目が深いわ♡',
 observationLog: 'SYSTEM_RESPONSE: Teleological Essence Convergence'
