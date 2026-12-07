@@ -133,16 +133,23 @@ export const ResultReport: React.FC<ResultReportProps> = ({
   };
 
   // サマリーテキスト生成
-  const getSummaryText = () => {
-    return `【レトロMBTIターミナル 診断結果】
-■ 判定タイプ: ${result.type} (${result.subtypeName})
-■ 認知構造: ${result.isJumper ? result.jumperTitle : '標準スタック型'}
-■ 認知スタック: ${result.primaryStack.dominant} → ${result.primaryStack.auxiliary} → ${result.primaryStack.tertiary} → ${result.primaryStack.inferior}
-■ 認知カラー: ${colorProfile.closestColor.jaName} (${colorProfile.hex}) [${colorProfile.shapeType === 'circle' ? 'P:丸形' : 'J:四角'}]
-■ AI類似度: ${mlPrediction.predictedType} (${mlPrediction.confidence}%)
-■ 補助欠損痛: ${result.auxPainAnalysis.primaryPainFunction}
-■ 自認タイプ: ${selfReportedRaw || '未記入'}
-#MBTI #心理機能 #認知診断`;
+  // 共有・コピー用サマリー。X投稿にそのまま貼れるよう140字以内に収める設計
+  // （スタックとAI類似度は省略し、ハッシュタグは #レトロMBTIターミナル のみ）
+  const getSummaryText = (includeUrl: boolean = true) => {
+    const structureLabel = result.isJumper
+      ? (result.jumperState === 'blocked' ? 'ジャンパー型' : 'ジャンパー傾向')
+      : '標準スタック型';
+    const lines = [
+      'レトロMBTIターミナル 診断結果',
+      `判定: ${result.type} (${result.subtypeName})`,
+      `構造: ${structureLabel}`,
+      `カラー: ${colorProfile.closestColor.jaName} ${colorProfile.hex}`,
+      `欠損痛: ${result.auxPainAnalysis.primaryPainFunction}`
+    ];
+    if (selfReportedRaw) lines.push(`自認: ${selfReportedRaw}`);
+    if (includeUrl) lines.push('https://retro-mbti-terminal.vercel.app');
+    lines.push('#レトロMBTIターミナル');
+    return lines.join('\n');
   };
 
   const handleCopySummary = () => {
@@ -153,8 +160,8 @@ export const ResultReport: React.FC<ResultReportProps> = ({
 
   // ナビゲーション共有（navigator.share）
   const handleNativeShare = async () => {
-    const text = getSummaryText();
-    const url = typeof window !== 'undefined' ? window.location.href : '';
+    const text = getSummaryText(false);
+    const url = 'https://retro-mbti-terminal.vercel.app';
 
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
