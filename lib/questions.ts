@@ -1457,6 +1457,13 @@ label: '結論や見通しが見えているから。途中で曲げると全体
 functionImpacts: { Ni: { usage: 3, decisionPower: 2 } },
 darlingComment: '見えている結論がエンジンなのね♡',
 observationLog: 'DEEP_DIVE: Push by Foreseen Conclusion (Ni)'
+},
+{
+id: 'E',
+label: '礼儀や常識として正しいと思うから。感謝の気持ちや、人に合わせる姿勢は、誰でも持つべきものだと思う',
+functionImpacts: { Fe: { value: 2, usage: 2 } },
+darlingComment: '関係の常識を守らせる側に回るのね♡',
+observationLog: 'DEEP_DIVE: Push by Relational Norms and Gratitude Ethics (Fe-read)'
 }
 ]
 },
@@ -1494,6 +1501,13 @@ label: '波風を立てるコストが見合わないから。引いた方が得
 functionImpacts: { Te: { usage: 3 } },
 darlingComment: 'コスト計算で引くのね♡',
 observationLog: 'DEEP_DIVE: Withdraw by Cost Calculation (Te)'
+},
+{
+id: 'E',
+label: '礼儀や常識として、その場は収めるのが筋だと思うから。感謝や付き合い方は、関係の基本だと思う',
+functionImpacts: { Fe: { value: 2, usage: 1 } },
+darlingComment: '関係の基本として収めるのね♡',
+observationLog: 'DEEP_DIVE: Withdraw by Relational Norms (Fe-read)'
 }
 ]
 },
@@ -1531,6 +1545,13 @@ label: '自分の見通しに、どれだけ確信が持てるかによる',
 functionImpacts: { Ni: { usage: 3 } },
 darlingComment: 'スイッチは確信度にあるのね♡',
 observationLog: 'DEEP_DIVE: Switch by Confidence in Foresight (Ni)'
+},
+{
+id: 'E',
+label: '相手と付き合う価値があるかどうかで決める。時間の無駄な相手には、そもそも関わらないし、切るときは切る',
+functionImpacts: { Fe: { usage: 2 } },
+darlingComment: 'スイッチは「その関係に価値があるか」の評価にあるのね。切るのも早いタイプ♡',
+observationLog: 'DEEP_DIVE: Switch by Relational Value Evaluation (Fe-read)'
 }
 ]
 }
