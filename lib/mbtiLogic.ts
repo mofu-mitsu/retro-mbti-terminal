@@ -119,7 +119,7 @@ const ALL_FUNCTIONS: CognitiveFunction[] = ['Ni', 'Ne', 'Si', 'Se', 'Ti', 'Te', 
 /**
  * 分岐（深掘り）を含む全設問のフラットリスト（正規化の最大値計算用）
  */
-function allQuestionsFlat(): Question[] {
+export function allQuestionsFlat(): Question[] {
   const out: Question[] = [];
   const seen = new Set<string>();
   QUESTIONS.forEach((q) => {

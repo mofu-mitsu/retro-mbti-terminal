@@ -1,6 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=VT323&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
 
+/* ダブルタップ拡大の抑止（タップ反応も速くなる） */
+html, body, button, a {
+  touch-action: manipulation;
+}
+
 /* レトロCRTスキャンライン効果 */
 .scanlines-overlay {
   background: linear-gradient(

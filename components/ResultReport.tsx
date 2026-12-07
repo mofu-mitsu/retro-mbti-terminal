@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { toPng } from 'html-to-image';
 import { MbtiResult, MachineLearningPrediction, CognitiveFunction } from '../lib/types';
-import { TYPE_STACKS } from '../lib/mbtiLogic';
+import { TYPE_STACKS, allQuestionsFlat } from '../lib/mbtiLogic';
 import { calculateCognitiveColor } from '../lib/mbtiColor';
 import { playResultFanfare } from '../lib/soundEffects';
 import { CognitiveColorCard } from './CognitiveColorCard';
@@ -187,7 +187,10 @@ export const ResultReport: React.FC<ResultReportProps> = ({
       const dataUrl = await toPng(target, {
         cacheBust: true,
         backgroundColor: '#fff9fb',
-        pixelRatio: 2
+        pixelRatio: 2,
+        // 書き出し専用カードは position:fixed; left:-10000px で画面外に置いてある。
+        // そのままだとクローン内でも画面外に描画されて真っ白になるため、配置をリセットする。
+        style: { position: 'static', left: '0px', top: '0px', margin: '0px' }
       });
 
       const isCoarsePointer =
@@ -226,6 +229,27 @@ export const ResultReport: React.FC<ResultReportProps> = ({
     a.download = `MBTI-Result-${result.type}-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const [logCopied, setLogCopied] = useState(false);
+
+  // 回答ログ（画面表示専用。画像保存には含めない）
+  const answerLogEntries = allQuestionsFlat()
+    .filter((q) => rawAnswers[q.id] !== undefined)
+    .map((q) => {
+      if (q.id === 'Q27') {
+        return { id: q.id, title: q.title, answer: reactionText ? `「${reactionText}」` : '（未入力）' };
+      }
+      const opt = q.options.find((o) => o.id === rawAnswers[q.id]);
+      return { id: q.id, title: q.title, answer: opt ? opt.label : `選択: ${rawAnswers[q.id]}` };
+    });
+
+  const handleCopyAnswerLog = () => {
+    const lines = answerLogEntries.map((e) => `${e.id}｜${e.title}\n→ ${e.answer}`);
+    const text = `【レトロMBTIターミナル 回答ログ】診断結果: ${result.type}\n\n${lines.join('\n\n')}`;
+    navigator.clipboard.writeText(text);
+    setLogCopied(true);
+    setTimeout(() => setLogCopied(false), 2500);
   };
 
   const functionsList: CognitiveFunction[] = ['Ni', 'Ne', 'Si', 'Se', 'Ti', 'Te', 'Fi', 'Fe'];
@@ -630,6 +654,33 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             <p style={{ fontSize: '13px', lineHeight: 1.7, marginTop: '4px' }}>{result.darlingReview}</p>
           </div>
         </div>
+      </div>
+
+      {/* 回答ログ（画面表示専用・画像には含まれない） */}
+      <div className="bg-[#fff9fb] border-2 border-[#e7a2b9] rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h4 className="text-sm font-black text-[#831843] flex items-center gap-1.5">
+            <FontAwesomeIcon icon={faTableList} className="text-[#db2777]" />
+            あなたの回答ログ
+            <span className="text-[10px] font-mono font-medium text-[#9d174d]">全{answerLogEntries.length}件</span>
+          </h4>
+          <button
+            onClick={handleCopyAnswerLog}
+            className="flex items-center gap-1 px-3 py-1.5 bg-white hover:bg-[#fff5f8] text-[#831843] border border-[#f472b6] rounded-lg font-bold text-[11px] shadow-[0_2px_0_0_#fbcfe8] active:translate-y-0.5 transition-all cursor-pointer"
+          >
+            {logCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-[#db2777]" />}
+            <span>{logCopied ? 'コピー完了！' : 'ログをコピー'}</span>
+          </button>
+        </div>
+        <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+          {answerLogEntries.map((e) => (
+            <div key={e.id} className="bg-white border border-[#fce7f3] rounded-lg px-3 py-2">
+              <div className="text-[10px] font-mono font-bold text-[#db2777]">{e.id}｜{e.title}</div>
+              <div className="text-xs text-[#4a044e] leading-relaxed mt-0.5">→ {e.answer}</div>
+            </div>
+          ))}
+        </div>
+        <p className="text-[10px] text-[#9d174d] mt-2">※ このログは画面表示とコピー専用で、保存される結果画像には含まれません。</p>
       </div>
 
       {/* アクションボタンバー（共有・画像保存・再診断） */}

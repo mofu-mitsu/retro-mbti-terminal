@@ -1,4 +1,12 @@
-import type {Metadata} from 'next';
+import type {Metadata, Viewport} from 'next';
+
+// スマホのダブルタップ拡大を固定（誤操作防止）
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
 import Script from 'next/script';
 import './globals.css';
 
