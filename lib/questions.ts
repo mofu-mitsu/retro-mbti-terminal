@@ -8,9 +8,12 @@ import { Question} from './types';
 // 2. MBTIの心理機能はMBTIの定義で書く。ソシオニクスの機能像を混入させない。
 // - Ti =「なぜそう動くのか」を自分の頭で理解し、納得したら完結する思考。
 // 体系の整合性・矛盾検出（ソシオTi的な像）はTiの選択肢に入れない。
+// ただし「全体の整合・矛盾検出」型の理解欲は、実際にはNi+TeがTiらしく振る舞う
+// 模倣であることが多いため、Q13の深掘り（Q13F）で分離して観測する。
 // - Fi = 個人的な好き嫌い・心地よさ。関係性の倫理（ソシオFi）は入れない。
 // - Fe = 社会的規範・礼儀・感謝・みんなの気持ち。共感（わかる〜）はFi共鳴と区別する。
-// - Te = 外的秩序・公平・客観的基準・計画・実行（T1/T3/T8を広く含む）。
+// - Te = 外から測れる成果・効率・客観的基準・計画・実行（T1/T3/T8を広く含む）。
+// 「公平なルールで整える」「現実が滞りなく機能するか」はソシオTe寄りの像なので入れない。
 // 無駄の「発見」はTi寄り、「改善・実行」はTe。
 // 3. ジャンパー判定は記事「ジャンパー型について語る」の定義に従う:
 // 主機能→第三機能の直通があり、かつ補助機能が使えないことへの「痛み」がある場合のみジャンパー。
@@ -30,11 +33,29 @@ options: [
 { id: 'A', label: '長期的な意味や見通し、全体のパターン。どうせ当たらないし、今の判断には無関係だと思う', functionImpacts: {}, darlingComment: '見通しは材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ni' },
 { id: 'B', label: '別の可能性やアイデアの広がり。現実的じゃない思いつきに付き合う気にならない', functionImpacts: {}, darlingComment: '可能性の広がりは材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ne' },
 { id: 'C', label: '過去の実績や確実な手順、前例。昔のやり方が今に使えるとは限らないと思う', functionImpacts: {}, darlingComment: '実績と前例は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Si' },
-{ id: 'D', label: '目の前の現実の細部や、身体の感覚。即応すること自体に価値を見出せない', functionImpacts: {}, darlingComment: '目の前の現実と体感は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Se' },
+{ id: 'D', label: '目の前の現実の細部や、身体の感覚・心地よさ。即応したり、五感で味わうこと自体に価値を見出せない', functionImpacts: {}, darlingComment: '目の前の現実と体感は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Se' },
 { id: 'E', label: '仕組みや理屈の細かい整合性。結果が合っていれば、途中の理屈はどうでもいい', functionImpacts: {}, darlingComment: '理屈の整合性は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ti' },
 { id: 'F', label: '成果や効率、形に残すこと。数字や結果が全てだとは思えない', functionImpacts: {}, darlingComment: '成果と効率は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Te' },
 { id: 'G', label: '自分の本心や好き嫌い。感情は判断の材料にならない', functionImpacts: {}, darlingComment: '自分の本心は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fi' },
 { id: 'H', label: '場の空気や周囲の気持ち、同調すること。空気で判断は変わらないし、愛想やお気持ちのやり取りの作法も、意味が分からないし価値を感じない', functionImpacts: {}, darlingComment: '場の空気もお気持ちの作法も、材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fe' }
+]
+};
+
+// Q13の深掘り：「理解したい」動機の分離。
+// MBTIのTi（対象の内側を掘って自分の納得で完結）と、ソシオ−Ti-p的な
+// 「全体の整合・矛盾検出」（実態はNiの違和感＋Teの検証＝Tiの模倣）を分ける。
+// INTPとLII（MBTIではINTJ）の分離が目的。B・CではQ13本体で付いたTi点を一部打ち消す。
+const TI_PROBE_QUESTION: Question = {
+id: 'Q13F',
+category: 'jumper_probe',
+categoryLabel: '深掘りインタビュー（理解の動機）',
+title: 'その「仕組みを理解したい」気持ち、もう少しだけ掘らせて♡ あなたが理由を知りたいのは、どっちの感覚に近い？',
+description: 'ダーリンちゃんの深掘り：「理解したい」の中身そのものを観測します。',
+options: [
+{ id: 'A', label: '対象そのものの内側を掘り下げて、「なぜそう動くのか」を自分の頭で納得したい。納得できれば、外に使わなくても自分の中で完結する', functionImpacts: { Ti: { usage: 3, decisionPower: 2 } }, darlingComment: '対象の内側に潜って、自分の納得で完結するのね♡', observationLog: 'TI_PROBE: Inner Mechanism Comprehension (Ti proper)' },
+{ id: 'B', label: '個々の仕組みそのものより、全体の中で矛盾がないか、前提が正しいかが気になる。「なんかおかしい」という違和感が先に来て、後から検証が追いつく感じ', functionImpacts: { Ni: { usage: 3 }, Te: { value: 2 }, Ti: { usage: -2 } }, darlingComment: '違和感が先で、検証が後。……ふふ、面白い動き方ね♡', observationLog: 'TI_PROBE: Global Coherence Check (Ni+Te, Ti-like surface)' },
+{ id: 'C', label: '理解すること自体が目的ではなく、それを使って現実を改善したり、成果に結びつけられるかが大事', functionImpacts: { Te: { usage: 3, decisionPower: 2 }, Ti: { usage: -1 } }, darlingComment: '理解は手段で、ゴールは現実を動かすことなのね♡', observationLog: 'TI_PROBE: Understanding for Application (Te)' },
+{ id: 'D', label: '理屈の正しさより、自分の感覚や好き嫌いに合っているか、心が納得するかを確かめたい', functionImpacts: { Fi: { usage: 2, decisionPower: 2 } }, darlingComment: '頭の納得より、心の納得が先なのね♡', observationLog: 'TI_PROBE: Personal Resonance Check (Fi)' }
 ]
 };
 
@@ -51,11 +72,11 @@ description: '日常で無意識に情報をインプットする際の基本傾
 options: [
 {
 id: 'A',
-label: '散らばった情報の奥にある「ひとつの本質」や「見えない未来の帰結」を直感的に絞り込む',
-subLabel: '目に見えない共通パターンや長期的な展望にピントが合う',
+label: '散らばった情報の奥にある「ひとつの本質」や、出来事に共通するパターンを直感的に見抜き、ひとつに絞り込む',
+subLabel: '目に見えない共通パターンや物事の核心にピントが合う',
 functionImpacts: { Ni: { usage: 3}},
-darlingComment: '点と点をつなげて未来を見通すタイプね。先読みが得意そう♡',
-observationLog: 'PERCEPTION_VECTOR: Convergence & Long-term Insight'
+darlingComment: '点と点をつなげて本質を見抜くタイプね。バラバラな出来事の奥にあるパターンが読めちゃうのね♡',
+observationLog: 'PERCEPTION_VECTOR: Convergence & Pattern Insight'
 },
 {
 id: 'B',
@@ -104,10 +125,10 @@ observationLog: 'JUDGMENT_AXIS: Internal Comprehension & Mechanism Curiosity'
 },
 {
 id: 'B',
-label: '客観的な基準や公平なルールに基づき、計画や配置を整えて現実が滞りなく機能するか',
-subLabel: 'データ・手順・実用性を重視し、乱雑な状態を秩序ある状態へ導く',
+label: '現実に成果が出るか、無駄なく効率よく進められるか。数字やデータなど、客観的に測れる基準で判断できるか',
+subLabel: '外から確認できる物差しを重視し、計画を立てて現実に形として残す',
 functionImpacts: { Te: { decisionPower: 3}},
-darlingComment: '公平な基準と秩序、そして現実を動かす実行力……無駄がなくて潔いわね♡',
+darlingComment: '数字で測れる成果と効率、そして現実を動かす実行力……無駄がなくて潔いわね♡',
 observationLog: 'JUDGMENT_AXIS: Objective Criteria & Pragmatic Order'
 },
 {
@@ -314,10 +335,10 @@ observationLog: 'CORE_VALUE: Personal Understanding'
 },
 {
 id: 'F',
-label: '物事が滞りなく機能し、成果として形になること。公平な基準と秩序',
+label: '現実に成果として形になること。無駄なく効率よく進み、数字で確認できること',
 functionImpacts: { Te: { value: 4}},
-darlingComment: '物事がきちんと回る世界が大事なのね♡',
-observationLog: 'CORE_VALUE: Functioning Order & Results'
+darlingComment: '成果が形になって残る世界が大事なのね♡',
+observationLog: 'CORE_VALUE: Measurable Results & Efficiency'
 },
 {
 id: 'G',
@@ -676,6 +697,9 @@ observationLog: 'ASPIRATION: Interpersonal Warmth'
 // ==========================================
 //
 // 「理解に苦しむ」対象 = 自分の中で価値が低い機能の裏返し。
+// 本編は盲点候補と1対1対応しないため加点せず、直後の深掘り（Q11F）で
+// 「判断材料に入ってこないもの」を直接申告させる導線として使う。
+// 盲点の判定は、回答全体の実測（価値＋決定権の最低値）とQ11Fの申告の2点で行う。
 // ==========================================
 
 
@@ -684,13 +708,13 @@ id: 'Q11',
 category: 'aspiration',
 categoryLabel: '意識の優先順位（盲点候補）',
 title: 'あなたが普段「他人の様子」を見ていて、「なぜそんなことを優先するのか理解に苦しむ」と感じやすいのはどれ？',
-description: '自分にとって自然と優先順位が下がるもの（盲点や影の機能）を識別します。',
+description: '自分にとって自然と優先順位が下がるものを入口に、次の深掘りで盲点を直接申告してもらいます。',
 options: [
 {
 id: 'A',
 label: '目先の事実や手順ばかりにこだわって、物事の意味や全体のパターン・つながりを考えようとしないこと',
 subLabel: '長期的な意味や見通しへの関心が薄い',
-functionImpacts: { Si: { value: 2}, Se: { value: 2}},
+functionImpacts: {},
 darlingComment: '先を見ないことへの苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Long-term Meaning'
 },
@@ -698,7 +722,7 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Long-term Meaning'
 id: 'B',
 label: 'ひとつの解釈ややり方に固執して、「別の見方をしたらどうか」と発想を広げようとしないこと',
 subLabel: 'アイデアや解釈の拡張への関心が薄い',
-functionImpacts: { Si: { value: 2}, Ti: { value: 2}},
+functionImpacts: {},
 darlingComment: '可能性を閉ざすことへの苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for New Possibilities'
 },
@@ -706,7 +730,7 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for New Possibilities'
 id: 'C',
 label: '根拠のない直感や思いつきで動いて、過去の実績や確実な手順を軽んじること',
 subLabel: '実績や確実さへの関心が薄い',
-functionImpacts: { Ne: { value: 2}, Se: { value: 2}},
+functionImpacts: {},
 darlingComment: '足場のない飛躍への苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Proven Stability'
 },
@@ -714,7 +738,7 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Proven Stability'
 id: 'D',
 label: '頭の中で考え込んでばかりで、目の前の現実や身体の感覚を置き去りにすること',
 subLabel: '現実の体感や即応への関心が薄い',
-functionImpacts: { Ni: { value: 2}, Ti: { value: 2}},
+functionImpacts: {},
 darlingComment: '現実を置き去りにすることへの苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Immediate Reality'
 },
@@ -722,7 +746,7 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Immediate Reality'
 id: 'E',
 label: '「そういう決まりだから」で済ませて、なぜそう動くのか仕組みを理解しようとしないこと',
 subLabel: '仕組みの理解への関心が薄い',
-functionImpacts: { Te: { value: 2}, Fe: { value: 2}},
+functionImpacts: {},
 darlingComment: '考えずに従うことへの苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Mechanism Understanding'
 },
@@ -730,7 +754,7 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Mechanism Understanding'
 id: 'F',
 label: '理屈や心の納得ばかりを優先して、現実に成果や形として残すことを軽んじること',
 subLabel: '現実の成果や実行への関心が薄い',
-functionImpacts: { Ti: { value: 2}, Fi: { value: 2}},
+functionImpacts: {},
 darlingComment: '形にしないことへの苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Tangible Results'
 },
@@ -738,7 +762,7 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Tangible Results'
 id: 'G',
 label: '周囲の評価や効率ばかりを気にして、自分の心が本当はどう感じているかを無視すること',
 subLabel: '自分の本心への関心が薄い',
-functionImpacts: { Te: { value: 2}, Fe: { value: 2}},
+functionImpacts: {},
 darlingComment: '自分の心を無視することへの苛立ちね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Inner Feelings'
 },
@@ -746,7 +770,7 @@ observationLog: 'BLINDSPOT_PROBE: Low Valence for Inner Feelings'
 id: 'H',
 label: '「みんながそう言ってるから」「場の空気が壊れるから」という理由だけで、自分の頭で考えずに同調すること',
 subLabel: '他者の感情や同調圧力への関心が薄く、判断の決定打にしない',
-functionImpacts: { Ti: { value: 2}, Fi: { value: 2}},
+functionImpacts: {},
 darlingComment: '同調圧力への反発ね。自分の意志を持たないのが嫌いなのね♡',
 observationLog: 'BLINDSPOT_PROBE: Low Valence for Social Conformity'
 }
@@ -868,7 +892,10 @@ functionImpacts: { Fe: { value: 3, decisionPower: 2}},
 darlingComment: '理屈より人との付き合いと和が大事ってことね。心遣いが細やかだわぁ♡',
 observationLog: 'FE_SUBORDINATED_LOGIC: Logic in Service of Social Harmony'
 }
-]
+],
+followUps: {
+A: TI_PROBE_QUESTION, B: TI_PROBE_QUESTION
+}
 },
 
 // ==========================================
@@ -891,8 +918,8 @@ observationLog: 'SYSTEM_RESPONSE: Waste Detection & Self-Contained Understanding
 },
 {
 id: 'B',
-label: '非効率や乱雑な状態を放置できず、客観的な基準・配置・図表・ルールを整えて、現実に滞りなく機能するよう改善・実行したくなる',
-subLabel: '乱雑な状態を秩序ある状態へ組み替え、実践と成果に結びつける',
+label: '非効率や乱雑な状態を放置できず、基準や手順を整え直して、現実に改善・実行し、成果が出るよう組み替えたくなる',
+subLabel: '乱雑な状態を組み替え、実践と成果に結びつける',
 functionImpacts: { Te: { usage: 4, painOnLoss: 3, decisionPower: 3}},
 darlingComment: '見つけた無駄はきっちり秩序立てて作り直すのね。その実行力、眩しいわ♡',
 observationLog: 'SYSTEM_RESPONSE: Active Ordering & Pragmatic Optimization'

@@ -121,11 +121,19 @@ const ALL_FUNCTIONS: CognitiveFunction[] = ['Ni', 'Ne', 'Si', 'Se', 'Ti', 'Te', 
  */
 function allQuestionsFlat(): Question[] {
   const out: Question[] = [];
+  const seen = new Set<string>();
   QUESTIONS.forEach((q) => {
-    out.push(q);
+    if (!seen.has(q.id)) {
+      seen.add(q.id);
+      out.push(q);
+    }
     if (q.followUps) {
       Object.values(q.followUps).forEach((f) => {
-        if (f) out.push(f);
+        // 同じ深掘り設問が複数の選択肢から参照される場合は1回だけ数える
+        if (f && !seen.has(f.id)) {
+          seen.add(f.id);
+          out.push(f);
+        }
       });
     }
   });
@@ -437,7 +445,7 @@ const BLINDSPOT_INFO: Record<CognitiveFunction, string> = {
   Fi: '自分自身の価値観・好悪・欲求（自分は本当は何をしたいのか）',
   Ne: '別の可能性・複数の解釈・未来の分岐',
   Ni: '長期的な方向性・未来の展開・潜在的な意味',
-  Se: '現在の環境・身体感覚・その場への即時対応',
+  Se: '現在の環境・身体感覚・五感の心地よさ・その場への即時対応',
   Si: '過去の経験・前例・蓄積・身体的履歴'
 };
 
