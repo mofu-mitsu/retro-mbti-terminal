@@ -101,7 +101,7 @@ export const TYPE_STACKS: Record<string, {
     name: '起業家 / 現場の支配者',
     dominant: 'Se', auxiliary: 'Ti', tertiary: 'Fe', inferior: 'Ni',
     opposing: 'Si', critical: 'Te', blindspot: 'Fi', demon: 'Ne',
-    description: '現実のダイナミズムと生の刺激（Se）を肌で捉え、瞬時に仕組みを見抜く切れ味ある判断（Ti）で現場を制する挑戦者。'
+    description: '現実のダイナミズムと生の刺激（Se）を全身で体験し、瞬時に仕組みを見抜く切れ味ある判断（Ti）でその場を生き切る挑戦者。'
   },
   ESFP: {
     name: 'エンターテイナー / 祝祭の主人公',
@@ -445,7 +445,7 @@ const BLINDSPOT_INFO: Record<CognitiveFunction, string> = {
   Fi: '自分自身の価値観・好悪・欲求（自分は本当は何をしたいのか）',
   Ne: '別の可能性・複数の解釈・未来の分岐',
   Ni: '長期的な方向性・未来の展開・潜在的な意味',
-  Se: '現在の環境・身体感覚・五感の心地よさ・その場への即時対応',
+  Se: '現在の環境・身体感覚・五感の心地よさ・今この瞬間の体験そのもの',
   Si: '過去の経験・前例・蓄積・身体的履歴'
 };
 
