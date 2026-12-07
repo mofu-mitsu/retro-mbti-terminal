@@ -275,35 +275,35 @@ description: '普段健全に活かしているからこそ、失ったときに
 options: [
 {
 id: 'A',
-label: '：物事の意味や、全体を貫くパターンが見失われ、深い暗闇の中で足踏みすること',
+label: '：バラバラな情報の奥にあるパターンや意味は感じ取れるのに、それをひとつの見通しとして掴み切れず、暗闇で足踏みすること',
 functionImpacts: { Ni: { painOnLoss: 4}},
 darlingComment: '見通しが立たない暗闇は一番の恐怖よね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Vision & Direction'
 },
 {
 id: 'B',
-label: '：新しいアイデアや選択肢が奪われ、閉塞感で行き詰まること',
+label: '：アイデアや可能性は次々に浮かぶのに、現実の選択肢が閉ざされていて、広げていけないこと',
 functionImpacts: { Ne: { painOnLoss: 4}},
 darlingComment: '選択肢がゼロになる息苦しさ、耐えられないわよね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Options & Curiosity'
 },
 {
 id: 'C',
-label: '：これまで慣れ親しんだ手順や安心できる日常の基盤が突如失われること',
+label: '：慣れた手順や蓄えた経験はあるのに、安心できる日常の基盤の方が崩れて保てないこと',
 functionImpacts: { Si: { painOnLoss: 4}},
 darlingComment: '足元の床が抜け落ちるような不安ね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Grounded Stability'
 },
 {
 id: 'D',
-label: '：今この瞬間の現実を、五感で直接体験できなくなること',
+label: '：見て・触れて・味わう感覚はあるのに、今この瞬間の現実を体験として味わい切れないこと',
 functionImpacts: { Se: { painOnLoss: 4}},
 darlingComment: '世界を直接味わえなくなる感覚ね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Direct Experience'
 },
 {
 id: 'E',
-label: '：理由や仕組みの説明がないまま、「そういう決まりだから」とブラックボックスの暗記や盲従を強いられること',
+label: '：理由や仕組みを考える力はあるのに、「そういう決まりだから」と、理解する機会そのものを封じられること',
 functionImpacts: { Ti: { painOnLoss: 4}},
 darlingComment: '理由が分からないまま従わされるモヤモヤ……納得できるまで気持ち悪いわよね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Personal Logical Comprehension'
@@ -317,14 +317,14 @@ observationLog: 'PAIN_VULNERABILITY: Loss of Pragmatic Order & Implementation'
 },
 {
 id: 'G',
-label: '：自分が何を愛し何を嫌っているのか、本心の好悪や感性が麻痺して分からなくなること',
+label: '：好き嫌いの感覚は確かにあるのに、自分の本心が何なのかだけが掴めなくなること',
 functionImpacts: { Fi: { painOnLoss: 4}},
 darlingComment: '自分の心が空っぽになる虚無感、怖いものね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Core Personal Valuing'
 },
 {
 id: 'H',
-label: '：周囲の人との協調や心の通い合いが断たれ、礼儀や和の輪から外れて孤立に置かれること',
+label: '：人の気持ちや場の空気は読めるのに、周囲と心を通わせることができず、和の輪から外れてしまうこと',
 functionImpacts: { Fe: { painOnLoss: 4}},
 darlingComment: '人との繋がりや温もりのパイプが切れて凍える感覚……切ないわね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Emotional & Social Connection'
