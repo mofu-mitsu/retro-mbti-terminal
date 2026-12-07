@@ -1775,7 +1775,7 @@ observationLog: 'DEEP_DIVE: Completion by Foreseen Convergence (Ni)'
 },
 {
 id: 'C',
-label: '途中で投げ出すのが気持ち悪い。手順として、きちんと片付けてから次に行きたい',
+label: '途中で投げ出すのが気持ち悪いし、一度決めたこと・言ったことは守りたい。きちんと片付けてから次に行きたい',
 functionImpacts: { Si: { usage: 3 } },
 darlingComment: '片付けてから次へ、の手順型なのね♡',
 observationLog: 'DEEP_DIVE: Completion by Procedural Closure (Si)'
