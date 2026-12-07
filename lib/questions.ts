@@ -1127,9 +1127,9 @@ observationLog: 'DEEP_DIVE: Mood Regulation as Te Strategy'
 {
 id: 'D',
 label: '場を和ませておくと、自分の話や目的が進めやすくなるから。和ませるのは、自分の目的を達成するための道具でもある',
-functionImpacts: { Fi: { usage: 3 }, Te: { usage: 1 } },
-darlingComment: '和ませるのを「目的のための道具」として使ってるのね。感情を読む力はFe専用じゃないのよ♡',
-observationLog: 'DEEP_DIVE: Mood Regulation as Instrument for Own Purpose (Fi-driven)'
+functionImpacts: { Te: { usage: 3 } },
+darlingComment: '和ませるのを「目的のための道具」として使ってるのね。場回しを手段化するのはTeの働きよ♡',
+observationLog: 'DEEP_DIVE: Mood Regulation as Instrument for Own Purpose (Te Strategy)'
 }
 ]
 },
@@ -1477,9 +1477,9 @@ observationLog: 'DEEP_DIVE: Withdraw for Self-Protection (Fi)'
 {
 id: 'B',
 label: '相手との関係を壊したくないから。特に、よく知らない相手の地雷は踏まないよう気を付ける',
-functionImpacts: { Fi: { usage: 2, value: 2 } },
+functionImpacts: { Fe: { value: 1 } },
 darlingComment: '関係を壊さないための警戒なのね。知らない相手ほど慎重になるやつ♡',
-observationLog: 'DEEP_DIVE: Withdraw by Relational Caution (Normative Fi)'
+observationLog: 'DEEP_DIVE: Withdraw by Relational Caution (Fe-Blindspot Defense)'
 },
 {
 id: 'C',
