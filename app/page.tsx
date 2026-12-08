@@ -38,8 +38,27 @@ function buildFlow(answers: Record<string, string>): Question[] {
       out.push(q.followUps[a]!);
     }
   });
+  // Q22（現在の状態）は、欠損痛の候補が出そろった後＝ダーリンちゃん質問（Q27）の直前へ移動
+  const q22Idx = out.findIndex((q) => q.id === 'Q22');
+  const q27Idx = out.findIndex((q) => q.id === 'Q27');
+  if (q22Idx >= 0 && q27Idx >= 0 && q22Idx < q27Idx) {
+    const [q22] = out.splice(q22Idx, 1);
+    out.splice(out.findIndex((q) => q.id === 'Q27'), 0, q22);
+  }
   return out;
 }
+
+// Q22で提示する「封じられた様子」の描写（Q04と同じ平易な文面。機能名は出さない）
+const PAIN_STATE_DESCRIPTIONS: Record<string, string> = {
+  Ni: 'バラバラな情報の奥にあるパターンや意味は感じ取れるのに、それをひとつの見通しとして掴み切れず、暗闇で足踏みしてしまうこと',
+  Ne: 'アイデアや可能性は次々に浮かぶのに、現実の選択肢が閉ざされていて、広げていけないこと',
+  Si: '慣れた手順や蓄えた経験はあるのに、安心できる日常の基盤が崩れて、保てなくなってしまうこと',
+  Se: '見て・触れて・味わう感覚はあるのに、今この瞬間の現実を体験として味わい切れないこと',
+  Ti: '理由や仕組みを考える力はあるのに、「そういう決まりだから」と、理解する機会そのものを封じられてしまうこと',
+  Te: '計画や段取りは頭の中でできているのに、現実の方が散らかったままで、なかなか形にしていけないこと',
+  Fi: '好き嫌いの感覚は確かにあるのに、自分の本心が何なのかだけが掴めなくなってしまうこと',
+  Fe: '人の気持ちや場の空気は読めるのに、周囲と心を通わせることができず、和の輪から外れてしまうこと',
+};
 
 export default function Home() {
   const [phase, setPhase] = useState<'welcome' | 'quiz' | 'result'>('welcome');
@@ -94,6 +113,21 @@ export default function Home() {
   };
 
   const flow = buildFlow(answers);
+
+  // Q22は、その時点までの回答で最も強い欠損痛の機能の「様子」を差し込んで表示する
+  const rawQuestion = flow[currentIndex];
+  let displayQuestion = rawQuestion;
+  if (rawQuestion && rawQuestion.id === 'Q22') {
+    const partialProfiles = calculateFunctionProfiles(answers, wormDefeated ? { Te: 3, Se: 3 } : {});
+    const fns = Object.keys(partialProfiles) as (keyof typeof partialProfiles)[];
+    const topPainFn = fns.reduce((max, fn) =>
+      partialProfiles[fn].painOnLoss > partialProfiles[max].painOnLoss ? fn : max
+    , fns[0]);
+    const painDesc = partialProfiles[topPainFn].painOnLoss > 0
+      ? PAIN_STATE_DESCRIPTIONS[topPainFn as string]
+      : '頭の中にあるものを外に出して現実と橋渡しすること（実行する・言葉にして伝える・形にする）が、詰まってしまうこと';
+    displayQuestion = { ...rawQuestion, title: rawQuestion.title.replace('{painDesc}', painDesc) };
+  }
 
   const handleSelectOption = (
     optionId: string,
@@ -333,7 +367,7 @@ export default function Home() {
               />
             ) : (
             <QuizTerminal
-              currentQuestion={flow[currentIndex]}
+              currentQuestion={displayQuestion}
               currentIndex={currentIndex}
               totalQuestions={flow.length}
               selectedOptionId={answers[flow[currentIndex].id]}

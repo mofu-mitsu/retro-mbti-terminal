@@ -1499,26 +1499,26 @@ observationLog: 'NI_PROCESS: Unclear'
 id: 'Q22',
 category: 'jumper_probe',
 categoryLabel: '現在の状態（ジャンパーの「今」）',
-title: '今のあなたは、頭の中にあるものを外に出して現実と橋渡しすること（実行する・言葉にして伝える・形にする）について、直近の自分をどう感じますか？',
+title: 'ここまでの回答では、こんな様子にいちばん強い苦痛が出ていました。『{painDesc}』——この様子は、現在も見られますか？',
 description: '「欠損痛」は不調時の傾向として出やすいもの。ジャンパー判定が「今も続いている癖」か「不調時に出る癖」かを、現在の状態で読み分けます。',
 options: [
 {
 id: 'A',
-label: '最近はわりとできている。内と外の行き来に大きな詰まりは感じない',
+label: '最近はあまり見られない。わりとスムーズにできている',
 functionImpacts: {},
 darlingComment: '今は橋渡しが機能してるのね♡',
 observationLog: 'CURRENT_STATE: Bridge Functional'
 },
 {
 id: 'B',
-label: '調子が悪い時だけ詰まる。普段はできている方だと思う',
+label: '調子が悪い時にだけ出る。普段はできている方だと思う',
 functionImpacts: {},
 darlingComment: '不調時にだけ出る癖なのね♡',
 observationLog: 'CURRENT_STATE: Episodic Block'
 },
 {
 id: 'C',
-label: '今も慢性的に詰まっている。内側で止まることが多い',
+label: '今もよく見られる。なかなか抜け出せない',
 functionImpacts: {},
 darlingComment: '今も詰まりやすいのね♡',
 observationLog: 'CURRENT_STATE: Bridge Blocked'
