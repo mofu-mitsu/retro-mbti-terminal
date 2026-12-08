@@ -493,16 +493,41 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                     )}
                   </div>
                   
-                  {/* 使用度バー */}
-                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden my-1">
-                    <div
-                      className="bg-gradient-to-r from-[#f472b6] to-[#db2777] h-full"
-                      style={{ width: `${Math.min(100, (p.usage / 45) * 100)}%` }}
-                    />
+                  {/* 使用・価値・決定権バー */}
+                  <div className="space-y-1 my-1">
+                    <div className="flex items-center gap-1">
+                      <span className="text-[9px] font-mono w-7 shrink-0 opacity-80">使用</span>
+                      <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className="bg-gradient-to-r from-[#f472b6] to-[#db2777] h-full"
+                          style={{ width: `${Math.min(100, (p.usage / 45) * 100)}%` }}
+                        />
+                      </div>
+                      <span className="text-[9px] font-mono w-7 text-right">{p.usage}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <span className="text-[9px] font-mono w-7 shrink-0 opacity-80">価値</span>
+                      <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className="bg-gradient-to-r from-[#a78bfa] to-[#7c3aed] h-full"
+                          style={{ width: `${Math.min(100, (p.value / 50) * 100)}%` }}
+                        />
+                      </div>
+                      <span className="text-[9px] font-mono w-7 text-right">{p.value}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <span className="text-[9px] font-mono w-7 shrink-0 opacity-80">決定権</span>
+                      <div className="flex-1 bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className="bg-gradient-to-r from-[#38bdf8] to-[#2563eb] h-full"
+                          style={{ width: `${Math.min(100, (p.decisionPower / 50) * 100)}%` }}
+                        />
+                      </div>
+                      <span className="text-[9px] font-mono w-7 text-right">{p.decisionPower}</span>
+                    </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono opacity-80 pt-0.5">
-                    <span>使用: {p.usage}</span>
+                  <div className="flex items-center justify-end text-[10px] font-mono opacity-80 pt-0.5">
                     <span>欠損痛: {p.painOnLoss}</span>
                   </div>
                 </div>
@@ -664,11 +689,22 @@ export const ResultReport: React.FC<ResultReportProps> = ({
                     <span style={{ fontFamily: 'monospace', fontSize: '15px', fontWeight: 900 }}>{fn}</span>
                     {role && <span style={{ fontSize: '9px', border: '1px solid #f472b6', borderRadius: '3px', padding: '0 4px', color: '#db2777' }}>{role}</span>}
                   </div>
-                  <div style={{ backgroundColor: '#e2e8f0', height: '6px', borderRadius: '999px', marginTop: '5px', overflow: 'hidden' }}>
-                    <div style={{ width: `${Math.min(100, (p.usage / 45) * 100)}%`, height: '100%', background: 'linear-gradient(90deg, #f472b6, #db2777)' }} />
+                  <div style={{ marginTop: '5px' }}>
+                    {[
+                      { label: '使用', val: p.usage, max: 45, bg: 'linear-gradient(90deg, #f472b6, #db2777)' },
+                      { label: '価値', val: p.value, max: 50, bg: 'linear-gradient(90deg, #a78bfa, #7c3aed)' },
+                      { label: '決定権', val: p.decisionPower, max: 50, bg: 'linear-gradient(90deg, #38bdf8, #2563eb)' },
+                    ].map((row) => (
+                      <div key={row.label} style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '3px' }}>
+                        <span style={{ fontSize: '9px', fontFamily: 'monospace', color: '#9d174d', width: '30px', flexShrink: 0 }}>{row.label}</span>
+                        <div style={{ flex: 1, backgroundColor: '#e2e8f0', height: '6px', borderRadius: '999px', overflow: 'hidden' }}>
+                          <div style={{ width: `${Math.min(100, (row.val / row.max) * 100)}%`, height: '100%', background: row.bg }} />
+                        </div>
+                        <span style={{ fontSize: '9px', fontFamily: 'monospace', color: '#9d174d', width: '26px', textAlign: 'right' }}>{row.val}</span>
+                      </div>
+                    ))}
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', fontFamily: 'monospace', color: '#9d174d', marginTop: '4px' }}>
-                    <span>使用: {p.usage}</span>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', fontSize: '10px', fontFamily: 'monospace', color: '#9d174d', marginTop: '4px' }}>
                     <span>欠損痛: {p.painOnLoss}</span>
                   </div>
                 </div>
