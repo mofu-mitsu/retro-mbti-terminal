@@ -317,7 +317,7 @@ observationLog: 'PAIN_VULNERABILITY: Loss of Vision & Direction'
 },
 {
 id: 'B',
-label: '：アイデアや可能性は次々に浮かぶのに、現実の選択肢が閉ざされていて、広げていけないこと',
+label: '：未知のものへの好奇心やアイデアは次々に湧くのに、現実の選択肢が閉ざされていて、広げていけないこと',
 functionImpacts: { Ne: { painOnLoss: 4, value: 1}},
 darlingComment: '選択肢がゼロになる息苦しさ、耐えられないわよね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Options & Curiosity'
