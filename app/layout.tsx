@@ -14,6 +14,7 @@ import './globals.css';
 const GA_MEASUREMENT_ID = 'G-GNTX973GET';
 
 export const metadata: Metadata = {
+  verification: { google: 'b7ayC_ApkqZfpMCdnvnmZPQtpDMW8FATSpv0q1T2uV4' },
   metadataBase: new URL('https://retro-mbti-terminal.vercel.app'),
   title: 'レトロMBTIターミナル',
   description: '8つの心理機能（主機能・補助の欠損痛・第三・劣勢・盲点）とジャンパー構造、AI機械学習類似度を多角的に解析するレトロピンク認知診断機。',
