@@ -126,7 +126,7 @@ export default function Home() {
     const painDesc = partialProfiles[topPainFn].painOnLoss > 0
       ? PAIN_STATE_DESCRIPTIONS[topPainFn as string]
       : '頭の中にあるものを外に出して現実と橋渡しすること（実行する・言葉にして伝える・形にする）が、詰まってしまうこと';
-    displayQuestion = { ...rawQuestion, title: rawQuestion.title.replace('{painDesc}', painDesc) };
+    displayQuestion = { ...rawQuestion, title: rawQuestion.title.replaceAll('{painDesc}', painDesc) };
   }
 
   const handleSelectOption = (
