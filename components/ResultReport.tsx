@@ -88,7 +88,8 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         durationSeconds,
         niChallengeSeconds: typeof niChallengeSeconds === 'number' ? niChallengeSeconds : null,
         userFeedback: feedbackText,
-        answers: rawAnswers
+        answers: rawAnswers,
+        darlingReview: result.darlingReview || ''
       };
 
       await fetch(GAS_ENDPOINT_URL, {

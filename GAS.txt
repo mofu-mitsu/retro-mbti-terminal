@@ -73,6 +73,24 @@ function doPost(e) {
         .setFontWeight("bold");
     }
 
+    // 26列目「ダーリンちゃんへの返答」ヘッダーを保証する（既存シートへの後付け対応）
+    if (sheet.getRange(1, 26).getValue() === "") {
+      sheet.getRange(1, 26)
+        .setValue("ダーリンちゃんへの返答(Q27自由記述)")
+        .setBackground("#fce7f0")
+        .setFontColor("#831843")
+        .setFontWeight("bold");
+    }
+
+    // 27列目「ダーリンちゃんの総評」ヘッダーを保証する（既存シートへの後付け対応）
+    if (sheet.getRange(1, 27).getValue() === "") {
+      sheet.getRange(1, 27)
+        .setValue("ダーリンちゃんの総評")
+        .setBackground("#fce7f0")
+        .setFontColor("#831843")
+        .setFontWeight("bold");
+    }
+
     // データの成形
     var responseId = data.responseId || "RES-" + Utilities.getUuid().substring(0, 8);
     var timestamp = data.timestamp || Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyy/MM/dd HH:mm:ss");
@@ -102,6 +120,8 @@ function doPost(e) {
     var durationSeconds = data.durationSeconds !== undefined ? data.durationSeconds : "";
     var userFeedback = data.userFeedback || "未回答";
     var answersJson = JSON.stringify(data.answers || {});
+    var reactionText = data.reactionText || "";
+    var darlingReview = data.darlingReview || "";
 
     var row = [
       responseId,
@@ -120,7 +140,9 @@ function doPost(e) {
       wormDefeated,
       durationSeconds,
       userFeedback,
-      answersJson
+      answersJson,
+      reactionText,
+      darlingReview
     ];
 
     sheet.appendRow(row);

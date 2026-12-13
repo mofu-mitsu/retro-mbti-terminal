@@ -121,4 +121,5 @@ export interface GasSubmissionPayload {
   durationSeconds: number;
   userFeedback: string;
   answers: Record<string, string>;
+  darlingReview: string; // ダーリンちゃんの個別総評
 }
