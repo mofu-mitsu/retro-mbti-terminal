@@ -203,6 +203,9 @@ export function calculateFunctionProfiles(
   // 次元ごとの正規化:
   // 設問によって加点機会の多い機能（判断機能など）と少ない機能（知覚機能）の
   // 機会格差を消すため、各機能・各次元の理論最大値で割って 0-50 に揃える。
+  // 初期値を外す案は既存回答69件で回帰確認したところ、知覚機能の
+  // decisionPower満点がSi/Se主機能側も支えており、外すと判定全体が崩れたため不採用。
+  // 代わりにタイプ得点側で第三機能の重みを下げ、シャドウ位置に小さく加点する。
   // painOnLoss は補助機能判定の絶対閾値に使うため生値のまま残す。
   const DIMS = ['usage', 'value', 'decisionPower'] as const;
   const MULT: Record<string, number> = { usage: 3, value: 3, decisionPower: 3 };
@@ -289,8 +292,14 @@ export function evaluateMbtiResult(
     // 補助機能：総合力に加え、欠損時の苦痛（painOnLoss）を健全に評価
     score += compositeScores[stack.auxiliary] * 1.4;
     score += profiles[stack.auxiliary].painOnLoss * 1.4;
-    // 第三機能：親和性
-    score += compositeScores[stack.tertiary] * 1.0;
+    // 第三機能：親和性（主×2.0・補助×1.4に対して重すぎると、
+    // 第三に強い機能を持つ別タイプへ引っ張られるため0.7に抑える（既存回答69件で回帰確認し、自認一致が最も改善した値））
+    score += compositeScores[stack.tertiary] * 0.7;
+    // シャドウ位置（反対・批判）：主・補助ほどではないが、強い場合は
+    // そのスタックの持ち主である傍証になるため小さく加点する
+    // （例：LSIの強いTi/SeをISTJ側でも拾う）
+    score += compositeScores[stack.opposing] * 0.15;
+    score += compositeScores[stack.critical] * 0.15;
     // 劣勢機能：使用度が低く、かつ憧れ（aspiration）が高い場合に適度なボーナス
     score += profiles[stack.inferior].aspiration * 0.6;
     score -= profiles[stack.inferior].usage * 0.4;
