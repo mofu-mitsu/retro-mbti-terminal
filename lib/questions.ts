@@ -943,7 +943,7 @@ observationLog: 'ASPIRATION: Inner Feeling Clarity'
 },
 {
 id: 'H',
-label: '礼儀や感謝、配慮の作法が自然にできて、誰とでも円滑に付き合える力。普段は人との距離感や作法が分からず不器用だから、自然に振る舞えるようになりたい',
+label: '礼儀や感謝、配慮の作法が自然にできて、誰とでも円滑に付き合える力。相手からの好意や信頼のサインを受け取って安心できる関係も欲しいけど、普段は人との距離感や作法が分からず不器用だ',
 functionImpacts: { Fe: { aspiration: 4}},
 darlingComment: '情緒的につながりたい願望……不器用だけど愛されたいってやつね♡',
 observationLog: 'ASPIRATION: Interpersonal Warmth'
