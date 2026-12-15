@@ -325,15 +325,28 @@ export function evaluateMbtiResult(
 
   // Q18/Q19（急かされる作業テストとその感想）由来のSe欠損痛は、
   // 文面自体が劣勢Seの苦手・消耗を聞いているため、補助Se（ISFP/ISTP）の
-  // 証拠として満額カウントしない。補助痛評価からは除外し、劣勢Se側で
+  // 証拠として満額カウントしない。補助痛評価からは原則除外し、劣勢Se側で
   // 別軸評価する（下記）。これをしないとNi主導・INFPの劣勢Seの痛みが
   // ISTP/ISFPの補助痛に転用されて吸われる（166・111行目、INFP自認0/12）。
+  // ただしQ19-A「急かされるのが本当に苦手」は、自分のペースを乱される
+  // 痛みとして補助Se（ISFP等）の実感でもある。深掘りQ19Fで理由を
+  // 聞き分け、A「自分のペース・感覚を乱される」なら半分だけ補助痛に
+  // 残す（Se欠損痛12→6を補助Se評価に算入、除外は6）。
+  // B「考えがまとまらない・理想と現実のギャップ」は劣勢Se（INxJ）側
+  // として全額除外する。深掘り回答がない既存回答も全額除外のまま。
+  // 無条件に半分残す案は既存回答261行（重複除去197件・自認103件）で
+  // 自認一致45→44、INFP自認3→2件（251行目がISFPへ反転）と悪化した
+  // ため、深掘りで振り分ける形にした（ISFP自認は3→4件に改善していた）。
   let sePainFromRushedTask = 0;
   effectiveQuestions(answers).forEach((q) => {
     if (q.id !== 'Q18' && q.id !== 'Q19') return;
     const opt = q.options.find((o) => o.id === answers[q.id]);
     const pain = opt?.functionImpacts?.Se?.painOnLoss;
-    if (pain) sePainFromRushedTask += pain * 4; // painOnLossは×4で集計される
+    if (pain) {
+      const counted = pain * 4; // painOnLossは×4で集計される
+      const keepHalf = q.id === 'Q19' && opt?.id === 'A' && answers['Q19F'] === 'A';
+      sePainFromRushedTask += keepHalf ? counted / 2 : counted;
+    }
   });
   const auxiliaryPain = (fn: CognitiveFunction): number =>
     fn === 'Se'

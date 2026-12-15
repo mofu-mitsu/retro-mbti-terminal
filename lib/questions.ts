@@ -1450,7 +1450,49 @@ functionImpacts: { Si: { usage: 1 } },
 darlingComment: '淡々とこなす安定感ね♡',
 observationLog: 'SE_PRESSURE: Neutral / Unfazed'
 }
+],
+// Q19-A「急かされるのが苦手」は、補助Se（ISFP/ISTP）の
+// 「自分のペース・感覚を乱される痛み」でも、劣勢Se（INxJ）の
+// 「考えがまとまらない・理想と現実のギャップ」でも起こる。
+// 理由を聞き分けて、補助Seの証拠として数えるかどうかを振り分ける
+// （振り分け自体はmbtiLogic.tsの補助痛評価で行う）。
+// 加点を付けると正規化の分母（全設問の最大値）が変わって既存判定全体が
+// ずれるため（試算で自認一致45→43）、深掘り自体は加点なしの振り分け専用。
+followUps: {
+A: {
+id: 'Q19F',
+category: 'aux_pain',
+categoryLabel: '深掘りインタビュー（急かされる苦手の理由）',
+title: '急かされるのが苦手なの、なんでだと思う？深掘りさせて♡',
+description: 'ダーリンちゃんの深掘り：苦手さの中身が「ペース・感覚」か「思考・理想」かを観測します。',
+options: [
+{
+id: 'A',
+label: '自分のペースや心地よさを乱されるのが一番つらい。居心地のいい速さ・自分のやり方で、ゆったり進めたい',
+subLabel: 'マイペースと心地よさを守りたい',
+functionImpacts: {},
+darlingComment: '自分のペースを守りたいのね♡',
+observationLog: 'DEEP_DIVE: Rushed Aversion from Pace/Sensory Comfort (Aux Se)'
+},
+{
+id: 'B',
+label: '頭の中の考えがまとまらなくなるのがつらい。理想の進め方と現実のギャップで焦ってしまう',
+subLabel: '思考と理想が崩れる',
+functionImpacts: {},
+darlingComment: '考えが崩れる感じがつらいのね♡',
+observationLog: 'DEEP_DIVE: Rushed Aversion from Thought/Ideal Gap (Inferior Se)'
+},
+{
+id: 'C',
+label: '間違えたり、周りに迷惑をかけたりするのが怖い。正確にやり切りたいのに急かされると崩れる',
+subLabel: '失敗への不安が先に来る',
+functionImpacts: {},
+darlingComment: '正確にやり切りたい気持ちが強いわね♡',
+observationLog: 'DEEP_DIVE: Rushed Aversion from Accuracy Anxiety'
+}
 ]
+}
+}
 },
 {
 id: 'Q20',
