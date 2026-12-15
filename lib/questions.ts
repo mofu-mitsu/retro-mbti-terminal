@@ -140,7 +140,8 @@ options: [
 { id: 'B', label: '個々の仕組みそのものより、全体の中で矛盾がないか、前提が正しいかが気になる。「なんかおかしい」という違和感が先に来て、後から検証が追いつく感じ', functionImpacts: { Ni: { usage: 3 }, Te: { value: 2 }, Ti: { usage: -2, value: -2 } }, darlingComment: '違和感が先で、検証が後。……ふふ、面白い動き方ね♡', observationLog: 'TI_PROBE: Global Coherence Check (Ni+Te, Ti-like surface)' },
 { id: 'C', label: '理解すること自体が目的ではなく、それを使って現実を改善したり、成果に結びつけられるかが大事', functionImpacts: { Te: { usage: 3, decisionPower: 2 }, Ti: { usage: -1, value: -1 } }, darlingComment: '理解は手段で、ゴールは現実を動かすことなのね♡', observationLog: 'TI_PROBE: Understanding for Application (Te)' },
 { id: 'D', label: '理屈の正しさより、自分の感覚や好き嫌いに合っているか、心が納得するかを確かめたい', functionImpacts: { Fi: { usage: 2, decisionPower: 2 } }, darlingComment: '頭の納得より、心の納得が先なのね♡', observationLog: 'TI_PROBE: Personal Resonance Check (Fi)' },
-{ id: 'E', label: '理解したいのは、決まりや手順として整えて、長く運用・維持できる形にするため。例外なく同じ基準で回り続ける状態にできて、はじめて落ち着く', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 1 }, Ti: { usage: -2, value: -3 } }, darlingComment: '理解の先に、決まりとして回し続ける形があるのね♡', observationLog: 'TI_PROBE: Understanding to Codify and Maintain (Si+Te, +Ti-p surface)' }
+{ id: 'E', label: '理解したいのは、決まりや手順として整えて、長く運用・維持できる形にするため。例外なく同じ基準で回り続ける状態にできて、はじめて落ち着く', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 1 }, Ti: { usage: -2, value: -3 } }, darlingComment: '理解の先に、決まりとして回し続ける形があるのね♡', observationLog: 'TI_PROBE: Understanding to Codify and Maintain (Si+Te, +Ti-p surface)' },
+{ id: 'F', label: '理解したいのは、自分が余計に動かなくて済むように仕組み化・自動化するため。省エネで回る形ができれば、あとは放っておきたい', functionImpacts: { Ti: { usage: 2, decisionPower: 1 }, Te: { usage: -1 } }, darlingComment: '動かなくて済む形を作るための理解なのね。省エネの仕組み化だ♡', observationLog: 'TI_PROBE: Understanding for Energy-Saving Systematization (2Te surface, Ti)' }
 ]
 };
 
@@ -159,6 +160,28 @@ options: [
 { id: 'B', label: '全体の中で矛盾がなく、前提が正しいこと。「なんかおかしい」という違和感が残ると、決められない', functionImpacts: { Ni: { usage: 2 }, Te: { value: 1 }, Ti: { usage: -1, decisionPower: -1, value: -2 } }, darlingComment: '違和感が残ると決められないのね。全体の整合が拠り所だ♡', observationLog: 'AXIS_PROBE: Global Coherence (Ni+Te, Ti-like surface)' },
 { id: 'C', label: '決まり・手順・役割として定まっていて、例外や逸脱なく運用・維持できること。決まっているのに守られない、基準が人によって違う状態が一番落ち着かない', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 2 }, Ti: { usage: -2, decisionPower: -2, value: -3 } }, darlingComment: '決まりが守られて回ることが拠り所なのね♡', observationLog: 'AXIS_PROBE: Rules Maintained as Rules (Si+Te, +Ti-p surface)' },
 { id: 'D', label: '筋が通っていること自体より、それで現実にうまくいって成果が出ること', functionImpacts: { Te: { usage: 3, decisionPower: 1 }, Ti: { usage: -1, value: -1 } }, darlingComment: '最後は現実にうまくいくかどうかが拠り所なのね♡', observationLog: 'AXIS_PROBE: Real-World Result (Te)' }
+]
+};
+
+
+// Q26の深掘り2：「現実にうまくいくか、成果が出るか」（Te選択肢）の内訳。
+// ソシオ2Te的な省エネ効率化（自分が動かなくて済むよう仕組み化する）は
+// MBTIではTiに寄るはずだが、現行設問ではTeとして読まれ、ISTP自認が
+// ISTJ判定に吸われる原因になっていた（2026-12-15、ISTP自認→ISTJ判定5件中
+// Q26-B選択3件）。効率化の動機を分けて、省エネ型はTiへ振り直す。
+// 正の加点を正規化の分母に入れると既存回答の判定まで動くため、
+// Q05F/Q29と同じくmbtiLogic側で分母（理論最大値）の計算から除外する。
+const EFFICIENCY_PROBE_QUESTION: Question = {
+id: 'Q26FB',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（効率化の動機）',
+title: 'その「うまくいく・成果が出る」、もう少しだけ掘らせて♡ 効率化したい理由はどっちに近い？',
+description: 'ダーリンちゃんの深掘り：「機能させる」動きの動機そのものを観測します。',
+options: [
+{ id: 'A', label: '自分が余計に動かなくて済むように、仕組み化・自動化して省エネで回したい。うまく回る形ができれば、あとは放っておきたい', functionImpacts: { Ti: { usage: 3, decisionPower: 2 }, Te: { usage: -2, decisionPower: -1 } }, darlingComment: '動かなくて済む形を作るのが目的ね。省エネの仕組み化だ♡', observationLog: 'EFFICIENCY_PROBE: Energy-Saving Systematization (2Te surface, Ti)' },
+{ id: 'B', label: '成果や評価を出して、物事を前に進めたい。結果が形になって、周りにも認められることが大事', functionImpacts: { Te: { usage: 2, decisionPower: 1 } }, darlingComment: '結果を形にして前に進めるのが目的ね♡', observationLog: 'EFFICIENCY_PROBE: Achievement and Progress (Te)' },
+{ id: 'C', label: '秩序や公平な基準が保たれて、誰がやっても同じように回る状態にしたい。ルールが乱れているのが落ち着かない', functionImpacts: { Si: { usage: 1 }, Te: { decisionPower: 1 } }, darlingComment: '誰がやっても同じに回る秩序が目的ね♡', observationLog: 'EFFICIENCY_PROBE: Order and Fair Criteria (Si+Te)' },
+{ id: 'D', label: '無駄や非効率そのものが気持ち悪い。仕組みとして美しくない・筋が通っていない状態を放置できない', functionImpacts: { Ti: { usage: 2 }, Te: { usage: -1 } }, darlingComment: '無駄そのものへの違和感が動機なのね♡', observationLog: 'EFFICIENCY_PROBE: Waste Aversion (Ti)' }
 ]
 };
 
@@ -2118,6 +2141,7 @@ observationLog: 'AXIS: Other via Fe'
 }
 ],
 followUps: {
+B: EFFICIENCY_PROBE_QUESTION,
 C: AXIS_PROBE_QUESTION
 }
 }
