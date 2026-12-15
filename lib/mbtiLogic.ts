@@ -215,7 +215,10 @@ export function calculateFunctionProfiles(
     maxima[fn] = {};
     DIMS.forEach((dim) => {
       let max = BASE[dim];
-      allQuestionsFlat().forEach((q) => {
+      // Q05Fは価値の振り分け専用の深掘り。正の加点を分母に入れると
+      // 既存回答（深掘りなし）の正規化まで変わって判定が動くため除外する
+      // （含めると自認一致45→42/104に悪化した）。
+      allQuestionsFlat().filter((q) => q.id !== 'Q05F').forEach((q) => {
         let qMax = 0;
         q.options.forEach((o) => {
           const v = o.functionImpacts?.[fn]?.[dim];
@@ -261,7 +264,7 @@ function decisionPowerFloor(fn: CognitiveFunction): number {
     decisionPowerFloors = {} as Record<CognitiveFunction, number>;
     ALL_FUNCTIONS.forEach((f) => {
       let max = 5;
-      allQuestionsFlat().forEach((q) => {
+      allQuestionsFlat().filter((q) => q.id !== 'Q05F').forEach((q) => {
         let qMax = 0;
         q.options.forEach((o) => {
           const v = o.functionImpacts?.[f]?.decisionPower;

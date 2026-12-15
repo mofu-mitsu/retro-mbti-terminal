@@ -162,6 +162,29 @@ options: [
 ]
 };
 
+// Q05の深掘り：「仕組みを理解し納得できること」に価値を置く理由の分離。
+// Q05-EはTi価値+4と跳ね幅が大きいのに深掘りがなく、広く刺さる文面のため
+// ESTJ自認やIxTJのD族（+Ti-p層）でも選ばれてTi価値だけ天井近くまで行っていた。
+// MBTIのTi（自分の納得で完結）／−Ti-p的な全体整合（Ni+Te）／
+// +Ti-p的な規則・秩序の維持（Si+Te）／Te的な成果・応用を分け、
+// Ti模倣・変換側ではQ13F/Q26Fと同様にTi価値を引く。
+// 正の加点をそのまま正規化の分母に入れると既存回答の判定まで動く
+// （試算で自認一致45→42/104に悪化）ため、Q05FはmbtiLogic側で
+// 分母（理論最大値）の計算から除外する。
+const VALUE_PROBE_QUESTION: Question = {
+id: 'Q05F',
+category: 'judgment',
+categoryLabel: '深掘りインタビュー（理解に置く価値）',
+title: 'その「分かった」が大事なの、もう少しだけ掘らせて♡ どっちの感覚に近い？',
+description: 'ダーリンちゃんの深掘り：「理解して納得できること」に価値を置く理由そのものを観測します。',
+options: [
+{ id: 'A', label: '対象そのものの内側を掘り下げて、「なぜそう動くのか」を自分の頭で納得したい。納得できれば、外に使わなくても自分の中で完結する', functionImpacts: { Ti: { usage: 2, decisionPower: 2 } }, darlingComment: '対象の内側に潜って、自分の納得で完結するのね♡', observationLog: 'VALUE_PROBE: Inner Mechanism Comprehension (Ti proper)' },
+{ id: 'B', label: '個々の仕組みそのものより、全体の中で矛盾がないか、前提が正しいかが気になる。「なんかおかしい」という違和感が残る状態が一番落ち着かない', functionImpacts: { Ni: { usage: 2 }, Te: { value: 1 }, Ti: { usage: -1, value: -2 } }, darlingComment: '違和感が残る状態が落ち着かないのね。全体の整合が大事だ♡', observationLog: 'VALUE_PROBE: Global Coherence Check (Ni+Te, Ti-like surface)' },
+{ id: 'C', label: '理解したいのは、決まりや手順として整えて、例外なく同じ基準で運用・維持できる形にするため。基準が人によって違う状態が一番落ち着かない', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 1 }, Ti: { usage: -1, value: -3 } }, darlingComment: '理解の先に、決まりとして回し続ける形があるのね♡', observationLog: 'VALUE_PROBE: Understanding to Codify and Maintain (Si+Te, +Ti-p surface)' },
+{ id: 'D', label: '理解すること自体が目的ではなく、それを使って現実を改善したり、成果に結びつけられるかが大事', functionImpacts: { Te: { usage: 2, decisionPower: 1 }, Ti: { value: -1 } }, darlingComment: '理解は手段で、ゴールは現実を動かすことなのね♡', observationLog: 'VALUE_PROBE: Understanding for Application (Te)' }
+]
+};
+
 export const QUESTIONS: Question[] = [
 // ==========================================
 //
@@ -460,7 +483,10 @@ functionImpacts: { Fe: { value: 4}},
 darlingComment: '人との和やかな関係が大事なのね♡',
 observationLog: 'CORE_VALUE: Harmonious Relationships'
 }
-]
+],
+followUps: {
+E: VALUE_PROBE_QUESTION
+}
 },
 
 // ==========================================
