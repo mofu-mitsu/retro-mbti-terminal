@@ -577,8 +577,8 @@ export function evaluateMbtiResult(
 /**
  * E/I拮抗の追加質問（Q29系）を出すかどうかを判定する。
  * 判定上位2タイプが主機能・補助機能の入れ替わりペア（INTJ⇔ENTJ等）で、
- * スコア差が15以内の時だけ、そのペア用の質問を返す。
- * 既存回答504件（重複除去）では104件（約21%）が該当した。
+ * スコア差が25以内の時だけ、そのペア用の質問を返す。
+ * 既存回答1009件（重複除去）では223件（約22%）が該当した（2026-12-15に15→25へ拡大）。
  * 自認タイプは条件に使わない（自認に寄せる質問にしないため）。
  * 既に回答済みの場合はその質問を返す（出題フローから消えないように）。
  */
@@ -601,7 +601,7 @@ export function getAxisConflictQuestion(
     firstStack.dominant === secondStack.auxiliary &&
     firstStack.auxiliary === secondStack.dominant;
   if (!isFlipPair) return null;
-  if ((result.scoreMargin ?? 999) > 15) return null;
+  if ((result.scoreMargin ?? 999) > 25) return null;
 
   const key = `${firstStack.dominant}-${firstStack.auxiliary}`;
   const reverseKey = `${firstStack.auxiliary}-${firstStack.dominant}`;
