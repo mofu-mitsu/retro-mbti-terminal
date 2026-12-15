@@ -943,7 +943,7 @@ observationLog: 'ASPIRATION: Inner Feeling Clarity'
 },
 {
 id: 'H',
-label: '周囲の人々と自然に情緒を交わし、場の空気を温かく包み込み、誰とでも心を通わせられる力。普段は人との距離感が分からず不器用だから、自然に心を通わせられるようになりたい',
+label: '礼儀や感謝、配慮の作法が自然にできて、誰とでも円滑に付き合える力。普段は人との距離感や作法が分からず不器用だから、自然に振る舞えるようになりたい',
 functionImpacts: { Fe: { aspiration: 4}},
 darlingComment: '情緒的につながりたい願望……不器用だけど愛されたいってやつね♡',
 observationLog: 'ASPIRATION: Interpersonal Warmth'
