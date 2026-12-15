@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { QUESTIONS } from '../lib/questions';
+import { QUESTIONS, PAIN_STATE_DESCRIPTIONS } from '../lib/questions';
 import {
   calculateFunctionProfiles,
   evaluateMbtiResult,
@@ -60,17 +60,6 @@ function buildFlow(answers: Record<string, string>): Question[] {
   return out;
 }
 
-// Q22で提示する「封じられた様子」の描写（Q04と同じ平易な文面。機能名は出さない）
-const PAIN_STATE_DESCRIPTIONS: Record<string, string> = {
-  Ni: 'バラバラな情報の奥にあるパターンや意味は感じ取れるのに、それをひとつの見通しとして掴み切れず、暗闇で足踏みしてしまうこと',
-  Ne: '未知のものへの好奇心やアイデアは次々に湧くのに、現実の選択肢が閉ざされていて、広げていけないこと',
-  Si: '慣れた手順や蓄えた経験はあるのに、安心できる日常の基盤が崩れて、保てなくなってしまうこと',
-  Se: '見て・触れて・味わう感覚はあるのに、今この瞬間の現実を体験として味わい切れないこと',
-  Ti: '理由や仕組みを考える力はあるのに、「そういう決まりだから」と、理解する機会そのものを封じられてしまうこと',
-  Te: '計画や段取りは頭の中でできているのに、現実の方が散らかったままで、なかなか形にしていけないこと',
-  Fi: '好き嫌いの感覚は確かにあるのに、自分の本心が何なのかだけが掴めなくなってしまうこと',
-  Fe: '人の気持ちや場の空気は読めるのに、周囲と心を通わせることができず、和の輪から外れてしまうこと',
-};
 
 export default function Home() {
   const [phase, setPhase] = useState<'welcome' | 'quiz' | 'result'>('welcome');

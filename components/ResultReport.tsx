@@ -6,6 +6,7 @@ import confetti from 'canvas-confetti';
 import { toPng } from 'html-to-image';
 import { MbtiResult, MachineLearningPrediction, CognitiveFunction } from '../lib/types';
 import { TYPE_STACKS, allQuestionsFlat } from '../lib/mbtiLogic';
+import { PAIN_STATE_DESCRIPTIONS } from '../lib/questions';
 import { calculateCognitiveColor } from '../lib/mbtiColor';
 import { playResultFanfare } from '../lib/soundEffects';
 import { CognitiveColorCard } from './CognitiveColorCard';
@@ -249,8 +250,16 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         return { id: q.id, title: q.title, answer: reactionText ? `「${reactionText}」` : '（未入力）' };
       }
       const opt = q.options.find((o) => o.id === rawAnswers[q.id]);
-      // Q22のタイトルは出題時に{painDesc}へ差し替えるため、ログでは汎用表記にする
-      const title = q.title.replaceAll('{painDesc}', '（欠損痛の様子）');
+      // Q22のタイトルは出題時に{painDesc}へ差し替えるため、ログでも
+      // 最も強い欠損痛の文面を差し込んで実際の表示文面に合わせる
+      const painFns = Object.keys(result.profiles) as (keyof typeof result.profiles)[];
+      const topPainFn = painFns.reduce((max, fn) =>
+        result.profiles[fn].painOnLoss > result.profiles[max].painOnLoss ? fn : max
+      , painFns[0]);
+      const painDesc = result.profiles[topPainFn].painOnLoss > 0
+        ? PAIN_STATE_DESCRIPTIONS[topPainFn as string]
+        : '頭の中にあるものを外に出して現実と橋渡しすること（実行する・言葉にして伝える・形にする）が、詰まってしまうこと';
+      const title = q.title.replaceAll('{painDesc}', painDesc);
       return { id: q.id, title, answer: opt ? opt.label : `選択: ${rawAnswers[q.id]}` };
     });
 
