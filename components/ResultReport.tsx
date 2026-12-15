@@ -249,7 +249,9 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         return { id: q.id, title: q.title, answer: reactionText ? `「${reactionText}」` : '（未入力）' };
       }
       const opt = q.options.find((o) => o.id === rawAnswers[q.id]);
-      return { id: q.id, title: q.title, answer: opt ? opt.label : `選択: ${rawAnswers[q.id]}` };
+      // Q22のタイトルは出題時に{painDesc}へ差し替えるため、ログでは汎用表記にする
+      const title = q.title.replaceAll('{painDesc}', '（欠損痛の様子）');
+      return { id: q.id, title, answer: opt ? opt.label : `選択: ${rawAnswers[q.id]}` };
     });
 
   const handleCopyAnswerLog = () => {
