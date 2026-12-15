@@ -307,9 +307,9 @@ observationLog: 'PRIMARY_TALENT: Systematic Execution, Order & Fair Criteria'
 },
 {
 id: 'G',
-label: '世間の常識や周囲の空気よりも、「自分の心が純粋に惹かれるか・譲れないか」という個人の真実を貫くこと',
+label: '周囲の空気に流されず、自分の気持ちに正直に、好きなものや心地よいと感じるものを選ぶこと',
 functionImpacts: { Fi: { usage: 4}},
-darlingComment: '揺るがない自分軸。誰にも侵されない心の聖域があるのね♡',
+darlingComment: '自分の気持ちに正直なのね。好きなものを大事にする感じ、素敵よ♡',
 observationLog: 'PRIMARY_TALENT: Pure Personal Integrity & Inner Resonance'
 },
 {
@@ -1111,10 +1111,10 @@ description: '個人の好悪の純度を測ります。',
 options: [
 {
 id: 'A',
-label: '何ものにも侵されない「聖域」。客観的な正しさや周囲の規範とは別に、自分が何を愛し何を嫌うかは絶対に譲れない',
-subLabel: '純粋な個人の信念・好悪の重視（共感するときも「自分の心が震えたか」が起点）',
+label: '自分だけの静かな場所。周りに合わせなくても、自分が好きなもの・落ち着くものを大事にできる感覚',
+subLabel: '自分の好みや気持ちを大事にする（共感するときも「自分の心が動いたか」が起点）',
 functionImpacts: { Fi: { usage: 3, decisionPower: 3}},
-darlingComment: '誰にも渡さない聖域……そういう頑ななところ、嫌いじゃないわ♡',
+darlingComment: '自分だけの静かな場所があるのね。大事にしてあげて♡',
 observationLog: 'CORE_VALUING: Sacred Personal Preference'
 },
 {
