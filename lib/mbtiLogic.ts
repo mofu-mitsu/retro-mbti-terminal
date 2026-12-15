@@ -294,11 +294,17 @@ export function evaluateMbtiResult(
     }
   });
 
-  // 各機能の総合力 = (使用度 * 1.0) + (価値 * 1.0) + (決定権 * 0.8)
+  // 各機能の総合力 = (使用度 * 1.2) + (価値 * 1.0) + (決定権 * 0.4)
+  // 決定権は知覚機能（Ne/Si/Se）で初期値満点50のまま残るため、
+  // 0.8倍だと無回答でも40点換算の底上げになる（Se使用が低くても
+  // Se総合がNi総合に並び、Ni主導がISTPに倒れる主因）。
+  // 実際に使われている使用度を重く、決定権を軽くする。
+  // 既存回答252件（重複除去189件・自認99件）で回帰確認し、
+  // 自認一致33→40、ENTP自認一致4/7→5/7、INTP自認のENTP判定2→1。
   const compositeScores: Record<CognitiveFunction, number> = {} as any;
   ALL_FUNCTIONS.forEach((fn) => {
     const p = profiles[fn];
-    compositeScores[fn] = p.usage * 1.0 + p.value * 1.0 + p.decisionPower * 0.8;
+    compositeScores[fn] = p.usage * 1.2 + p.value * 1.0 + p.decisionPower * 0.4;
   });
 
   // 主機能の複合スコアが2位に大差（1.3倍以上）をつけて突出している場合は、
@@ -310,8 +316,8 @@ export function evaluateMbtiResult(
   // Ne/Si/SeはdecisionPower初期値満点（50×0.8=40点換算）と価値フロアで
   // 総合力が底上げされているため、通常の1.3倍では主機能ロックが
   // 発動しやすい（INTP自認がNeロックでENTPに倒れる主因の一つ）。
-  // 底上げ分だけ閾値を1.45倍に厳しくする。
-  const lockThreshold = ['Ne', 'Si', 'Se'].includes(sortedComposites[0]) ? 1.45 : 1.3;
+  // 底上げ分だけ閾値を1.6倍に厳しくする。
+  const lockThreshold = ['Ne', 'Si', 'Se'].includes(sortedComposites[0]) ? 1.6 : 1.3;
   const lockedDominant: CognitiveFunction | null =
     compositeScores[sortedComposites[0]] >= compositeScores[sortedComposites[1]] * lockThreshold
       ? sortedComposites[0]
@@ -329,19 +335,21 @@ export function evaluateMbtiResult(
     let score = 0;
     // 主機能：日常使用度と価値が最も重視される
     score += compositeScores[stack.dominant] * 2.0;
-    // 補助機能：総合力に加え、欠損時の苦痛（painOnLoss）を健全に評価
+    // 補助機能：総合力に加え、欠損時の苦痛（painOnLoss）を評価する。
+    // 欠損痛は劣勢位置でも発火する（例：Ni主導のSe欠損痛がISTPの
+    // 補助痛として×1.4で効く）ため、補助総合力と同率にはしない。
     score += compositeScores[stack.auxiliary] * 1.4;
-    score += profiles[stack.auxiliary].painOnLoss * 1.4;
+    score += profiles[stack.auxiliary].painOnLoss * 1.0;
     // 第三機能：親和性（主×2.0・補助×1.4に対して重すぎると、
-    // 第三に強い機能を持つ別タイプへ引っ張られるため0.7に抑える（既存回答69件で回帰確認し、自認一致が最も改善した値））
-    score += compositeScores[stack.tertiary] * 0.7;
+    // 第三に強い機能を持つ別タイプへ引っ張られるため0.5に抑える）
+    score += compositeScores[stack.tertiary] * 0.5;
     // シャドウ位置（反対・批判）：主・補助ほどではないが、強い場合は
     // そのスタックの持ち主である傍証になるため小さく加点する
     // （例：LSIの強いTi/SeをISTJ側でも拾う）
     score += compositeScores[stack.opposing] * 0.15;
     score += compositeScores[stack.critical] * 0.15;
     // 劣勢機能：使用度が低く、かつ憧れ（aspiration）が高い場合に適度なボーナス
-    score += profiles[stack.inferior].aspiration * 0.6;
+    score += profiles[stack.inferior].aspiration * 1.0;
     score -= profiles[stack.inferior].usage * 0.4;
     // 盲点機能：決定権が低い場合に適合。
     // ただし知覚機能（特にNe/Si/Se）のdecisionPowerは初期値満点のため、
