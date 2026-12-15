@@ -320,7 +320,18 @@ export function evaluateMbtiResult(
   // 総合力が底上げされているため、通常の1.3倍では主機能ロックが
   // 発動しやすい（INTP自認がNeロックでENTPに倒れる主因の一つ）。
   // 底上げ分だけ閾値を1.6倍に厳しくする。
-  const lockThreshold = ['Ne', 'Si', 'Se'].includes(sortedComposites[0]) ? 1.6 : 1.3;
+  // NiはdecisionPowerフロアが14.7とNe/Si/Se（50）よりずっと低く、
+  // 総合力の底上げが小さい。1.3倍ではNi総合が1位でもロックされず、
+  // Te補助欠損痛の弱いNi主導がISTPに吸われていた（289・330行目）。
+  // Niだけ閾値を1.1倍に下げると、既存回答356行（重複除去266件・
+  // 自認146件）で反転は4件のみ、全てINTJ側への移動で自認一致59→62、
+  // INTJ自認11→14/28、他タイプ自認の一致は全て維持された。
+  const lockThreshold =
+    sortedComposites[0] === 'Ni'
+      ? 1.1
+      : ['Ne', 'Si', 'Se'].includes(sortedComposites[0])
+        ? 1.6
+        : 1.3;
   const lockedDominant: CognitiveFunction | null =
     compositeScores[sortedComposites[0]] >= compositeScores[sortedComposites[1]] * lockThreshold
       ? sortedComposites[0]
