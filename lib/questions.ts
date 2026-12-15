@@ -1476,8 +1476,8 @@ observationLog: 'DEEP_DIVE: Rushed Aversion from Pace/Sensory Comfort (Aux Se)'
 },
 {
 id: 'B',
-label: '焦ると頭が回らなくなって、どう戻せばいいか分からなくなるのがつらい',
-subLabel: '焦ると戻し方が分からなくなる',
+label: '理想と現実のギャップで焦って頭が回らなくなり、どう戻せばいいか分からなくなるのがつらい',
+subLabel: '理想とのギャップで戻し方が分からなくなる',
 functionImpacts: {},
 darlingComment: '考えが崩れる感じがつらいのね♡',
 observationLog: 'DEEP_DIVE: Rushed Aversion from Thought/Ideal Gap (Inferior Se)'
