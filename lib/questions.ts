@@ -1468,16 +1468,16 @@ description: 'ダーリンちゃんの深掘り：苦手さの中身が「ペー
 options: [
 {
 id: 'A',
-label: '自分のペースや心地よさを乱されるのが一番つらい。居心地のいい速さ・自分のやり方で、ゆったり進めたい',
-subLabel: 'マイペースと心地よさを守りたい',
+label: '温度や肌触りみたいな小さな不快にも敏感で、無理なペースにははっきりノーと言って、自分で調整できる心地よい速さで進めたい',
+subLabel: '心地よいペースを自分で守りたい',
 functionImpacts: {},
 darlingComment: '自分のペースを守りたいのね♡',
 observationLog: 'DEEP_DIVE: Rushed Aversion from Pace/Sensory Comfort (Aux Se)'
 },
 {
 id: 'B',
-label: '頭の中の考えがまとまらなくなるのがつらい。理想の進め方と現実のギャップで焦ってしまう',
-subLabel: '思考と理想が崩れる',
+label: '焦ると頭が回らなくなって、どう戻せばいいか分からなくなるのがつらい',
+subLabel: '焦ると戻し方が分からなくなる',
 functionImpacts: {},
 darlingComment: '考えが崩れる感じがつらいのね♡',
 observationLog: 'DEEP_DIVE: Rushed Aversion from Thought/Ideal Gap (Inferior Se)'
