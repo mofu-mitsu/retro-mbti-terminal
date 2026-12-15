@@ -810,6 +810,14 @@ export const ResultReport: React.FC<ResultReportProps> = ({
           <span>JSON</span>
         </button>
 
+        {/* ラボへの動線 */}
+        <a
+          href="https://mofu-mitsu.github.io/lab.html"
+          className="flex items-center gap-1.5 px-4 py-2.5 bg-[#fff] hover:bg-[#fff5f8] text-[#831843] border-2 border-[#f472b6] rounded-xl font-bold text-xs sm:text-sm shadow-[0_3px_0_0_#fbcfe8] active:translate-y-0.5 transition-all cursor-pointer"
+        >
+          <span>他の診断も見る（ラボ）</span>
+        </a>
+
         {/* 最初からもう一度 */}
         <button
           onClick={onRestart}
