@@ -185,6 +185,96 @@ options: [
 ]
 };
 
+// Q29系：主機能と補助機能が入れ替わるペア（INTJ⇔ENTJ等）が僅差で
+// 拮抗した時だけ出す、E/I拮抗の追加質問。
+// 「どっちが主か」を直接聞くのではなく、両方がぶつかった時に
+// どっちを捨てるかを聞く。自認に寄せる質問にはしないため、
+// 出題条件は判定スコアの拮抗のみ（mbtiLogic.getAxisConflictQuestion）。
+// 正の加点を正規化の分母に入れると既存回答の判定まで動くため、
+// Q05Fと同じくmbtiLogic側で分母（理論最大値）の計算から除外する。
+function axisConflictQuestion(
+  id: string,
+  aFn: 'Ni' | 'Ne' | 'Si' | 'Se' | 'Ti' | 'Te' | 'Fi' | 'Fe',
+  aLabel: string,
+  bFn: 'Ni' | 'Ne' | 'Si' | 'Se' | 'Ti' | 'Te' | 'Fi' | 'Fe',
+  bLabel: string
+): Question {
+  return {
+    id,
+    category: 'judgment',
+    categoryLabel: '深掘りインタビュー（ぶつかった時の優先順位）',
+    title: '最後にひとつだけ♡ 両方がぶつかった時、どっちを優先する？',
+    description: 'ダーリンちゃんの深掘り：主導権がどこに置かれているかを観測します。',
+    options: [
+      {
+        id: 'A',
+        label: aLabel,
+        functionImpacts: { [aFn]: { usage: 2, decisionPower: 3 }, [bFn]: { usage: -1 } },
+        darlingComment: 'そっちを捨てられないのね♡',
+        observationLog: `AXIS_CONFLICT: ${aFn} over ${bFn}`,
+      },
+      {
+        id: 'B',
+        label: bLabel,
+        functionImpacts: { [bFn]: { usage: 2, decisionPower: 3 }, [aFn]: { usage: -1 } },
+        darlingComment: 'そっちを優先するのね♡',
+        observationLog: `AXIS_CONFLICT: ${bFn} over ${aFn}`,
+      },
+    ],
+  };
+}
+
+export const AXIS_CONFLICT_QUESTIONS: Record<string, Question> = {
+  'Ni-Te': axisConflictQuestion(
+    'Q29NiTe', 'Ni',
+    '見通しは正しいと確信しているけど、効率が悪くて遠回りな方法を選ぶ',
+    'Te',
+    '効率はいいけど、自分の見通しとは少しずれる方法を選ぶ'
+  ),
+  'Ni-Fe': axisConflictQuestion(
+    'Q29NiFe', 'Ni',
+    '物事の意味や全体像の読みを優先して、場の空気は多少悪くなっても構わない',
+    'Fe',
+    '場の調和や人の気持ちを優先して、自分の読みは引っ込める'
+  ),
+  'Ti-Ne': axisConflictQuestion(
+    'Q29TiNe', 'Ti',
+    '可能性を広げる前に、まず仕組みや筋道を自分の頭で納得できる形に固める',
+    'Ne',
+    '筋道が固まり切らなくても、まず可能性や切り口を広げて試す'
+  ),
+  'Fi-Ne': axisConflictQuestion(
+    'Q29FiNe', 'Fi',
+    '新しい可能性より、自分の本心や大切にしたい価値に合っているかを優先する',
+    'Ne',
+    '本心が固まり切らなくても、新しい可能性や出会いに飛び込んでみる'
+  ),
+  'Si-Te': axisConflictQuestion(
+    'Q29SiTe', 'Si',
+    '効率が多少悪くても、慣れた手順と日常の安定を崩さない方を選ぶ',
+    'Te',
+    '慣れた手順を崩してでも、効率や成果が出る方法に組み替える'
+  ),
+  'Si-Fe': axisConflictQuestion(
+    'Q29SiFe', 'Si',
+    '場の空気が多少悪くなっても、日常の手順と安定した形を守る',
+    'Fe',
+    '日常の手順を崩してでも、場の調和や人の気持ちを優先する'
+  ),
+  'Ti-Se': axisConflictQuestion(
+    'Q29TiSe', 'Ti',
+    '現場が止まっても、仕組みを自分の頭で納得できるまで掘り下げる',
+    'Se',
+    '納得し切れなくても、現場の手応えを見ながらまず動く'
+  ),
+  'Fi-Se': axisConflictQuestion(
+    'Q29FiSe', 'Fi',
+    '今の体験や刺激より、自分の本心や美意識に合っているかを優先する',
+    'Se',
+    '本心が固まり切らなくても、今この瞬間の体験や刺激に飛び込む'
+  ),
+};
+
 export const QUESTIONS: Question[] = [
 // ==========================================
 //

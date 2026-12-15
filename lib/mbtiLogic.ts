@@ -1,5 +1,5 @@
 import { CognitiveFunction, FunctionProfile, MbtiResult, Question } from './types';
-import { QUESTIONS } from './questions';
+import { QUESTIONS, AXIS_CONFLICT_QUESTIONS } from './questions';
 
 export const TYPE_STACKS: Record<string, {
   name: string;
@@ -137,6 +137,12 @@ export function allQuestionsFlat(): Question[] {
       });
     }
   });
+  Object.values(AXIS_CONFLICT_QUESTIONS).forEach((q) => {
+    if (!seen.has(q.id)) {
+      seen.add(q.id);
+      out.push(q);
+    }
+  });
   return out;
 }
 
@@ -151,6 +157,9 @@ function effectiveQuestions(answers: Record<string, string>): Question[] {
     if (ans && q.followUps && q.followUps[ans]) {
       out.push(q.followUps[ans]!);
     }
+  });
+  Object.values(AXIS_CONFLICT_QUESTIONS).forEach((q) => {
+    if (answers[q.id]) out.push(q);
   });
   return out;
 }
@@ -218,7 +227,7 @@ export function calculateFunctionProfiles(
       // Q05Fは価値の振り分け専用の深掘り。正の加点を分母に入れると
       // 既存回答（深掘りなし）の正規化まで変わって判定が動くため除外する
       // （含めると自認一致45→42/104に悪化した）。
-      allQuestionsFlat().filter((q) => q.id !== 'Q05F').forEach((q) => {
+      allQuestionsFlat().filter((q) => q.id !== 'Q05F' && !q.id.startsWith('Q29')).forEach((q) => {
         let qMax = 0;
         q.options.forEach((o) => {
           const v = o.functionImpacts?.[fn]?.[dim];
@@ -264,7 +273,7 @@ function decisionPowerFloor(fn: CognitiveFunction): number {
     decisionPowerFloors = {} as Record<CognitiveFunction, number>;
     ALL_FUNCTIONS.forEach((f) => {
       let max = 5;
-      allQuestionsFlat().filter((q) => q.id !== 'Q05F').forEach((q) => {
+      allQuestionsFlat().filter((q) => q.id !== 'Q05F' && !q.id.startsWith('Q29')).forEach((q) => {
         let qMax = 0;
         q.options.forEach((o) => {
           const v = o.functionImpacts?.[f]?.decisionPower;
@@ -563,6 +572,40 @@ export function evaluateMbtiResult(
     typeRanking,
     scoreMargin
   };
+}
+
+/**
+ * E/I拮抗の追加質問（Q29系）を出すかどうかを判定する。
+ * 判定上位2タイプが主機能・補助機能の入れ替わりペア（INTJ⇔ENTJ等）で、
+ * スコア差が15以内の時だけ、そのペア用の質問を返す。
+ * 既存回答504件（重複除去）では104件（約21%）が該当した。
+ * 自認タイプは条件に使わない（自認に寄せる質問にしないため）。
+ * 既に回答済みの場合はその質問を返す（出題フローから消えないように）。
+ */
+export function getAxisConflictQuestion(
+  answers: Record<string, string>,
+  bonus: { Te?: number; Se?: number } = {}
+): Question | null {
+  const answered = Object.values(AXIS_CONFLICT_QUESTIONS).find((q) => answers[q.id]);
+  if (answered) return answered;
+
+  const profiles = calculateFunctionProfiles(answers, bonus);
+  const result = evaluateMbtiResult(profiles, answers, false);
+  const ranking = result.typeRanking ?? [];
+  if (ranking.length < 2) return null;
+
+  const [first, second] = ranking;
+  const firstStack = TYPE_STACKS[first.type];
+  const secondStack = TYPE_STACKS[second.type];
+  const isFlipPair =
+    firstStack.dominant === secondStack.auxiliary &&
+    firstStack.auxiliary === secondStack.dominant;
+  if (!isFlipPair) return null;
+  if ((result.scoreMargin ?? 999) > 15) return null;
+
+  const key = `${firstStack.dominant}-${firstStack.auxiliary}`;
+  const reverseKey = `${firstStack.auxiliary}-${firstStack.dominant}`;
+  return AXIS_CONFLICT_QUESTIONS[key] ?? AXIS_CONFLICT_QUESTIONS[reverseKey] ?? null;
 }
 
 function getAuxPainAnalysisText(type: string, aux: CognitiveFunction, score: number): string {

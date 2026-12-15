@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { QUESTIONS } from '../lib/questions';
-import { 
-  calculateFunctionProfiles, 
-  evaluateMbtiResult, 
-  parseSelfReportedType 
+import {
+  calculateFunctionProfiles,
+  evaluateMbtiResult,
+  getAxisConflictQuestion,
+  parseSelfReportedType
 } from '../lib/mbtiLogic';
 import { predictWithMachineLearning } from '../lib/mlModel';
 import { MbtiResult, MachineLearningPrediction, Question } from '../lib/types';
@@ -38,6 +39,17 @@ function buildFlow(answers: Record<string, string>): Question[] {
       out.push(q.followUps[a]!);
     }
   });
+  // E/I拮抗の追加質問（Q29系）: Q27以外の全問に回答済みで、判定上位2タイプが
+  // 主・補助の入れ替わりペアで僅差の時だけ、Q27の直前に1問差し込む
+  const nonQ27 = out.filter((q) => q.id !== 'Q27');
+  if (nonQ27.every((q) => answers[q.id])) {
+    const conflictQ = getAxisConflictQuestion(answers);
+    if (conflictQ && !out.some((q) => q.id === conflictQ.id)) {
+      const q27Pos = out.findIndex((q) => q.id === 'Q27');
+      if (q27Pos >= 0) out.splice(q27Pos, 0, conflictQ);
+      else out.push(conflictQ);
+    }
+  }
   // Q22（現在の状態）は、欠損痛の候補が出そろった後＝ダーリンちゃん質問（Q27）の直前へ移動
   const q22Idx = out.findIndex((q) => q.id === 'Q22');
   const q27Idx = out.findIndex((q) => q.id === 'Q27');
