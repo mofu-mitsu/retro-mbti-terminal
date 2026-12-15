@@ -229,7 +229,14 @@ export function calculateFunctionProfiles(
   ALL_FUNCTIONS.forEach((fn) => {
     const p = initialProfiles[fn];
     DIMS.forEach((dim) => {
-      const max = maxima[fn][dim];
+      let max = maxima[fn][dim];
+      // value次元は加点機会の格差が大きい（Ne/Siは2問・理論最大25、
+      // Te/Feは7問・52〜64）。そのまま正規化するとQ05でNeを選ぶだけで
+      // 価値が+24跳ね、1問の価値表明が主機能級の重みを持ってしまう。
+      // 分母に下限40を設けて跳ね幅を均す（Ne/SiのQ05は+24→+15）。
+      // 既存回答252件（重複除去189件）で回帰確認し、下限40が
+      // 自認一致・INTP自認スライス・56行目ISTJ判定のバランスで最良だった。
+      if (dim === 'value') max = Math.max(max, 40);
       if (max > 0) {
         (p as any)[dim] = Math.round(((p as any)[dim] / max) * 50 * 10) / 10;
       }
@@ -239,6 +246,34 @@ export function calculateFunctionProfiles(
   return initialProfiles;
 }
 
+
+/**
+ * decisionPowerの初期値フロア（無回答でも残る正規化後の値）。
+ * Ne/Si/SeはdecisionPowerの加点機会がゼロのため初期値5がそのまま
+ * 満点50になり、Niも14.7と高い。これをそのまま盲点ペナルティに使うと、
+ * Se盲点のINTP/INFPが常時-30点、Ne盲点のISTP/ISFPも常時-30点を食らう。
+ * ペナルティはフロアを上回った分（＝実際に決定権として使われている分）
+ * だけに掛けることで、知覚機能の初期値満点を除外する。
+ */
+let decisionPowerFloors: Record<CognitiveFunction, number> | null = null;
+function decisionPowerFloor(fn: CognitiveFunction): number {
+  if (!decisionPowerFloors) {
+    decisionPowerFloors = {} as Record<CognitiveFunction, number>;
+    ALL_FUNCTIONS.forEach((f) => {
+      let max = 5;
+      allQuestionsFlat().forEach((q) => {
+        let qMax = 0;
+        q.options.forEach((o) => {
+          const v = o.functionImpacts?.[f]?.decisionPower;
+          if (v && v > qMax) qMax = v;
+        });
+        max += qMax * 3;
+      });
+      decisionPowerFloors![f] = (5 / max) * 50;
+    });
+  }
+  return decisionPowerFloors[fn];
+}
 
 /**
  * 総合スコア算出と16タイプ判定・ジャンパー判定（全タイプ平等アルゴリズム）
@@ -272,8 +307,13 @@ export function evaluateMbtiResult(
   const sortedComposites = [...ALL_FUNCTIONS].sort(
     (a, b) => compositeScores[b] - compositeScores[a]
   );
+  // Ne/Si/SeはdecisionPower初期値満点（50×0.8=40点換算）と価値フロアで
+  // 総合力が底上げされているため、通常の1.3倍では主機能ロックが
+  // 発動しやすい（INTP自認がNeロックでENTPに倒れる主因の一つ）。
+  // 底上げ分だけ閾値を1.45倍に厳しくする。
+  const lockThreshold = ['Ne', 'Si', 'Se'].includes(sortedComposites[0]) ? 1.45 : 1.3;
   const lockedDominant: CognitiveFunction | null =
-    compositeScores[sortedComposites[0]] >= compositeScores[sortedComposites[1]] * 1.3
+    compositeScores[sortedComposites[0]] >= compositeScores[sortedComposites[1]] * lockThreshold
       ? sortedComposites[0]
       : null;
 
@@ -303,8 +343,11 @@ export function evaluateMbtiResult(
     // 劣勢機能：使用度が低く、かつ憧れ（aspiration）が高い場合に適度なボーナス
     score += profiles[stack.inferior].aspiration * 0.6;
     score -= profiles[stack.inferior].usage * 0.4;
-    // 盲点機能：決定権が低い場合に適合
-    score -= profiles[stack.blindspot].decisionPower * 0.6;
+    // 盲点機能：決定権が低い場合に適合。
+    // ただし知覚機能（特にNe/Si/Se）のdecisionPowerは初期値満点のため、
+    // フロア超過分だけをペナルティ対象にする（decisionPowerFloor参照）
+    score -=
+      Math.max(0, profiles[stack.blindspot].decisionPower - decisionPowerFloor(stack.blindspot)) * 0.6;
     // 劣勢Fi（ExTJ）：Fiの欠損痛は補助機能だけでなく劣勢・暗示の位置でも発火する
     // （弱いのに欠けると痛い）。Fi痛を補助位置の評価（×1.4）とは別軸で微加点する
     if (stack.inferior === 'Fi') {
@@ -391,11 +434,15 @@ export function evaluateMbtiResult(
     analysisText: auxPainText
   };
 
-  // 実測盲点：価値（value）と決定権（decisionPower）の合計が最も低い機能を、本人の盲点として読む
+  // 実測盲点：価値（value）と決定権（decisionPower）の合計が最も低い機能を、本人の盲点として読む。
+  // 決定権は初期値フロア超過分だけ数える（Ne/Si/Seの満点50で盲点候補から外れる歪み防止）
   const measuredBlindspot = (Object.keys(profiles) as CognitiveFunction[]).reduce(
     (lowest, fn) => {
-      const score = profiles[fn].value + profiles[fn].decisionPower;
-      const lowestScore = profiles[lowest].value + profiles[lowest].decisionPower;
+      const score =
+        profiles[fn].value + Math.max(0, profiles[fn].decisionPower - decisionPowerFloor(fn));
+      const lowestScore =
+        profiles[lowest].value +
+        Math.max(0, profiles[lowest].decisionPower - decisionPowerFloor(lowest));
       if (score < lowestScore) return fn;
       if (score === lowestScore && profiles[fn].decisionPower < profiles[lowest].decisionPower) return fn;
       return lowest;
