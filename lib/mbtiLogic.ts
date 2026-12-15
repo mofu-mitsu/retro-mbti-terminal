@@ -323,6 +323,23 @@ export function evaluateMbtiResult(
       ? sortedComposites[0]
       : null;
 
+  // Q18/Q19（急かされる作業テストとその感想）由来のSe欠損痛は、
+  // 文面自体が劣勢Seの苦手・消耗を聞いているため、補助Se（ISFP/ISTP）の
+  // 証拠として満額カウントしない。補助痛評価からは除外し、劣勢Se側で
+  // 別軸評価する（下記）。これをしないとNi主導・INFPの劣勢Seの痛みが
+  // ISTP/ISFPの補助痛に転用されて吸われる（166・111行目、INFP自認0/12）。
+  let sePainFromRushedTask = 0;
+  effectiveQuestions(answers).forEach((q) => {
+    if (q.id !== 'Q18' && q.id !== 'Q19') return;
+    const opt = q.options.find((o) => o.id === answers[q.id]);
+    const pain = opt?.functionImpacts?.Se?.painOnLoss;
+    if (pain) sePainFromRushedTask += pain * 4; // painOnLossは×4で集計される
+  });
+  const auxiliaryPain = (fn: CognitiveFunction): number =>
+    fn === 'Se'
+      ? Math.max(0, profiles.Se.painOnLoss - sePainFromRushedTask)
+      : profiles[fn].painOnLoss;
+
   // 16タイプのスタック適合度を平等に計算
   let bestType = 'INTJ';
   let bestScore = -9999;
@@ -339,7 +356,7 @@ export function evaluateMbtiResult(
     // 欠損痛は劣勢位置でも発火する（例：Ni主導のSe欠損痛がISTPの
     // 補助痛として×1.4で効く）ため、補助総合力と同率にはしない。
     score += compositeScores[stack.auxiliary] * 1.4;
-    score += profiles[stack.auxiliary].painOnLoss * 1.0;
+    score += auxiliaryPain(stack.auxiliary) * 1.0;
     // 第三機能：親和性（主×2.0・補助×1.4に対して重すぎると、
     // 第三に強い機能を持つ別タイプへ引っ張られるため0.5に抑える）
     score += compositeScores[stack.tertiary] * 0.5;
@@ -360,6 +377,14 @@ export function evaluateMbtiResult(
     // （弱いのに欠けると痛い）。Fi痛を補助位置の評価（×1.4）とは別軸で微加点する
     if (stack.inferior === 'Fi') {
       score += profiles.Fi.painOnLoss * 0.3;
+    }
+    // 劣勢Se（INxJ）：Seの欠損痛も劣勢位置で発火する（急かされる作業への
+    // 消耗など）。Fi劣勢と同じ原則で、補助位置の評価とは別軸で微加点する。
+    // 既存回答252件（重複除去189件・自認99件）で回帰確認し、
+    // Q18/Q19除外と合わせて自認一致40→44、INFP自認0→3/12、
+    // 166行目INFJ1位、ENTP自認5/7・56行目ISTJ維持。
+    if (stack.inferior === 'Se') {
+      score += profiles.Se.painOnLoss * 0.3;
     }
 
     stackScores.push({ type: typeKey, score });
