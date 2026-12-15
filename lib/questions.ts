@@ -47,7 +47,7 @@ options: [
 { id: 'E', label: '仕組みや理屈の細かい整合性。結果が合っていれば、途中の理屈はどうでもいい', functionImpacts: {}, darlingComment: '理屈の整合性は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Ti' },
 { id: 'F', label: '成果や効率、形に残すこと。数字や結果が全てだとは思えない', functionImpacts: {}, darlingComment: '成果と効率は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Te' },
 { id: 'G', label: '自分の本心や好き嫌い。感情は判断の材料にならない', functionImpacts: {}, darlingComment: '自分の本心は材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fi' },
-{ id: 'H', label: '周囲への配慮や同調すること。配慮で判断は変わらないし、愛想やお気持ちのやり取りの作法も、意味が分からないし価値を感じない', functionImpacts: {}, darlingComment: '配慮もお気持ちの作法も、材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fe' }
+{ id: 'H', label: '周囲への配慮や同調すること。配慮で判断は変わらないし、愛想や、悪くないのに「すみません」と謝るようなお気持ちの作法も、意味が分からないし価値を感じない', functionImpacts: {}, darlingComment: '配慮もお気持ちの作法も、材料に入らないのね♡', observationLog: 'BLINDSPOT_SELF: Fe' }
 ]
 };
 
