@@ -307,7 +307,7 @@ export const PAIN_STATE_DESCRIPTIONS: Record<string, string> = {
   Ti: '理由や仕組みを考える力はあるのに、「そういう決まりだから」と、理解する機会そのものを封じられてしまうこと',
   Te: '計画や段取りは頭の中でできているのに、現実の方が散らかったままで、なかなか形にしていけないこと',
   Fi: '好き嫌いの感覚は確かにあるのに、自分の本心が何なのかだけが掴めなくなってしまうこと',
-  Fe: '人の気持ちや場の空気は読めるのに、周囲と心を通わせることができず、和の輪から外れてしまうこと',
+  Fe: '人の気持ちや配慮の作法は分かるのに、周囲と心を通わせることができず、和の輪から外れてしまうこと',
 };
 
 export const QUESTIONS: Question[] = [
@@ -534,7 +534,7 @@ observationLog: 'PAIN_VULNERABILITY: Loss of Core Personal Valuing'
 },
 {
 id: 'H',
-label: '：人の気持ちや場の空気は読めるのに、周囲と心を通わせることができず、和の輪から外れてしまうこと',
+label: '：人の気持ちや配慮の作法は分かるのに、周囲と心を通わせることができず、和の輪から外れてしまうこと',
 functionImpacts: { Fe: { painOnLoss: 4, value: 1}},
 darlingComment: '人との繋がりや温もりのパイプが切れて凍える感覚……切ないわね♡',
 observationLog: 'PAIN_VULNERABILITY: Loss of Emotional & Social Connection'
