@@ -126,6 +126,9 @@ options: [
 // MBTIのTi（対象の内側を掘って自分の納得で完結）と、ソシオ−Ti-p的な
 // 「全体の整合・矛盾検出」（実態はNiの違和感＋Teの検証＝Tiの模倣）を分ける。
 // INTPとLII（MBTIではINTJ）の分離が目的。B・CではQ13本体で付いたTi点を一部打ち消す。
+// Ti価値は加点機会が3か所しかなくQ05-E等で天井近くまで跳ねるため、
+// 深掘りでTi模倣と分かった場合は使用・決定権だけでなく価値も引く
+// （Q13F/Q26F共通。既存回答回帰で全体一致を維持する中程度の幅）。
 const TI_PROBE_QUESTION: Question = {
 id: 'Q13F',
 category: 'jumper_probe',
@@ -134,10 +137,10 @@ title: 'その「仕組みを理解したい」気持ち、もう少しだけ掘
 description: 'ダーリンちゃんの深掘り：「理解したい」の中身そのものを観測します。',
 options: [
 { id: 'A', label: '対象そのものの内側を掘り下げて、「なぜそう動くのか」を自分の頭で納得したい。納得できれば、外に使わなくても自分の中で完結する', functionImpacts: { Ti: { usage: 3, decisionPower: 2 } }, darlingComment: '対象の内側に潜って、自分の納得で完結するのね♡', observationLog: 'TI_PROBE: Inner Mechanism Comprehension (Ti proper)' },
-{ id: 'B', label: '個々の仕組みそのものより、全体の中で矛盾がないか、前提が正しいかが気になる。「なんかおかしい」という違和感が先に来て、後から検証が追いつく感じ', functionImpacts: { Ni: { usage: 3 }, Te: { value: 2 }, Ti: { usage: -2 } }, darlingComment: '違和感が先で、検証が後。……ふふ、面白い動き方ね♡', observationLog: 'TI_PROBE: Global Coherence Check (Ni+Te, Ti-like surface)' },
-{ id: 'C', label: '理解すること自体が目的ではなく、それを使って現実を改善したり、成果に結びつけられるかが大事', functionImpacts: { Te: { usage: 3, decisionPower: 2 }, Ti: { usage: -1 } }, darlingComment: '理解は手段で、ゴールは現実を動かすことなのね♡', observationLog: 'TI_PROBE: Understanding for Application (Te)' },
+{ id: 'B', label: '個々の仕組みそのものより、全体の中で矛盾がないか、前提が正しいかが気になる。「なんかおかしい」という違和感が先に来て、後から検証が追いつく感じ', functionImpacts: { Ni: { usage: 3 }, Te: { value: 2 }, Ti: { usage: -2, value: -2 } }, darlingComment: '違和感が先で、検証が後。……ふふ、面白い動き方ね♡', observationLog: 'TI_PROBE: Global Coherence Check (Ni+Te, Ti-like surface)' },
+{ id: 'C', label: '理解すること自体が目的ではなく、それを使って現実を改善したり、成果に結びつけられるかが大事', functionImpacts: { Te: { usage: 3, decisionPower: 2 }, Ti: { usage: -1, value: -1 } }, darlingComment: '理解は手段で、ゴールは現実を動かすことなのね♡', observationLog: 'TI_PROBE: Understanding for Application (Te)' },
 { id: 'D', label: '理屈の正しさより、自分の感覚や好き嫌いに合っているか、心が納得するかを確かめたい', functionImpacts: { Fi: { usage: 2, decisionPower: 2 } }, darlingComment: '頭の納得より、心の納得が先なのね♡', observationLog: 'TI_PROBE: Personal Resonance Check (Fi)' },
-{ id: 'E', label: '理解したいのは、決まりや手順として整えて、長く運用・維持できる形にするため。例外なく同じ基準で回り続ける状態にできて、はじめて落ち着く', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 1 }, Ti: { usage: -2 } }, darlingComment: '理解の先に、決まりとして回し続ける形があるのね♡', observationLog: 'TI_PROBE: Understanding to Codify and Maintain (Si+Te, +Ti-p surface)' }
+{ id: 'E', label: '理解したいのは、決まりや手順として整えて、長く運用・維持できる形にするため。例外なく同じ基準で回り続ける状態にできて、はじめて落ち着く', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 1 }, Ti: { usage: -2, value: -3 } }, darlingComment: '理解の先に、決まりとして回し続ける形があるのね♡', observationLog: 'TI_PROBE: Understanding to Codify and Maintain (Si+Te, +Ti-p surface)' }
 ]
 };
 
@@ -153,9 +156,9 @@ title: 'その「筋が通っている」って、もう少しだけ掘らせて
 description: 'ダーリンちゃんの深掘り：「矛盾がない」を拠り所にする理由そのものを観測します。',
 options: [
 { id: 'A', label: '自分の中で腑に落ちて納得できること。理由が自分の頭で通れば、誰かに使わせなくても自分の中で完結する', functionImpacts: { Ti: { usage: 2, decisionPower: 2 } }, darlingComment: '自分の納得で完結するのが拠り所なのね♡', observationLog: 'AXIS_PROBE: Inner Conviction (Ti proper)' },
-{ id: 'B', label: '全体の中で矛盾がなく、前提が正しいこと。「なんかおかしい」という違和感が残ると、決められない', functionImpacts: { Ni: { usage: 2 }, Te: { value: 1 }, Ti: { usage: -1, decisionPower: -1 } }, darlingComment: '違和感が残ると決められないのね。全体の整合が拠り所だ♡', observationLog: 'AXIS_PROBE: Global Coherence (Ni+Te, Ti-like surface)' },
-{ id: 'C', label: '決まり・手順・役割として定まっていて、例外や逸脱なく運用・維持できること。決まっているのに守られない、基準が人によって違う状態が一番落ち着かない', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 2 }, Ti: { usage: -2, decisionPower: -2 } }, darlingComment: '決まりが守られて回ることが拠り所なのね♡', observationLog: 'AXIS_PROBE: Rules Maintained as Rules (Si+Te, +Ti-p surface)' },
-{ id: 'D', label: '筋が通っていること自体より、それで現実にうまくいって成果が出ること', functionImpacts: { Te: { usage: 3, decisionPower: 1 }, Ti: { usage: -1 } }, darlingComment: '最後は現実にうまくいくかどうかが拠り所なのね♡', observationLog: 'AXIS_PROBE: Real-World Result (Te)' }
+{ id: 'B', label: '全体の中で矛盾がなく、前提が正しいこと。「なんかおかしい」という違和感が残ると、決められない', functionImpacts: { Ni: { usage: 2 }, Te: { value: 1 }, Ti: { usage: -1, decisionPower: -1, value: -2 } }, darlingComment: '違和感が残ると決められないのね。全体の整合が拠り所だ♡', observationLog: 'AXIS_PROBE: Global Coherence (Ni+Te, Ti-like surface)' },
+{ id: 'C', label: '決まり・手順・役割として定まっていて、例外や逸脱なく運用・維持できること。決まっているのに守られない、基準が人によって違う状態が一番落ち着かない', functionImpacts: { Si: { usage: 2 }, Te: { usage: 2, decisionPower: 2 }, Ti: { usage: -2, decisionPower: -2, value: -3 } }, darlingComment: '決まりが守られて回ることが拠り所なのね♡', observationLog: 'AXIS_PROBE: Rules Maintained as Rules (Si+Te, +Ti-p surface)' },
+{ id: 'D', label: '筋が通っていること自体より、それで現実にうまくいって成果が出ること', functionImpacts: { Te: { usage: 3, decisionPower: 1 }, Ti: { usage: -1, value: -1 } }, darlingComment: '最後は現実にうまくいくかどうかが拠り所なのね♡', observationLog: 'AXIS_PROBE: Real-World Result (Te)' }
 ]
 };
 
