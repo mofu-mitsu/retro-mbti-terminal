@@ -1269,7 +1269,15 @@ options: [
 {
 id: 'A',
 label: '気まずい空気が単純に苦手。みんなのためというより、自分の居心地のためでもある',
-functionImpacts: { Se: { usage: 2 }, Fi: { usage: 2 } },
+// Q17-C本体のFe（usage3/decision2）は「場を和ませる」行動への暫定加点。
+// 動機が自分の居心地ならFi寄りなので、ここでFeを全額戻してFiへ振る。
+// C+A合計はFi usage4/decision3・Se usage3・Fe 0となり、
+// Q17-B（Fi usage4/decision3）と釣り合う。
+// 既存回答255行（重複除去195件・自認103件）で回帰確認し、
+// 自認一致44→45、ENTP自認5/7・INTP自認のENTP判定1件・56行目ISTJ維持。
+// ISFP自認一致は3/14のまま（漏れ先との差が大きく1設問では反転しない）だが、
+// F3-A選択者のISFPスコアは上がり、Fe側タイプとの差は縮む。
+functionImpacts: { Se: { usage: 2 }, Fi: { usage: 4, decisionPower: 3 }, Fe: { usage: -3, decisionPower: -2 } },
 darlingComment: '自分の居心地のためって、正直で好きよ♡',
 observationLog: 'DEEP_DIVE: Mood Regulation for Own Comfort'
 },
