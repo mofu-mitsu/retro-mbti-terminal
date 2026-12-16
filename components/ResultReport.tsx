@@ -49,7 +49,7 @@ export const ResultReport: React.FC<ResultReportProps> = ({
   const [sharedToast, setSharedToast] = useState(false);
   const [isExportingImage, setIsExportingImage] = useState(false);
   const [exportedImage, setExportedImage] = useState<string | null>(null);
-  const [userRating, setUserRating] = useState<string>('合致している');
+  const [userRating, setUserRating] = useState<string>('');
   const [ratingSubmitted, setRatingSubmitted] = useState(false);
 
   const reportCardRef = useRef<HTMLDivElement>(null);
