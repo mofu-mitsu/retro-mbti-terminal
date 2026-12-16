@@ -458,6 +458,12 @@ export const ResultReport: React.FC<ResultReportProps> = ({
             </span>
           </div>
 
+          <p className="text-[10px] text-[#9d174d] leading-relaxed">
+            ※ Ni・Feなどの記号は認知機能の略号です（N=直観、S=感覚、T=思考、F=感情／i=内向、e=外向）。
+            使用=普段どれくらい使うか、価値=どれくらい大事に思うか、決定権=最後の判断をどれくらい任せるか、
+            欠損痛=その機能が使えない場面で感じる苦痛の強さです。
+          </p>
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {functionsList.map((fn) => {
               const p = result.profiles[fn];
