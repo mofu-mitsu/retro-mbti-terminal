@@ -828,6 +828,31 @@ export const ResultReport: React.FC<ResultReportProps> = ({
         </button>
       </div>
 
+      {/* 楽天アフィリエイト（PR） */}
+      <div className="bg-[#fff9fb] border border-[#fbcfe8] rounded-xl p-3 text-center space-y-2 max-w-md mx-auto">
+        <p className="text-[10px] font-mono font-bold text-[#9d174d]">PR</p>
+        <p className="text-xs text-[#831843] font-medium">
+          おすすめ♡ あなたのタイプの香り、16タイプ別MBTI香水
+        </p>
+        <a
+          href="https://hb.afl.rakuten.co.jp/ichiba/56c1fefb.14a86007.56c1fefc.48cd5628/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fapm24%2Fpinkof_mbti%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9"
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          style={{ wordWrap: 'break-word' }}
+          className="inline-block"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://hbb.afl.rakuten.co.jp/hgb/56c1fefb.14a86007.56c1fefc.48cd5628/?me_id=1231650&item_id=10005428&pc=https%3A%2F%2Fimage.rakuten.co.jp%2Fapm24%2Fcabinet%2Fpinkof%2Fmbti_perfume%2Fmbti_th3.jpg%3F_ex%3D240x240&s=240x240&t=pict"
+            alt="16タイプ別MBTI香水 PINK OF MBTI パフューム"
+            width={240}
+            height={240}
+            style={{ margin: '2px' }}
+            className="rounded-lg mx-auto"
+          />
+        </a>
+      </div>
+
       {/* トースト表示 */}
       {sharedToast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#831843] text-white text-xs px-4 py-2 rounded-full shadow-lg z-50 animate-bounce">
