@@ -18,8 +18,11 @@ import { Question} from './types';
 // - Fe = 社会的規範・礼儀・感謝・みんなの気持ち。共感（わかる〜）はFi共鳴と区別する。
 // - Te = 外的秩序・公平・客観的評価基準・規律・計画・配置・資源配分・実行（T1/T3/T8を広く含む）。
 // 「効率的に機能するか」「事実そのものへの着目」はソシオの外向論理に寄るので、文面の軸にはしない。
-// - Ne = 外の世界の物事・出来事に可能性を見出し、アイデアを外へ広げていくこと（ブレインストーミング）。
-// 物や人の内面に潜む潜在的可能性を見抜くのはソシオNeの像なので軸にしない。
+// - Ne = マジカルバナナ式の連想発散。頭に湧いたアイデアを即座に口や体で外に出す
+// アウトプット型（多弁・多動・衝動性として観察できる）で測る（2026-12-21 みつき整理）。
+// 「可能性が開かれていると嬉しい」受け身側は暗示Neの出方で、主導Neと混同しない
+// （Q03F分岐で使用・価値を下げる）。物や人の内面に潜む潜在的可能性を見抜くのは
+// ソシオNeの像なので軸にしない。
 // - Ni = 無意識のイメージやテーマ、つながりを結びつけて新しい視点に収束すること（幻視）。
 // 時間軸・未来予測はMBTIのNiの必須要素ではないので、文面の軸にしない。
 // - Se = 今この瞬間を五感で「体験」すること（心地よさ・質感・今の欲求を含む）。
@@ -331,8 +334,8 @@ observationLog: 'PERCEPTION_VECTOR: Convergence & Pattern Insight'
 },
 {
 id: 'B',
-label: '目の前の物事や出来事から、「こんな可能性もある」「別の切り口ならどうか」とアイデアや関連性を次々に広げる',
-subLabel: '連想ゲームのように発想を飛ばし、多様な選択肢を楽しむ',
+label: '目の前の物事や出来事から、連想が次々に飛んで「こんな可能性もある」「別の切り口ならどうか」とつい口に出して広げてしまう',
+subLabel: 'マジカルバナナ式に自分から連想を飛ばし、話や考えを次々に広げていく',
 functionImpacts: { Ne: { usage: 3}},
 darlingComment: '可能性を広げまくるタイプね。頭の中がアイデアで忙しそう♡',
 observationLog: 'PERCEPTION_VECTOR: Divergence & Novel Possibilities'
@@ -423,7 +426,7 @@ observationLog: 'PRIMARY_TALENT: Holistic Intuition & Future Sight'
 },
 {
 id: 'B',
-label: '既存の枠にとらわれず、「新しいアイデアや斬新な組み合わせ」を無限に生み出すこと',
+label: '既存の枠にとらわれず、連想が次々に飛んで「新しいアイデアや斬新な組み合わせ」が湧き、つい口や体で外に出して広げてしまうこと',
 functionImpacts: { Ne: { usage: 4}},
 darlingComment: 'ひらめきの泉ね。退屈知らずの脳みそだわ♡',
 observationLog: 'PRIMARY_TALENT: Idea Generation & Brainstorming'
@@ -470,7 +473,48 @@ functionImpacts: { Fe: { usage: 4}},
 darlingComment: '人間関係の和と礼節を大切にする優しさ。周囲へのアンテナが鋭いのね♡',
 observationLog: 'PRIMARY_TALENT: Social Propriety & Interpersonal Facilitation'
 }
+],
+// Ne分岐（2026-12-21 案A）: Q03-Bを選んだ人だけに、アイデアの湧き方を聞く。
+// 主導・補助Neは「自分で湧いて外に出る」アウトプット型（マジカルバナナ式の連想発散）。
+// 暗示Neは「触れると広がる／閉ざされると開きたくなる」受け身側で、
+// ISFP等のスタックにNeが入っていない以上、使用も価値も下げて主導Neに見せない。
+// Aは加点なし、B/Cは負の加点のみにすることで、正規化の分母（理論最大値）を
+// 変えず、既存回答の判定を動かさない。
+followUps: {
+B: {
+id: 'Q03F',
+category: 'perception',
+categoryLabel: '深掘りインタビュー（アイデアの湧き方）',
+title: 'そのアイデアの湧き方は、どっちに近いですか？',
+description: 'ダーリンちゃんの深掘り：連想が自分から湧いて外に出るのか、外からの刺激で広がるのかを観測します。',
+options: [
+{
+id: 'A',
+label: '放っておいても連想が次々に飛んで、つい口に出したり試したりしてしまう。周りが付いてこれないことがある',
+subLabel: '自分で湧く・アウトプット型の連想発散',
+functionImpacts: {},
+darlingComment: '自分から湧いて止まらないのね。本物の発散型だわ♡',
+observationLog: 'NE_BRANCH: Self-Generating Output Ne'
+},
+{
+id: 'B',
+label: '人の話や新しいものに触れると広がる。自分一人だとそこまで湧かない',
+subLabel: '触れると広がる・受け取る側の広がり',
+functionImpacts: { Ne: { usage: -3, value: -2 } },
+darlingComment: '刺激をもらうと広がるのね。湧くというより、開く感じかしら♡',
+observationLog: 'NE_BRANCH: Stimulus-Driven Expansion (suggestive-like)'
+},
+{
+id: 'C',
+label: '決めつけられたり選択肢を閉ざされると、開きたくなる。普段から次々に湧くわけではない',
+subLabel: '閉ざされると開きたくなる・反発側の広がり',
+functionImpacts: { Ne: { usage: -3, value: -2, painOnLoss: 2 } },
+darlingComment: '閉ざされると開きたくなるのね。自由を奪われるのが嫌なのね♡',
+observationLog: 'NE_BRANCH: Reactance to Closed Options (suggestive-like)'
+}
 ]
+}
+}
 },
 
 // ==========================================
@@ -561,7 +605,7 @@ observationLog: 'CORE_VALUE: Vision & Meaning'
 },
 {
 id: 'B',
-label: 'いつでも新しい可能性や選択肢が開かれていること。自由に発想できる余地',
+label: '自分から連想を次々に飛ばして、新しい可能性や選択肢を広げていけること。自由に発想して外に出せる余地',
 functionImpacts: { Ne: { value: 4}},
 darlingComment: '可能性が開けてること自体が大事なのね♡',
 observationLog: 'CORE_VALUE: Open Possibilities'
@@ -1195,8 +1239,8 @@ observationLog: 'SYSTEM_RESPONSE: Teleological Essence Convergence'
 },
 {
 id: 'D',
-label: 'ガチガチのルールや効率で縛るより、「もっとワクワクする別のやり方や、みんなが心地よく動ける工夫」を自由に発想したくなる',
-subLabel: '既存の枠を飛び越えたアイデアや、関わる人の心地よさを優先する',
+label: 'ガチガチのルールや効率で縛るより、「もっとワクワクする別のやり方」を自分で次々に思いついて、つい口に出して広げたくなる。みんなが心地よく動ける工夫も一緒に湧いてくる',
+subLabel: '自分から連想を飛ばして既存の枠を飛び越え、関わる人の心地よさも大事にする',
 functionImpacts: { Ne: { usage: 3}, Fi: { usage: 2}},
 darlingComment: '効率化よりワクワクと心地よさ！発想が自由で楽しそうね♡',
 observationLog: 'SYSTEM_RESPONSE: Divergent Reframing & Human Comfort'
@@ -1323,7 +1367,7 @@ observationLog: 'RELATION_LENS: Social Propriety & Normative Responsibility'
 id: 'B',
 label: '「わかる〜！それ私も似たようなことあって…」と自分の経験や感性に引き寄せて共感したり、逆に価値観に合わない人とは静かに距離を取る',
 subLabel: '自分の心の経験と重なる共鳴、または個人的な好き嫌いの境界線',
-functionImpacts: { Fi: { usage: 4, decisionPower: 3}, Ne: { usage: 1}},
+functionImpacts: { Fi: { usage: 4, decisionPower: 3}},
 darlingComment: '自分の心と重ねて「わかる〜！」って共鳴するのね。素直で純粋な感性だわ♡',
 observationLog: 'RELATION_LENS: Personal Resonance & Selective Boundary'
 },
