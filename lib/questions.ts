@@ -15,6 +15,9 @@ import { Question} from './types';
 // Ti設問を選んだ層の深掘り（Q02F/Q13F/Q26F）で分離し、Ti点を引いてSi/Teへ振る。
 // （LSI-DがMBTIではISTJに寄る、というみつきの整理に基づく）
 // - Fi = 個人的な好き嫌い・心地よさ。関係性の倫理（ソシオFi）は入れない。
+// Q10-GのFi憧れは、ソシオFe動員に寄せすぎず「自分の好きなもの・気持ちが
+// よく分からない」実感（Fi劣勢側）で書く。Fi主導（Q03-G）には「自分は自分、
+// 他人は他人」という意識と互いの個性・ペースの尊重を入れる（2026-12-21 みつき確定）。
 // - Fe = 社会的規範・礼儀・感謝・みんなの気持ち。共感（わかる〜）はFi共鳴と区別する。
 // - Te = 外的秩序・公平・客観的評価基準・規律・計画・配置・資源配分・実行（T1/T3/T8を広く含む）。
 // 「効率的に機能するか」「事実そのものへの着目」はソシオの外向論理に寄るので、文面の軸にはしない。
@@ -31,6 +34,9 @@ import { Question} from './types';
 // 手先の器用さ・細かい作業の得意さも、五感と体の感覚で今を扱う力としてSe使用で拾う
 // （MBTI SeとソシオSi＝感覚の快適さ・体の感覚の共通部分。2026-12-21 みつき追加指示）。
 // 現実へ働きかける意志・支配・衝動性はソシオSeの像なので軸にしない（Myers & Briggs FoundationのSeは Experiencing）。
+// Q10-DのSe憧れは五感で謳歌する方向ではなく、Si動員（緊張しやすく感覚を
+// 後回し・極端にしがち）と共通する「細部まで見て体の感覚や今の状態に気づき、
+// 無理なく整えたい」方向で書く（2026-12-21 みつき確定文面）。
 // 無駄の「発見」はTi寄り、「改善・実行」はTe。
 // 3. ジャンパー判定は記事「ジャンパー型について語る」の定義に従う:
 // 主機能→第三機能の直通があり、かつ補助機能が使えないことへの「痛み」がある場合のみジャンパー。
@@ -465,7 +471,7 @@ observationLog: 'PRIMARY_TALENT: Systematic Execution, Order & Fair Criteria'
 },
 {
 id: 'G',
-label: '周囲の空気に流されず、自分の気持ちに正直に、好きなものや心地よいと感じるものを選ぶこと',
+label: '周囲の空気に流されず、自分の気持ちに正直に、好きなものや心地よいと感じるものを選ぶこと。「自分は自分、他人は他人」という意識が強く、互いの個性やペースを尊重する。',
 functionImpacts: { Fi: { usage: 4}},
 darlingComment: '自分の気持ちに正直なのね。好きなものを大事にする感じ、素敵よ♡',
 observationLog: 'PRIMARY_TALENT: Pure Personal Integrity & Inner Resonance'
@@ -1007,7 +1013,7 @@ observationLog: 'ASPIRATION: Steady Accumulation'
 },
 {
 id: 'D',
-label: '深読みしすぎず、今この瞬間の現実や身体にちゃんと注意を向けられる力。普段は注意力が散漫だから、現実をしっかり見れるようになりたい',
+label: '細部まで見て、体の感覚や今の状態に気づいて、無理なく整えられる力。普段は現実への注意力散漫だから、細かい部分まで気づけるようになりたい',
 functionImpacts: { Se: { aspiration: 4}},
 darlingComment: '現実のその場に飛び込む力への憧れ……たまには頭を空っぽにして遊びたい？♡',
 observationLog: 'ASPIRATION: Real-time Physical Vitality'
@@ -1028,7 +1034,7 @@ observationLog: 'ASPIRATION: Decisive Execution Power'
 },
 {
 id: 'G',
-label: '自分の本当の気持ちや好き嫌いを、いつでもはっきり感じ取れる力。普段は自分の気持ちが後回しで、気づいたら流されているから、はっきり感じ取れるようになりたい',
+label: '自分の好きなものや本当の気持ちがはっきり分かって、感情を素直に感じられる力。普段は好き嫌いや自分の気持ちがよく分からず、後回しにしてしまうから、はっきり感じ取れるようになりたい',
 functionImpacts: { Fi: { aspiration: 4}},
 darlingComment: '自分の心を感じ取る力への憧れね♡',
 observationLog: 'ASPIRATION: Inner Feeling Clarity'
