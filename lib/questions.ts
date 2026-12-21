@@ -26,6 +26,8 @@ import { Question} from './types';
 // - Ni = 無意識のイメージやテーマ、つながりを結びつけて新しい視点に収束すること（幻視）。
 // 時間軸・未来予測はMBTIのNiの必須要素ではないので、文面の軸にしない。
 // - Se = 今この瞬間を五感で「体験」すること（心地よさ・質感・今の欲求を含む）。
+// 手先の器用さ・細かい作業の得意さも、五感と体の感覚で今を扱う力としてSe使用で拾う
+// （MBTI SeとソシオSi＝感覚の快適さ・体の感覚の共通部分。2026-12-21 みつき追加指示）。
 // 現実へ働きかける意志・支配・衝動性はソシオSeの像なので軸にしない（Myers & Briggs FoundationのSeは Experiencing）。
 // 無駄の「発見」はTi寄り、「改善・実行」はTe。
 // 3. ジャンパー判定は記事「ジャンパー型について語る」の定義に従う:
@@ -351,7 +353,7 @@ observationLog: 'PERCEPTION_VECTOR: Verification & Practical Memory'
 {
 id: 'D',
 label: '今目の前にある現実を、五感で直接体験する。見て・触れて・味わって、その場の感覚の中に身を置く',
-subLabel: '頭で考え込むより、まず体験してみる。五感の心地よさや質感の良し悪しにも敏感',
+subLabel: '頭で考え込むより、まず体験してみる。五感の心地よさや質感の良し悪し、手先の感覚にも敏感',
 functionImpacts: { Se: { usage: 3}},
 darlingComment: 'リアルタイムで生きる肉体派？頭より先に身体が動くのね♡',
 observationLog: 'PERCEPTION_VECTOR: Immediate Action & Direct Physical Touch'
@@ -440,7 +442,7 @@ observationLog: 'PRIMARY_TALENT: Methodical Stability & Experience'
 },
 {
 id: 'D',
-label: '周囲の物理的変化や、五感の心地よさ・質感を敏感に感じ取り、今この瞬間の体験そのものを味わうこと',
+label: '周囲の物理的変化や、五感の心地よさ・質感を敏感に感じ取り、今この瞬間の体験そのものを味わうこと。手先が器用で、細かい作業や手触りの調整が得意な方だ',
 functionImpacts: { Se: { usage: 4}},
 darlingComment: '現場の瞬発力！頭で考える前に動けるの、羨ましいわ♡',
 observationLog: 'PRIMARY_TALENT: Real-time Agility & Sensory Engagement'
@@ -480,6 +482,9 @@ observationLog: 'PRIMARY_TALENT: Social Propriety & Interpersonal Facilitation'
 // ISFP等のスタックにNeが入っていない以上、使用も価値も下げて主導Neに見せない。
 // Aは加点なし、B/Cは負の加点のみにすることで、正規化の分母（理論最大値）を
 // 変えず、既存回答の判定を動かさない。
+// さらにB/C（暗示側）では、mbtiLogic側でNe使用・価値の加点分全体を0.3倍に
+// 割り引く（Q01・Q07・Q24・Q25等で積み上がった分も暗示として扱う。
+// 2026-12-21 みつき判断：分岐の割引を強める）。
 followUps: {
 B: {
 id: 'Q03F',
@@ -829,7 +834,48 @@ jumperWeight: 3,
 darlingComment: '走る力と引き換えに、地図が薄くなる感じね♡',
 observationLog: 'JUMPER_PAIR: Te-Se (aux Ni pain)'
 }
+],
+// Q07-Aの束ね分離（2026-12-21 みつき判断）：AはNe（発想）とFe（人とのノリ）の
+// 束ねで、Fe半分で選んでもNe使用+3が丸ごと付いていた。Aを選んだ人だけに
+// どちらの半分で選んだかを聞き、片側だけなら相手側の加点を取り消す。
+// 負の加点のみなので正規化の分母は変わらず、既存回答の判定は動かない。
+followUps: {
+A: {
+id: 'Q07F',
+category: 'jumper_probe',
+categoryLabel: '深掘りインタビュー（発想とノリの内訳）',
+title: 'その詰まり方、どっちの半分が本命ですか？',
+description: 'ダーリンちゃんの深掘り：「アイデアが湧く」と「人とのノリが楽しい」は別の力なので、内訳を観測します。',
+options: [
+{
+id: 'A',
+label: '「アイデアが次々に湧く」方。連想が飛んで話が広がるのが本体で、ノリの良さはおまけ',
+subLabel: '発想側が本命',
+functionImpacts: { Fe: { usage: -2 } },
+jumperWeight: -1,
+darlingComment: '発想が本体なのね。ノリは付随物か♡',
+observationLog: 'Q07_SPLIT: Idea Side Main (Ne kept, Fe discounted)'
+},
+{
+id: 'B',
+label: '「人とのノリも楽しめる」方。場の空気や人とのやり取りが本体で、アイデアが次々に湧くわけではない',
+subLabel: 'ノリ側が本命',
+functionImpacts: { Ne: { usage: -3 } },
+jumperWeight: -2,
+darlingComment: 'ノリが本体なのね。発想の方は控えめか♡',
+observationLog: 'Q07_SPLIT: Rapport Side Main (Fe kept, Ne cancelled)'
+},
+{
+id: 'C',
+label: '両方とも本命。アイデアも湧くし、人とのノリも楽しい',
+subLabel: '発想とノリの両方',
+functionImpacts: {},
+darlingComment: '両方本命なのね。それは本物の直通だわ♡',
+observationLog: 'Q07_SPLIT: Both Sides Main (Ne-Fe jumper as-is)'
+}
 ]
+}
+}
 },
 
 // ==========================================
@@ -2152,10 +2198,20 @@ label: '感覚より頭の中。空想・読書・考えごとが主で、身体
 functionImpacts: { Ni: { usage: 1 }, Ne: { usage: 1 } },
 darlingComment: '頭の中が主戦場なのね♡',
 observationLog: 'SENSATION: Mental World over Senses'
+},
+{
+// Se使用の加点機会追加（2026-12-21 みつき追加指示）：スリル型・心地よさ型に
+// 当てはまらなくても、手先の器用さ・細かい作業の得意さでSe使用を拾う。
+// Se使用+3はQ25内の既存最大値と同じなので、正規化の分母は変わらない。
+id: 'E',
+label: '手先が器用で、細かい作業が得意。素材の手触りや仕上がりの質感を感じ取りながら、手を動かして整えるのが好き',
+functionImpacts: { Se: { usage: 3 } },
+darlingComment: '手先の感覚で整える職人型なのね♡',
+observationLog: 'SENSATION: Manual Dexterity and Fine Craft (Se, Socionics-Si-corresponding)'
 }
 ],
 followUps: {
-A: SENSATION_PROBE_QUESTION, B: SENSATION_PROBE_QUESTION, C: SENSATION_PROBE_QUESTION, D: SENSATION_PROBE_QUESTION
+A: SENSATION_PROBE_QUESTION, B: SENSATION_PROBE_QUESTION, C: SENSATION_PROBE_QUESTION, D: SENSATION_PROBE_QUESTION, E: SENSATION_PROBE_QUESTION
 }
 }
 
@@ -2217,7 +2273,7 @@ options: [
 { id: 'E', label: '物事の全体像やテーマの捉え方がズレているとき。もっと深い意味や、新しい視点に置き換えたくなる', functionImpacts: { Ni: { usage: 3 } }, darlingComment: '全体像の捉え方のズレが気になるのね♡', observationLog: 'CORRECTION: Visioning (Ni)' },
 { id: 'F', label: '一つの見方で決めつけられているとき。別のアイデアや発想の方向に、開きたくなる', functionImpacts: { Ne: { usage: 3 } }, darlingComment: '決めつけは開きたくなるのね♡', observationLog: 'CORRECTION: Ideas and Directions (Ne)' },
 { id: 'G', label: '過去の経験や実績と照らしてズレているとき。経験に基づく、確かなやり方に戻したくなる', functionImpacts: { Si: { usage: 3 } }, darlingComment: '経験と照らしたズレが気になるのね♡', observationLog: 'CORRECTION: Remembering (Si)' },
-{ id: 'H', label: '今この瞬間の体験の質が損なわれているとき。五感で味わう「今」を、いい状態にし直したくなる', functionImpacts: { Se: { usage: 3 } }, darlingComment: '今の体験の質が損なわれるのは、正したくなるのね♡', observationLog: 'CORRECTION: Experiencing (Se)' }
+{ id: 'H', label: '今この瞬間の体験の質が損なわれているとき。五感で味わう「今」や、手触り・仕上がりの質感を、いい状態にし直したくなる', functionImpacts: { Se: { usage: 3 } }, darlingComment: '今の体験の質が損なわれるのは、正したくなるのね♡', observationLog: 'CORRECTION: Experiencing (Se)' }
 ],
 followUps: {
 A: CORRECTION_PROBE_QUESTION

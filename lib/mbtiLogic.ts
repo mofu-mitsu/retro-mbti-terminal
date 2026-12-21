@@ -199,6 +199,24 @@ export function calculateFunctionProfiles(
     }
   });
 
+  // 暗示Neの全体割引（2026-12-21 みつき判断：分岐の割引を強める）:
+  // Q03FでB「触れると広がる」/C「閉ざされると開きたくなる」を選んだ人は、
+  // Neが主導・補助の「自分で湧いて外に出る」形ではなく暗示側の出方。
+  // Q03分だけでなく、Q01・Q07・Q24・Q25等で積み上がったNe使用・価値の
+  // 加点分全体を0.3倍に割り引く（初期値10は残す）。ISFP等のスタックに
+  // Neは入っていないため、暗示の価値も主導級には残さない。
+  // SEIさんパターン（2026/12/21 0:13、自認INFPとISFPの間）で再計算し、
+  // Q07Fの束ね分離と合わせてENTPから外れる幅として0.3を選んだ。
+  // Q03F未回答の既存回答には影響しない。
+  if (answers['Q03F'] === 'B' || answers['Q03F'] === 'C') {
+    if (initialProfiles.Ne.usage > 10) {
+      initialProfiles.Ne.usage = 10 + (initialProfiles.Ne.usage - 10) * 0.3;
+    }
+    if (initialProfiles.Ne.value > 10) {
+      initialProfiles.Ne.value = 10 + (initialProfiles.Ne.value - 10) * 0.3;
+    }
+  }
+
   // 隠しボーナス（芋虫撃破ボーナス）
   if (bonus.Te) {
     initialProfiles.Te.usage += bonus.Te * 2;
